@@ -9484,8 +9484,8 @@
         });
 
         // Главный экран
-        Utils.$('btn-start-prologue')?.addEventListener('click', () => { AudioStudio.playClick(); launchPrologue(false); });
-        Utils.$('btn-start-direct')?.addEventListener('click', () => { AudioStudio.ensureContext(); AudioStudio.playClick(); GameEngine.startNewGame(); });
+        Utils.$('btn-start-prologue')?.addEventListener('click', () => { AudioStudio.ensureContext(); AudioStudio.playClick(); PreGameChecklist.open('prologue'); });
+        Utils.$('btn-start-direct')?.addEventListener('click', () => { AudioStudio.ensureContext(); AudioStudio.playClick(); PreGameChecklist.open('direct'); });
         Utils.$('btn-resume-game')?.addEventListener('click', () => {
           const saved = GameEngine.loadSavedState();
           if (saved) { AudioStudio.ensureContext(); AudioStudio.playClick(); GameEngine.resumeGame(saved); }
