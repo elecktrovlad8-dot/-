@@ -2197,6 +2197,166 @@
       box-shadow: 0 10px 28px rgba(16, 185, 129, 0.48), 0 0 0 3px rgba(16, 185, 129, 0.22);
       transform: translateY(-1px);
     }
+    /* ==========================================================================
+       ОДНОЭКРАННЫЙ ФИНАЛЬНЫЙ СЛАЙД ДЛЯ ЭКРАНА ЗРИТЕЛЕЙ (БЕЗ ПРОКРУТКИ)
+       ========================================================================== */
+    body.viewer-mode #screen-debrief {
+      overflow: hidden;
+    }
+
+    body.viewer-mode .debrief-shell {
+      height: 100vh;
+      max-width: 1440px;
+      padding: 24px 34px 26px;
+      gap: 18px;
+      overflow: hidden;
+    }
+
+    .vd-hero {
+      flex-shrink: 0;
+      padding: 22px 28px;
+      border-radius: 22px;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-subtle);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .vd-hero.victory { border-color: #10b981; }
+    .vd-hero.pyrrhic { border-color: #f59e0b; }
+    .vd-hero.defeat  { border-color: #f43f5e; }
+
+    .vd-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.7vw, 36px);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--text-primary);
+      margin: 6px 0 4px;
+    }
+
+    .vd-sub {
+      font-size: clamp(13.5px, 1.2vw, 16px);
+      color: var(--text-secondary);
+      max-width: 720px;
+      line-height: 1.42;
+    }
+
+    .vd-main-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+    }
+
+    .vd-panel {
+      min-height: 0;
+      padding: 20px 24px;
+      border-radius: 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .vd-chart-box {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+    }
+
+    .vd-markers-row {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .vd-marker-chip {
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .vd-marker-chip span {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .vd-marker-chip strong {
+      font-size: 14px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vd-phenomena-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 1fr;
+      gap: 10px;
+    }
+
+    .vd-phen-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      min-height: 0;
+    }
+
+    .vd-phen-card.solved {
+      border-color: rgba(16, 185, 129, 0.58);
+      background: rgba(16, 185, 129, 0.09);
+    }
+
+    .vd-phen-card.unseen {
+      opacity: 0.36;
+    }
+
+    .vd-phen-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .vd-phen-name {
+      font-size: clamp(13px, 1.15vw, 15.5px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.22;
+    }
+
+    .vd-phen-rumor {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   </style>
 </head>
   <body>
