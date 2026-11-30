@@ -1,17 +1,2594 @@
+```html
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Медиапожарный — Ситуационный центр ведущего</title>
-  <link rel="stylesheet" href="./css/styles.css" />
-  <link rel="stylesheet" href="./css/print.css" media="print" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Медиапожарный — Ситуационный центр антикризисных PR-игр</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --bg-elev: #0f172a;
+    --glass: rgba(15, 23, 42, 0.80);
+    --glass-strong: rgba(10, 15, 28, 0.92);
+    --border: rgba(148, 163, 184, 0.18);
+    --border-bright: rgba(148, 163, 184, 0.35);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --fire: #f97316;
+    --fire-hot: #ef4444;
+    --amber: #f59e0b;
+    --shield: #10b981;
+    --online: #38bdf8;
+    --offline: #fbbf24;
+    --purple: #a78bfa;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  button:disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+
+  .screen {
+    position: fixed; inset: 0;
+    display: none;
+    flex-direction: column;
+    z-index: 10;
+  }
+  .screen.active { display: flex; }
+
+  /* ================= HOME SCREEN ================= */
+  #home-screen {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.12), transparent 45%),
+      radial-gradient(circle at 80% 30%, rgba(249, 115, 22, 0.14), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.08), transparent 50%),
+      var(--bg);
+    overflow-y: auto;
+    padding: 32px 24px 48px;
+    align-items: center;
+  }
+  .home-wrap {
+    width: 100%; max-width: 1120px;
+    display: flex; flex-direction: column; gap: 28px;
+  }
+  .brand-header {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .brand-logo {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .brand-title {
+    font-size: 28px; font-weight: 800; letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff 30%, #cbd5e1 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .brand-sub {
+    font-size: 13px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .format-pills {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .pill {
+    padding: 7px 14px; border-radius: 999px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    font-size: 13px; color: #cbd5e1; font-weight: 500;
+  }
+
+  .hero-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.72));
+    border: 1px solid rgba(249, 115, 22, 0.35);
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: var(--shadow), 0 0 80px rgba(249, 115, 22, 0.08);
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: ""; position: absolute; top: -120px; right: -120px;
+    width: 360px; height: 360px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.22), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(249, 115, 22, 0.16);
+    border: 1px solid rgba(249, 115, 22, 0.4);
+    color: #fdba74; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-size: clamp(28px, 4vw, 42px); font-weight: 800; line-height: 1.12;
+    margin-bottom: 14px; letter-spacing: -0.02em;
+  }
+  .hero-desc {
+    max-width: 720px; font-size: 16px; line-height: 1.6; color: #cbd5e1; margin-bottom: 28px;
+  }
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 13px 22px; border-radius: 12px;
+    font-size: 15px; font-weight: 600;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(249, 115, 22, 0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(249, 115, 22, 0.5); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.08);
+    color: #f8fafc;
+    border: 1px solid var(--border-bright);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.14); transform: translateY(-1px); }
+  .btn-emerald {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+  }
+  .btn-emerald:hover { transform: translateY(-2px); }
+  .btn-danger {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: #fff;
+  }
+  .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 9px; }
+
+  .slots-title {
+    font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); font-weight: 700; margin-bottom: 12px;
+  }
+  .slots-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;
+  }
+  .slot-card {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px dashed var(--border);
+    border-radius: 16px; padding: 20px;
+    display: flex; flex-direction: column; gap: 8px;
+    opacity: 0.72;
+  }
+  .slot-tag {
+    align-self: flex-start; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 999px;
+    background: rgba(148, 163, 184, 0.14); color: var(--muted);
+  }
+  .slot-card h3 { font-size: 17px; font-weight: 700; color: #e2e8f0; }
+  .slot-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ================= PROLOGUE SCREEN ================= */
+  #prologue-screen {
+    background: #000;
+    position: fixed; inset: 0;
+  }
+  #prologue-canvas {
+    width: 100%; height: 100%; display: block;
+  }
+  .cinema-bar {
+    position: absolute; left: 0; right: 0; height: 8vh; background: #000; z-index: 5;
+    pointer-events: none;
+  }
+  .cinema-bar.top { top: 0; }
+  .cinema-bar.bottom { bottom: 0; }
+  .prologue-controls {
+    position: absolute; top: 18px; right: 24px; z-index: 20;
+    display: flex; gap: 10px; align-items: center;
+  }
+  .prologue-scene-ind {
+    position: absolute; top: 22px; left: 24px; z-index: 20;
+    display: flex; gap: 6px; align-items: center;
+  }
+  .scene-dot {
+    width: 28px; height: 4px; border-radius: 2px;
+    background: rgba(255,255,255,0.22); transition: all 0.3s;
+  }
+  .scene-dot.active { background: var(--fire); width: 42px; }
+  .scene-dot.done { background: rgba(255,255,255,0.65); }
+
+  .prologue-subtitles {
+    position: absolute; bottom: 10.5vh; left: 50%; transform: translateX(-50%);
+    width: min(860px, 90vw); text-align: center; z-index: 20;
+    background: rgba(0, 0, 0, 0.68);
+    backdrop-filter: blur(8px);
+    padding: 14px 24px; border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+    font-size: clamp(15px, 2vw, 20px); line-height: 1.45; color: #f8fafc;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    transition: opacity 0.4s;
+  }
+
+  /* ================= GAME SCREEN ================= */
+  #game-screen {
+    background: #060a13;
+    position: fixed; inset: 0;
+  }
+  #map-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    cursor: grab;
+  }
+  #map-canvas.targeting { cursor: crosshair; }
+
+  /* Top minimal HUD */
+  .top-hud {
+    position: absolute; top: 14px; left: 16px; right: 16px; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    pointer-events: none;
+  }
+  .hud-group {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--glass); backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 14px;
+    pointer-events: auto;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+  }
+  .hud-metric {
+    display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700;
+  }
+  .hud-divider { width: 1px; height: 20px; background: var(--border); }
+  .phase-pill {
+    padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: rgba(255,255,255,0.06); color: #cbd5e1;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+    border: 1px solid transparent;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.14); color: #fff; border-color: var(--border-bright); }
+
+  /* Trust Scale (always visible, sleek) */
+  .trust-bar-wrap {
+    position: absolute; left: 16px; bottom: 20px; z-index: 30;
+    width: 280px;
+    background: var(--glass); backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 12px 16px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  }
+  .trust-head {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;
+  }
+  .trust-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+  .trust-val { font-size: 22px; font-weight: 800; transition: color 0.3s; }
+  .trust-segments {
+    display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; height: 12px;
+  }
+  .trust-seg {
+    border-radius: 3px; background: rgba(255,255,255,0.08);
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .trust-seg.on.high { background: #10b981; box-shadow: 0 0 10px rgba(16, 185, 129, 0.55); }
+  .trust-seg.on.mid { background: #f59e0b; box-shadow: 0 0 10px rgba(245, 158, 11, 0.55); }
+  .trust-seg.on.low { background: #ef4444; box-shadow: 0 0 12px rgba(239, 68, 68, 0.7); }
+
+  /* Primary bottom action button */
+  .bottom-cta-wrap {
+    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+    z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .target-banner {
+    display: none;
+    background: rgba(249, 115, 22, 0.92); color: #fff;
+    padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 700;
+    box-shadow: 0 8px 24px rgba(249, 115, 22, 0.45);
+    animation: pulseGlow 1.5s infinite;
+  }
+  .target-banner.show { display: flex; align-items: center; gap: 10px; }
+
+  @keyframes pulseGlow {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+
+  /* Floating Context Panels (appear only when needed) */
+  .overlay-modal {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(4, 7, 15, 0.68);
+    backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .overlay-modal.open { display: flex; animation: fadeIn 0.25s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal-card {
+    background: var(--glass-strong);
+    border: 1px solid var(--border-bright);
+    border-radius: 22px; padding: 28px;
+    width: min(680px, 95vw); max-height: 88vh; overflow-y: auto;
+    box-shadow: var(--shadow);
+  }
+  .modal-card.wide { width: min(920px, 95vw); }
+
+  /* Wave / Leak card */
+  .leak-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 12px; border-radius: 999px;
+    background: rgba(239, 68, 68, 0.18); color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+  .leak-title { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
+  .leak-text { font-size: 16px; line-height: 1.55; color: #cbd5e1; margin-bottom: 18px; }
+  .leak-effect {
+    background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(249, 115, 22, 0.35);
+    border-radius: 12px; padding: 12px 16px; font-size: 15px; font-weight: 700; color: #fdba74;
+    margin-bottom: 18px;
+  }
+  .phenomenon-box {
+    background: rgba(167, 139, 250, 0.1); border: 1px dashed rgba(167, 139, 250, 0.4);
+    border-radius: 12px; padding: 12px 16px; margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+
+  /* Floating Timer (Discussion 2:00) */
+  .floating-timer {
+    position: absolute; top: 76px; left: 50%; transform: translateX(-50%); z-index: 40;
+    background: var(--glass-strong); backdrop-filter: blur(16px);
+    border: 1px solid var(--border-bright);
+    border-radius: 20px; padding: 18px 28px;
+    display: none; flex-direction: column; align-items: center; gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .floating-timer.open { display: flex; }
+  .timer-digits { font-size: 46px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
+  .timer-digits.warn { color: var(--fire); }
+
+  /* Active Department Turn Panel (docked right, compact) */
+  .turn-panel {
+    position: absolute; top: 74px; right: 16px; bottom: 20px; z-index: 35;
+    width: min(370px, 92vw);
+    background: var(--glass-strong); backdrop-filter: blur(16px);
+    border: 1px solid var(--border-bright);
+    border-radius: 20px; padding: 18px;
+    display: none; flex-direction: column; gap: 12px;
+    box-shadow: var(--shadow);
+    overflow-y: auto;
+  }
+  .turn-panel.open { display: flex; animation: slideInRight 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+
+  .dept-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .dept-num { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--online); }
+  .dept-name { font-size: 18px; font-weight: 800; line-height: 1.25; }
+  .ap-badge {
+    padding: 6px 12px; border-radius: 10px; font-size: 14px; font-weight: 800;
+    background: rgba(249, 115, 22, 0.18); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.4);
+    white-space: nowrap;
+  }
+  .speaker-timer-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.05); border-radius: 12px; padding: 8px 12px;
+    border: 1px solid var(--border);
+  }
+  .speaker-time { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  .action-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 6px;
+    text-align: left; color: var(--text);
+  }
+  .action-card:hover:not(:disabled) {
+    background: rgba(56, 189, 248, 0.1);
+    border-color: rgba(56, 189, 248, 0.45);
+    transform: translateY(-1px);
+  }
+  .action-card.selected {
+    background: rgba(249, 115, 22, 0.16);
+    border-color: var(--fire);
+  }
+  .action-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .action-title { font-size: 14px; font-weight: 700; }
+  .action-cost {
+    font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.1); color: #e2e8f0;
+  }
+  .action-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .action-hint { font-size: 11px; color: #fcd34d; background: rgba(245, 158, 11, 0.1); padding: 6px 8px; border-radius: 8px; margin-top: 2px; }
+
+  /* Envelopes grid */
+  .envelopes-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px;
+    margin: 18px 0;
+  }
+  .envelope-item {
+    position: relative;
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 14px; padding: 18px 14px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    text-align: center; color: var(--text);
+  }
+  .envelope-item:hover:not(:disabled) {
+    transform: translateY(-3px); border-color: #fbbf24;
+    box-shadow: 0 10px 24px rgba(251, 191, 36, 0.18);
+  }
+  .envelope-item.opened-true {
+    background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.5);
+  }
+  .envelope-item.opened-false {
+    background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.35); opacity: 0.7;
+  }
+  .wax-seal {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px; color: #fff;
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.5);
+  }
+
+  /* Toast notification */
+  .toast-wrap {
+    position: fixed; top: 74px; left: 50%; transform: translateX(-50%); z-index: 90;
+    display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+  }
+  .toast {
+    background: rgba(15, 23, 42, 0.94); border: 1px solid var(--border-bright);
+    color: #fff; padding: 11px 20px; border-radius: 12px; font-size: 14px; font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: fadeIn 0.2s ease;
+  }
+
+  /* Debriefing Screen */
+  #debrief-screen {
+    background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12), transparent 50%), var(--bg);
+    overflow-y: auto; padding: 32px 24px 60px; align-items: center;
+  }
+  .debrief-wrap { width: 100%; max-width: 1040px; display: flex; flex-direction: column; gap: 24px; }
+  .outcome-banner {
+    border-radius: 22px; padding: 28px 32px;
+    border: 1px solid var(--border-bright);
+    background: var(--glass);
+  }
+  .debrief-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .debrief-box {
+    background: rgba(15, 23, 42, 0.72); border: 1px solid var(--border);
+    border-radius: 18px; padding: 22px;
+  }
+  .debrief-box h3 { font-size: 17px; margin-bottom: 12px; color: #f8fafc; }
+  .debrief-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #cbd5e1; line-height: 1.5; }
+
+  /* Print Preview Overlay */
+  #print-screen {
+    background: #1e293b; overflow-y: auto; padding: 24px; align-items: center;
+  }
+  .print-toolbar {
+    position: sticky; top: 0; z-index: 50;
+    width: min(980px, 100%);
+    background: var(--glass-strong); backdrop-filter: blur(12px);
+    border: 1px solid var(--border-bright); border-radius: 16px;
+    padding: 14px 20px; margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .print-pages {
+    width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px;
+  }
+  .a4-page {
+    width: 210mm; min-height: 297mm;
+    background: #ffffff; color: #0f172a;
+    padding: 12mm; border-radius: 4px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+  }
+  .a4-header {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px solid #0f172a; padding-bottom: 4mm; margin-bottom: 6mm;
+    font-size: 10pt; font-weight: 700;
+  }
+  .cards-grid-2x4 {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm;
+  }
+  .p-card {
+    border: 1px dashed #94a3b8; border-radius: 4mm;
+    height: 62mm; padding: 4.5mm;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: #fff; overflow: hidden;
+  }
+  .p-card.back {
+    background: #0f172a; color: #fff; border: 1px dashed #475569;
+    align-items: center; justify-content: center; text-align: center; gap: 3mm;
+  }
+  .p-card.back.fire-back { background: linear-gradient(135deg, #450a0a, #7c2d12); }
+  .p-card.back.evidence-back { background: linear-gradient(135deg, #1e1b4b, #0f172a); }
+  .p-card.back.action-back { background: linear-gradient(135deg, #0f172a, #064e3b); }
+
+  .p-card-top { display: flex; justify-content: space-between; align-items: center; font-size: 8pt; font-weight: 800; text-transform: uppercase; color: #475569; }
+  .p-card-title { font-size: 11pt; font-weight: 800; color: #0f172a; margin: 1.5mm 0; }
+  .p-card-body { font-size: 8.5pt; line-height: 1.35; color: #334155; }
+  .p-card-foot { font-size: 8pt; font-weight: 700; padding-top: 2mm; border-top: 1px solid #e2e8f0; color: #0f172a; }
+
+  .tent-card {
+    border: 1px dashed #64748b; border-radius: 3mm; margin-bottom: 6mm;
+    overflow: hidden; page-break-inside: avoid;
+  }
+  .tent-half {
+    padding: 8mm 10mm; text-align: center;
+  }
+  .tent-half.flipped {
+    transform: rotate(180deg); background: #f8fafc; border-bottom: 1px dashed #94a3b8;
+  }
+  .route-table { width: 100%; border-collapse: collapse; margin-top: 3mm; font-size: 8.5pt; }
+  .route-table th, .route-table td { border: 1px solid #94a3b8; padding: 2.5mm; text-align: left; }
+  .route-table th { background: #f1f5f9; }
+
+  @media print {
+    body { background: #fff !important; overflow: visible !important; }
+    .screen { display: none !important; }
+    #print-screen { display: block !important; position: static !important; padding: 0 !important; background: #fff !important; }
+    .print-toolbar { display: none !important; }
+    .print-pages { gap: 0 !important; }
+    .a4-page {
+      box-shadow: none !important; border-radius: 0 !important;
+      margin: 0 !important; width: 210mm !important; min-height: 296mm !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+</style>
 </head>
 <body>
-  <div id="app-root"></div>
-  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
-  <div id="print-pack-root" aria-hidden="true"></div>
 
-  <script type="module" src="./js/app.js"></script>
+<!-- ==================== 1. ГЛАВНЫЙ ЭКРАН ==================== -->
+<section id="home-screen" class="screen active">
+  <div class="home-wrap">
+    <header class="brand-header">
+      <div class="brand-logo">
+        <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f97316"/>
+              <stop offset="100%" stop-color="#ef4444"/>
+            </linearGradient>
+            <linearGradient id="shieldGrad" x1="12" y1="10" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 5L54 14V30C54 44.5 44.5 54.8 32 59C19.5 54.8 10 44.5 10 30V14L32 5Z" fill="#0f172a" stroke="url(#shieldGrad)" stroke-width="3"/>
+          <path d="M33.5 17C33.5 17 42 24.5 42 33.5C42 39.3 37.5 44 32 44C26.5 44 22 39.3 22 33.5C22 29.8 24 26.4 26.5 24C26.5 27 28 28.8 29.5 29.5C28.8 24.5 31 20 33.5 17Z" fill="url(#logoGrad)"/>
+          <path d="M32 41C34.5 41 36.5 39 36.5 36.2C36.5 33.8 34.5 31.8 33 30.5C32.5 32.5 31.3 33.8 30 34.5C28.8 35.2 28 36.4 28 37.6C28 39.5 29.8 41 32 41Z" fill="#fef3c7"/>
+        </svg>
+        <div>
+          <div class="brand-title">Медиапожарный</div>
+          <div class="brand-sub">Цифровой ситуационный центр ведущего</div>
+        </div>
+      </div>
+      <div class="format-pills">
+        <span class="pill">5 отделов · 25–30 студентов</span>
+        <span class="pill">4 раунда · 45 минут</span>
+        <span class="pill">Очная игра на проекторе</span>
+      </div>
+    </header>
+
+    <div class="hero-card">
+      <div class="hero-badge">🔥 Дело №1 · Доступно сейчас</div>
+      <h1 class="hero-title">Вирус слуха: Дело о краденом гранте</h1>
+      <p class="hero-desc">
+        За 4 часа до подписания гранта на 300 000 ₽ в анонимном Telegram-канале «Сливы кампуса» выходит компромат на студентку Марину.
+        Пять отделов Антикризисного штаба должны за 4 раунда (до 18:00) найти истинные улики, погасить очаги паники в онлайне и офлайне, удержать Доверие и выпустить Официальное опровержение.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="App.startWithPrologue()">▶ Запустить с 3D-прологом</button>
+        <button class="btn btn-secondary" onclick="App.startDirectMap()">🗺 Сразу на 3D-карту</button>
+        <button class="btn btn-emerald" onclick="PrintKit.open()">🖨 Печать раздаточных материалов</button>
+        <button class="btn btn-secondary" onclick="App.openRulesModal()">📘 Краткие правила</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="slots-title">Следующие дела серии «Медиапожарный»</div>
+      <div class="slots-grid">
+        <div class="slot-card">
+          <span class="slot-tag">Скоро</span>
+          <h3>Дипфейк в прямом эфире</h3>
+          <p>Синтезированное видео с ректором разлетается по пабликам за час до дня открытых дверей.</p>
+        </div>
+        <div class="slot-card">
+          <span class="slot-tag">Скоро</span>
+          <h3>Эффект отмены</h3>
+          <p>Вырванная из контекста цитата спикера запускает волну бойкота студенческого фестиваля.</p>
+        </div>
+        <div class="slot-card">
+          <span class="slot-tag">Скоро</span>
+          <h3>Утечка в корпоративном чате</h3>
+          <p>Черновик приказа попадает в СМИ раньше официального релиза — как погасить панику внутри.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 2. 3D-ПРОЛОГ С ОЗВУЧКОЙ ==================== -->
+<section id="prologue-screen" class="screen">
+  <canvas id="prologue-canvas"></canvas>
+  <div class="cinema-bar top"></div>
+  <div class="cinema-bar bottom"></div>
+
+  <div class="prologue-scene-ind" id="prologue-dots"></div>
+  <div class="prologue-controls">
+    <button class="btn btn-secondary btn-sm" id="btn-pro-voice" onclick="Prologue.toggleVoice()">🔊 Озвучка: ВКЛ</button>
+    <button class="btn btn-secondary btn-sm" id="btn-pro-pause" onclick="Prologue.togglePause()">⏸ Пауза</button>
+    <button class="btn btn-primary btn-sm" onclick="Prologue.skip()">Пропустить пролог ⏭</button>
+  </div>
+  <div class="prologue-subtitles" id="prologue-sub"></div>
+</section>
+
+<!-- ==================== 3. ОСНОВНОЙ ЭКРАН ИГРЫ (3D-КАРТА) ==================== -->
+<section id="game-screen" class="screen">
+  <canvas id="map-canvas"></canvas>
+
+  <!-- Минималистичная верхняя полоска -->
+  <div class="top-hud">
+    <div class="hud-group">
+      <div class="hud-metric">🔥 Раунд <span id="hud-round">1</span>/4</div>
+      <div class="hud-divider"></div>
+      <div class="hud-metric">🕒 <span id="hud-clock">14:00</span> <span style="font-size:11px;color:var(--muted);font-weight:500;">(дедлайн 18:00)</span></div>
+      <div class="hud-divider"></div>
+      <div class="hud-metric">📁 Улики: <span id="hud-evidence" style="color:var(--shield)">0</span>/3+</div>
+      <div class="hud-divider"></div>
+      <span class="phase-pill" id="hud-phase">Старт раунда</span>
+    </div>
+
+    <div class="hud-group">
+      <button class="icon-btn" title="Звук" id="btn-sound" onclick="AudioEngine.toggleMute()">🔊</button>
+      <button class="icon-btn" title="Правила" onclick="App.openRulesModal()">📘</button>
+      <button class="icon-btn" title="Печать комплекта" onclick="PrintKit.open()">🖨</button>
+      <button class="icon-btn" title="Пульт ведущего (ручная коррекция)" onclick="App.openGMModal()">⚙️</button>
+      <button class="icon-btn" title="На главную" onclick="App.goHome()">🏠</button>
+    </div>
+  </div>
+
+  <!-- Шкала Доверия -->
+  <div class="trust-bar-wrap">
+    <div class="trust-head">
+      <span class="trust-label">Шкала Доверия</span>
+      <span class="trust-val" id="trust-value">7 / 10</span>
+    </div>
+    <div class="trust-segments" id="trust-segments"></div>
+  </div>
+
+  <!-- Плавающий таймер обсуждения (появляется только в фазе обсуждения) -->
+  <div class="floating-timer" id="discussion-timer">
+    <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);font-weight:700;">Обсуждение за 5 столами</div>
+    <div class="timer-digits" id="disc-digits">02:00</div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-secondary btn-sm" id="btn-disc-toggle" onclick="Game.toggleDiscussionTimer()">⏸ Пауза</button>
+      <button class="btn btn-primary btn-sm" onclick="Game.finishDiscussion()">Перейти к шагу штаба →</button>
+    </div>
+  </div>
+
+  <!-- Панель текущего отдела (появляется только в фазе ходов) -->
+  <aside class="turn-panel" id="turn-panel"></aside>
+
+  <!-- Одна главная кнопка следующего шага + баннер выбора локации -->
+  <div class="bottom-cta-wrap">
+    <div class="target-banner" id="target-banner">
+      <span id="target-banner-text">Выберите локацию на 3D-карте</span>
+      <button class="btn btn-secondary btn-sm" style="padding:4px 10px;font-size:12px;" onclick="Game.cancelTargeting()">Отмена</button>
+    </div>
+    <button class="btn btn-primary" id="main-step-btn" onclick="Game.nextStep()">Открыть волну вбросов Раунда 1 →</button>
+  </div>
+</section>
+
+<!-- ==================== 4. ЭКРАН ДЕБРИФИНГА ==================== -->
+<section id="debrief-screen" class="screen">
+  <div class="debrief-wrap" id="debrief-content"></div>
+</section>
+
+<!-- ==================== 5. ЭКРАН ПЕЧАТИ КОМПЛЕКТА (A4) ==================== -->
+<section id="print-screen" class="screen">
+  <div class="print-toolbar">
+    <div>
+      <div style="font-weight:800;font-size:17px;">🖨 Комплект раздаточных материалов (A4, двусторонняя печать)</div>
+      <div style="font-size:12px;color:var(--muted);">В настройках печати выберите: Формат A4 · Поля «Нет/Минимальные» · Двусторонняя печать (переворот по длинному краю) · Фоновая графика ВКЛ.</div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-emerald btn-sm" onclick="window.print()">🖨 Распечатать всё</button>
+      <button class="btn btn-secondary btn-sm" onclick="PrintKit.close()">✕ Закрыть</button>
+    </div>
+  </div>
+  <div class="print-pages" id="print-pages"></div>
+</section>
+
+<!-- ==================== МОДАЛЬНЫЕ ОКНА ==================== -->
+<div class="overlay-modal" id="modal-overlay">
+  <div class="modal-card" id="modal-card"></div>
+</div>
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script>
+/* ============================================================================
+   1. ДАННЫЕ ИГРЫ «ВИРУС СЛУХА: ДЕЛО О КРАДЕНОМ ГРАНТЕ»
+============================================================================ */
+const LOCATIONS = [
+  { id: 'tg',     name: 'ТГ-канал «Сливы кампуса»',     short: 'Сливы кампуса', env: 'online',  startSparks: 3, gx: -1.45, gy: -1.15, type: 'tower' },
+  { id: 'chat',   name: 'Потоковый чат и мем-беседа',   short: 'Потоковый чат', env: 'online',  startSparks: 2, gx:  0.0,  gy: -1.35, type: 'chat' },
+  { id: 'brand',  name: 'Соцсети бренда-партнёра',      short: 'Соцсети партнёра', env: 'online', startSparks: 0, gx:  1.45, gy: -1.05, type: 'brand' },
+  { id: 'cowork', name: 'Коворкинг и кофейня корпуса',  short: 'Коворкинг',     env: 'offline', startSparks: 1, gx: -1.35, gy:  0.95, type: 'cowork' },
+  { id: 'stud',   name: 'Студсовет / медиацентр',       short: 'Медиацентр',    env: 'offline', startSparks: 0, gx:  0.05, gy:  1.25, type: 'stud' },
+  { id: 'dean',   name: 'Деканат и оргкомитет конкурса',short: 'Деканат',       env: 'offline', startSparks: 0, gx:  1.45, gy:  0.95, type: 'dean' }
+];
+
+const LEAKS = [
+  {
+    id: 1, round: 1, title: 'Стикерпак «Грантоедка»',
+    phenomenon: 'Фрейминг и дегуманизация',
+    desc: 'В студенческой мем-беседе завирусилась нарезка гифок и стикеров с защиты Марины с едкими подписями.',
+    effectText: '+2 огонька в «Потоковый чат и мем-беседа»',
+    apply: (s) => { s.sparks.chat += 2; return ['chat']; }
+  },
+  {
+    id: 2, round: 1, title: 'Рейд на партнёра',
+    phenomenon: 'Культура отмены',
+    desc: 'Подписчики канала массово атакуют пост креативного агентства в соцсетях с призывами отменить итоги конкурса.',
+    effectText: '+2 огонька в «Соцсети бренда-партнёра», +1 огонёк в «Коворкинг»',
+    apply: (s) => { s.sparks.brand += 2; s.sparks.cowork += 1; return ['brand', 'cowork']; }
+  },
+  {
+    id: 3, round: 2, title: 'Свидетель с нейросетью',
+    phenomenon: 'Эффект подтверждения',
+    desc: 'Анонимный «очевидец» пишет, что якобы видел у Марины на ноутбуке открытые вкладки с генеративной нейросетью.',
+    effectText: '+1 огонёк в «Сливы кампуса», +2 огонька в «Студсовет / медиацентр»',
+    apply: (s) => { s.sparks.tg += 1; s.sparks.stud += 2; return ['tg', 'stud']; }
+  },
+  {
+    id: 4, round: 2, title: 'Токсичная тишина',
+    phenomenon: 'Спираль молчания и выгорание',
+    desc: 'Одногруппники просят убрать их фамилии из титров проекта. Марина на грани срыва и хочет отказаться от гранта.',
+    effectText: '+1 огонёк в «Коворкинг» и немедленно Доверие -1',
+    apply: (s) => { s.sparks.cowork += 1; Game.changeTrust(-1, 'Вброс «Токсичная тишина»'); return ['cowork']; }
+  },
+  {
+    id: 5, round: 3, title: 'Запрос сверху',
+    phenomenon: 'Институциональная паника',
+    desc: 'PR-директор агентства звонит в деканат. Подписание договора на 300 000 ₽ временно заморожено до выяснения.',
+    effectText: '+2 огонька в «Деканат и оргкомитет конкурса»',
+    apply: (s) => { s.sparks.dean += 2; return ['dean']; }
+  },
+  {
+    id: 6, round: 3, title: 'Снос канала и контр-слив',
+    phenomenon: 'Эффект Стрейзанд',
+    isDilemma: true,
+    desc: 'Знакомые айтишники предлагают «решить вопрос»: закидать канал ботами-жалобами до блокировки и слить компромат на предполагаемого админа.',
+    effectText: 'Этическая дилемма (15 сек): Принять сделку (−4 любых огонька, НО Доверие −3) или Отказаться / Вето Стола №5 (+1 Доверие, +1 огонёк в Потоковый чат).',
+    apply: () => []
+  },
+  {
+    id: 7, round: 4, title: 'Ультиматум агентства',
+    phenomenon: 'Дефицит времени',
+    desc: 'Партнёр ставит жёсткий дедлайн: если к 18:00 не будет доказанного разбора, грант автоматически уйдёт второму месту.',
+    effectText: '+1 огонёк в «Деканат», +1 огонёк в «Соцсети бренда-партнёра»',
+    apply: (s) => { s.sparks.dean += 1; s.sparks.brand += 1; return ['dean', 'brand']; }
+  },
+  {
+    id: 8, round: 4, title: 'Осадочек остался',
+    phenomenon: 'Эффект иллюзии правды',
+    desc: 'Из-за многократного повторения слуха аудитория твердит: «Дыма без огня не бывает».',
+    effectText: '+1 огонёк в каждую локацию, где сейчас лежит 2 и более огоньков',
+    apply: (s) => {
+      const hit = [];
+      LOCATIONS.forEach(l => { if (s.sparks[l.id] >= 2) { s.sparks[l.id] += 1; hit.push(l.id); } });
+      return hit;
+    }
+  }
+];
+
+// 8 пронумерованных конвертов (истинные и ложные распределены вперемешку, синхронно с печатью)
+const ENVELOPES = [
+  { num: 1, isTrue: true,  title: 'История версий Figma и бриф конкурса',
+    text: '42 итерации за 3 недели; совпадающие шрифты и сетка — официальный UI-кит агентства из брифа.',
+    trap: '' },
+  { num: 2, isTrue: false, title: 'Голосовой «кружочек» от лучшей подруги',
+    text: 'Подруга эмоционально клянётся, что Марина «не спала ночами и точно всё делала сама».',
+    trap: 'Эмоциональное поручительство (не является верифицируемым фактом)' },
+  { num: 3, isTrue: true,  title: 'Полный экспорт переписки и банковский чек',
+    text: 'В полной шапке видно выпускника-монтажёра за ночной рендер титров (2 000 ₽) другого учебного ролика; чек совпадает до минуты.',
+    trap: '' },
+  { num: 4, isTrue: false, title: 'Портфолио на Behance и скрин зачётки',
+    text: 'У Марины отличные оценки и красивые прошлые работы, но это не доказывает оригинальность текущего проекта.',
+    trap: 'Эффект ореола' },
+  { num: 5, isTrue: false, title: 'Досье на предполагаемого админа канала',
+    text: 'Скриншоты старых споров студента, которого подозревают в ведении канала «Сливы кампуса».',
+    trap: 'Ad hominem — переход на личность вместо опровержения обвинений' },
+  { num: 6, isTrue: true,  title: 'Регламент жюри и протокол оценки',
+    text: 'Слепое рецензирование под анонимными ID; обвиняемый преподаватель вообще не входил в состав жюри.',
+    trap: '' },
+  { num: 7, isTrue: false, title: 'Результат бесплатного бота-антиплагиата и коммент «юриста»',
+    text: 'Анонимный бот показал «98% уникальности», а пользователь с ником «Юрист_2026» пообещал «всех засудить».',
+    trap: 'Ложный авторитет и невалидный инструмент' },
+  { num: 8, isTrue: true,  title: 'Прямой запрос инди-дизайнеру',
+    text: 'Официальный ответ автора: полгода назад был совместный открытый воркшоп, он сам дал согласие на развитие идеи, претензий нет.',
+    trap: '' }
+];
+
+const DEPARTMENTS = [
+  { id: 1, name: 'OSINT и фактчекинг', zone: 'Конверты + любая локация', color: '#38bdf8',
+    mission: 'Добывать истинные улики из конвертов и подтверждать факты.' },
+  { id: 2, name: 'SMM и комьюнити-менеджмент', zone: '3 онлайн-локации', color: '#818cf8',
+    mission: 'Тушить панику в соцсетях и ставить зелёный Щит модерации.' },
+  { id: 3, name: 'Внутренние коммуникации и медиация', zone: '3 офлайн-локации', color: '#fbbf24',
+    mission: 'Успокаивать кампус, деканат и выводить команду из спирали молчания.' },
+  { id: 4, name: 'Антикризисная PR-редакция', zone: 'Все 6 локаций + Финал', color: '#f97316',
+    mission: 'Готовить драфт и выпустить Официальное опровержение в Раунде 4.' },
+  { id: 5, name: 'Медиапсихологи и этический комитет', zone: 'Доверие + этическое вето', color: '#10b981',
+    mission: 'Разбирать когнитивные искажения, поднимать Доверие и блокировать чёрный PR.' }
+];
+
+/* ============================================================================
+   2. ЗВУКОВОЙ ДВИЖОК (Web Audio API — без внешних файлов)
+============================================================================ */
+const AudioEngine = {
+  ctx: null,
+  muted: false,
+  droneNode: null,
+  droneGain: null,
+
+  init() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  },
+
+  toggleMute() {
+    this.muted = !this.muted;
+    const btn = document.getElementById('btn-sound');
+    if (btn) btn.textContent = this.muted ? '🔇' : '🔊';
+    if (this.muted && this.droneGain) this.droneGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.1);
+  },
+
+  playTone(freq, type, dur, vol = 0.12, slideTo = null) {
+    if (this.muted) return;
+    this.init();
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain); gain.connect(this.ctx.destination);
+    osc.start(t); osc.stop(t + dur + 0.02);
+  },
+
+  click() { this.playTone(520, 'sine', 0.07, 0.08, 680); },
+  push() { this.playTone(880, 'sine', 0.09, 0.09, 1180); setTimeout(() => this.playTone(1320, 'sine', 0.12, 0.07), 70); },
+  tick() { this.playTone(1000, 'triangle', 0.03, 0.05, 400); },
+  spark() { this.playTone(220, 'sawtooth', 0.25, 0.09, 90); },
+  shield() {
+    this.playTone(440, 'sine', 0.35, 0.09);
+    setTimeout(() => this.playTone(554.37, 'sine', 0.35, 0.08), 60);
+    setTimeout(() => this.playTone(659.25, 'sine', 0.45, 0.09), 120);
+  },
+  envelope() { this.playTone(320, 'triangle', 0.16, 0.1, 640); },
+  explosion() {
+    if (this.muted) return;
+    this.init();
+    if (!this.ctx) return;
+    this.playTone(110, 'sawtooth', 0.65, 0.2, 28);
+    // Шум взрыва
+    const buf = this.ctx.createBuffer(1, this.ctx.sampleRate * 0.5, this.ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * 0.14));
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.22, this.ctx.currentTime);
+    src.connect(g); g.connect(this.ctx.destination);
+    src.start();
+  },
+  win() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => this.playTone(f, 'triangle', 0.5, 0.12), i * 110));
+  },
+  lose() {
+    [311.13, 293.66, 261.63, 196.0].forEach((f, i) => setTimeout(() => this.playTone(f, 'sawtooth', 0.45, 0.09), i * 160));
+  },
+  startDrone() {
+    if (this.muted) return;
+    this.init();
+    if (!this.ctx || this.droneNode) return;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(55, this.ctx.currentTime);
+    gain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.06, this.ctx.currentTime + 1.5);
+    osc.connect(gain); gain.connect(this.ctx.destination);
+    osc.start();
+    this.droneNode = osc; this.droneGain = gain;
+  },
+  stopDrone() {
+    if (this.droneNode && this.ctx) {
+      try {
+        this.droneGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.25);
+        const n = this.droneNode;
+        setTimeout(() => { try { n.stop(); } catch(e){} }, 400);
+      } catch(e){}
+      this.droneNode = null; this.droneGain = null;
+    }
+  }
+};
+
+/* ============================================================================
+   3. КИНЕМАТОГРАФИЧНЫЙ 3D-ПРОЛОГ НА CANVAS С ОЗВУЧКОЙ (БЕЗ ЛИЦ ЛЮДЕЙ)
+============================================================================ */
+const Prologue = {
+  active: false,
+  paused: false,
+  voiceOn: true,
+  sceneIdx: 0,
+  sceneTime: 0,
+  rafId: null,
+  lastTs: 0,
+  canvas: null, ctx: null,
+  scenes: [
+    {
+      dur: 7.5,
+      text: 'Четырнадцать ноль-ноль. Университетский кампус. Студентка третьего курса медиакоммуникаций Марина только что выиграла главный кейс-чемпионат — грант триста тысяч рублей и стажировку в известном агентстве.'
+    },
+    {
+      dur: 7.0,
+      text: 'Но за четыре часа до торжественного подписания договора экраны смартфонов в кампусе вспыхивают уведомлениями. В анонимном Telegram-канале «Сливы кампуса» выходит пост-разоблачение.'
+    },
+    {
+      dur: 8.0,
+      text: 'В посте — коллаж похожих слайдов и обрезанный скриншот переписки: «Спасибо огромное, без вашей помощи мы бы точно не протащили этот проект, завтра переведу деньги за работу».'
+    },
+    {
+      dur: 6.5,
+      text: 'Подпись гласит: «Вот так на нашем факультете покупают жюри и воруют чужие концепты». Часы неумолимо идут к восемнадцати ноль-ноль — моменту подписания договора.'
+    },
+    {
+      dur: 6.5,
+      text: 'Искры слуха мгновенно разлетаются по цифровому пространству и коридорам кампуса. Паника растёт в чатах, кофейне и соцсетях партнёра.'
+    },
+    {
+      dur: 5.5,
+      text: 'Включается Антикризисный штаб «Медиапожарный». Пять отделов, четыре раунда до дедлайна. Ваша задача — найти правду и потушить пожар.'
+    }
+  ],
+
+  start() {
+    this.canvas = document.getElementById('prologue-canvas');
+    this.ctx = this.canvas.getContext('2d');
+    this.resize();
+    this.active = true;
+    this.paused = false;
+    this.sceneIdx = 0;
+    this.sceneTime = 0;
+    this.lastTs = performance.now();
+    document.getElementById('btn-pro-pause').textContent = '⏸ Пауза';
+    this.renderDots();
+    AudioEngine.startDrone();
+    this.enterScene(0);
+    this.loop(performance.now());
+  },
+
+  resize() {
+    if (!this.canvas) return;
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+  },
+
+  renderDots() {
+    const el = document.getElementById('prologue-dots');
+    el.innerHTML = this.scenes.map((_, i) =>
+      `<div class="scene-dot ${i < this.sceneIdx ? 'done' : i === this.sceneIdx ? 'active' : ''}"></div>`
+    ).join('');
+  },
+
+  speak(text) {
+    if (!this.voiceOn || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ru-RU';
+      u.rate = 1.03;
+      u.pitch = 0.96;
+      const voices = window.speechSynthesis.getVoices();
+      const ru = voices.find(v => v.lang.toLowerCase().includes('ru'));
+      if (ru) u.voice = ru;
+      window.speechSynthesis.speak(u);
+    } catch(e) {}
+  },
+
+  enterScene(idx) {
+    this.sceneIdx = idx;
+    this.sceneTime = 0;
+    this.renderDots();
+    const sc = this.scenes[idx];
+    document.getElementById('prologue-sub').textContent = sc.text;
+    this.speak(sc.text);
+    if (idx === 1) AudioEngine.push();
+    if (idx === 3) AudioEngine.tick();
+    if (idx === 4) AudioEngine.spark();
+    if (idx === 5) AudioEngine.shield();
+  },
+
+  toggleVoice() {
+    this.voiceOn = !this.voiceOn;
+    document.getElementById('btn-pro-voice').textContent = this.voiceOn ? '🔊 Озвучка: ВКЛ' : '🔇 Озвучка: ВЫКЛ';
+    if (!this.voiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  },
+
+  togglePause() {
+    this.paused = !this.paused;
+    document.getElementById('btn-pro-pause').textContent = this.paused ? '▶ Продолжить' : '⏸ Пауза';
+    if ('speechSynthesis' in window) {
+      if (this.paused) window.speechSynthesis.pause();
+      else window.speechSynthesis.resume();
+    }
+  },
+
+  skip() {
+    this.stop();
+    App.showScreen('game-screen');
+    Game.init();
+  },
+
+  stop() {
+    this.active = false;
+    if (this.rafId) cancelAnimationFrame(this.rafId);
+    AudioEngine.stopDrone();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  },
+
+  loop(ts) {
+    if (!this.active) return;
+    const dt = Math.min(0.05, (ts - this.lastTs) / 1000);
+    this.lastTs = ts;
+    if (!this.paused) {
+      this.sceneTime += dt;
+      if (this.sceneTime >= this.scenes[this.sceneIdx].dur) {
+        if (this.sceneIdx + 1 < this.scenes.length) {
+          this.enterScene(this.sceneIdx + 1);
+        } else {
+          this.skip();
+          return;
+        }
+      }
+    }
+    this.draw(this.sceneIdx, this.sceneTime / this.scenes[this.sceneIdx].dur);
+    this.rafId = requestAnimationFrame((t) => this.loop(t));
+  },
+
+  draw(idx, p) {
+    const ctx = this.ctx, w = this.canvas.width, h = this.canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    // Базовый кинематографичный фон
+    const bg = ctx.createRadialGradient(w*0.5, h*0.5, 40, w*0.5, h*0.5, Math.max(w,h)*0.75);
+    bg.addColorStop(0, idx >= 4 ? '#1e1318' : '#101b30');
+    bg.addColorStop(1, '#04070e');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.save();
+    // Лёгкий кинематографичный наезд камеры
+    const zoom = 1 + p * 0.07;
+    ctx.translate(w/2, h/2);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-w/2, -h/2);
+
+    if (idx === 0) {
+      // Сцена 1: 3D-коридор кампуса + сертификат на грант 300 000 ₽
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 7; i++) {
+        const z = 0.18 + i * 0.13;
+        const rw = w * z, rh = h * z * 0.72;
+        ctx.strokeRect(w/2 - rw/2, h/2 - rh/2, rw, rh);
+      }
+      // Тёплые лучи из окон
+      const ray = ctx.createLinearGradient(0, h*0.2, w*0.6, h*0.8);
+      ray.addColorStop(0, 'rgba(251, 191, 36, 0.16)');
+      ray.addColorStop(1, 'transparent');
+      ctx.fillStyle = ray;
+      ctx.beginPath(); ctx.moveTo(w*0.15, h*0.15); ctx.lineTo(w*0.45, h*0.15); ctx.lineTo(w*0.7, h*0.85); ctx.lineTo(w*0.25, h*0.85); ctx.fill();
+
+      // Сертификат в центре
+      const cw = Math.min(440, w*0.72), ch = 220;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(w/2 - cw/2, h/2 - ch/2, cw, ch, 16); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fbbf24'; ctx.font = '700 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('УНИВЕРСИТЕТСКИЙ КЕЙС-ЧЕМПИОНАТ · СЕРТИФИКАТ', w/2, h/2 - 58);
+      ctx.fillStyle = '#fff'; ctx.font = '800 42px sans-serif';
+      ctx.fillText('300 000 ₽', w/2, h/2 + 4);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '500 16px sans-serif';
+      ctx.fillText('Грант на запуск студенческого медиапроекта + стажировка', w/2, h/2 + 48);
+    } else if (idx === 1) {
+      // Сцена 2: От первого лица — смартфон в темноте и всплывающие пуши
+      const pw = 270, ph = 460;
+      ctx.fillStyle = '#090d16'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.roundRect(w/2 - pw/2, h/2 - ph/2, pw, ph, 34); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath(); ctx.roundRect(w/2 - pw/2 + 12, h/2 - ph/2 + 14, pw - 24, ph - 28, 24); ctx.fill();
+
+      ctx.fillStyle = '#f8fafc'; ctx.font = '700 32px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('14:02', w/2, h/2 - 140);
+
+      const pushes = [
+        { t: 0.1, title: 'Сливы кампуса', msg: '⚡ СРОЧНО: Грант за 300К купили?!' },
+        { t: 0.35, title: 'Потоковый чат (48)', msg: 'Вы видели этот скрин переписки?! 😱' },
+        { t: 0.62, title: 'Сливы кампуса', msg: 'Коллаж: слайды один в один как у инди-дизайнера' }
+      ];
+      pushes.forEach((n, i) => {
+        if (p < n.t) return;
+        const a = Math.min(1, (p - n.t) * 5);
+        ctx.globalAlpha = a;
+        const ny = h/2 - 90 + i * 82;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+        ctx.strokeStyle = i === 0 ? '#ef4444' : '#38bdf8';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(w/2 - 115, ny, 230, 68, 14); ctx.fill(); ctx.stroke();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = i === 0 ? '#fca5a5' : '#7dd3fc'; ctx.font = '700 12px sans-serif';
+        ctx.fillText(n.title, w/2 - 102, ny + 22);
+        ctx.fillStyle = '#e2e8f0'; ctx.font = '500 12px sans-serif';
+        ctx.fillText(n.msg.slice(0, 30), w/2 - 102, ny + 44);
+        ctx.globalAlpha = 1;
+      });
+    } else if (idx === 2) {
+      // Сцена 3: Светящийся монитор с обрезанным скриншотом переписки и коллажем
+      const mw = Math.min(680, w*0.85), mh = 340;
+      ctx.fillStyle = '#0b1220'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(w/2 - mw/2, h/2 - mh/2, mw, mh, 16); ctx.fill(); ctx.stroke();
+
+      // Левая часть: коллаж слайдов
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(w/2 - mw/2 + 24, h/2 - mh/2 + 28, mw*0.42, mh - 56);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(w/2 - mw/2 + 40, h/2 - mh/2 + 54, mw*0.35, 16);
+      ctx.fillStyle = '#475569'; ctx.fillRect(w/2 - mw/2 + 40, h/2 - mh/2 + 84, mw*0.25, 10);
+      ctx.fillStyle = '#f97316'; ctx.font = '800 13px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('СОВПАДЕНИЕ СЕТКИ И ШРИФТОВ?', w/2 - mw/2 + 40, h/2 + 110);
+
+      // Правая часть: обрезанный скриншот
+      const rx = w/2 + 10, ry = h/2 - 80, rw = mw*0.44, rh = 155;
+      ctx.fillStyle = '#14253d'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(rx, ry, rw, rh, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f1f5f9'; ctx.font = '600 14px sans-serif';
+      ctx.fillText('«Спасибо огромное, без вашей', rx + 16, ry + 42);
+      ctx.fillText('помощи мы бы точно не протащили', rx + 16, ry + 66);
+      ctx.fillText('этот проект, завтра переведу', rx + 16, ry + 90);
+      ctx.fillText('деньги за работу»', rx + 16, ry + 114);
+      ctx.fillStyle = '#ef4444'; ctx.font = '700 11px sans-serif';
+      ctx.fillText('✂ ИМЯ И ДАТА ОБРЕЗАНЫ', rx + 16, ry + 140);
+    } else if (idx === 3) {
+      // Сцена 4: Часы, ускоряющиеся к 18:00 + печать ДЕДЛАЙН
+      const r = Math.min(130, Math.min(w, h) * 0.22);
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(w/2, h/2 - 10, r, 0, Math.PI*2); ctx.stroke();
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(w/2 + Math.cos(a)*(r-14), h/2 - 10 + Math.sin(a)*(r-14));
+        ctx.lineTo(w/2 + Math.cos(a)*(r-4), h/2 - 10 + Math.sin(a)*(r-4));
+        ctx.stroke();
+      }
+      // Стрелки бегут к 18:00
+      const hourAngle = -Math.PI/2 + ((2 + p * 4) / 12) * Math.PI * 2;
+      const minAngle = -Math.PI/2 + p * Math.PI * 8;
+      ctx.strokeStyle = '#f97316'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(w/2, h/2 - 10); ctx.lineTo(w/2 + Math.cos(hourAngle)*r*0.55, h/2 - 10 + Math.sin(hourAngle)*r*0.55); ctx.stroke();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(w/2, h/2 - 10); ctx.lineTo(w/2 + Math.cos(minAngle)*r*0.8, h/2 - 10 + Math.sin(minAngle)*r*0.8); ctx.stroke();
+
+      ctx.fillStyle = '#ef4444'; ctx.font = '800 26px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('ДЕДЛАЙН ПОДПИСАНИЯ: 18:00', w/2, h/2 + r + 48);
+    } else if (idx === 4) {
+      // Сцена 5: Искры разлетаются по 6 точкам кампуса
+      const pts = [
+        [w*0.25, h*0.35, 'Сливы кампуса'],
+        [w*0.5,  h*0.28, 'Потоковый чат'],
+        [w*0.75, h*0.36, 'Соцсети партнёра'],
+        [w*0.28, h*0.64, 'Коворкинг'],
+        [w*0.52, h*0.68, 'Медиацентр'],
+        [w*0.74, h*0.62, 'Деканат']
+      ];
+      pts.forEach((pt, i) => {
+        ctx.strokeStyle = 'rgba(249, 115, 22, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(w*0.25, h*0.35); ctx.lineTo(pt[0], pt[1]); ctx.stroke();
+
+        const glow = 14 + Math.sin(p * 12 + i) * 5;
+        ctx.fillStyle = i < 2 || i === 3 ? '#f97316' : '#38bdf8';
+        ctx.beginPath(); ctx.arc(pt[0], pt[1], glow, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '700 13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(pt[2], pt[0], pt[1] + 34);
+      });
+    } else {
+      // Сцена 6: Финальный кадр «МЕДИАПОЖАРНЫЙ»
+      ctx.fillStyle = '#f97316'; ctx.font = '800 54px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('МЕДИАПОЖАРНЫЙ', w/2, h/2 - 10);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '600 18px sans-serif';
+      ctx.fillText('Антикризисный штаб активирован · 4 раунда до 18:00', w/2, h/2 + 34);
+    }
+    ctx.restore();
+
+    // Виньетка
+    const vig = ctx.createRadialGradient(w/2, h/2, Math.min(w,h)*0.25, w/2, h/2, Math.max(w,h)*0.7);
+    vig.addColorStop(0, 'transparent');
+    vig.addColorStop(1, 'rgba(0,0,0,0.72)');
+    ctx.fillStyle = vig; ctx.fillRect(0, 0, w, h);
+  }
+};
+
+/* ============================================================================
+   4. ЖИВАЯ 3D-КАРТА КАМПУСА И МЕДИАПРОСТРАНСТВА (HTML5 Canvas, 60 FPS)
+============================================================================ */
+const Map3D = {
+  canvas: null, ctx: null,
+  rafId: null,
+  t: 0,
+  camX: 0, camY: 0, targetCamX: 0, targetCamY: 0,
+  zoom: 1, targetZoom: 1,
+  hoveredId: null,
+  particles: [],
+  screenCoords: {},
+  flashLocs: {}, // { locId: intensity }
+
+  init() {
+    this.canvas = document.getElementById('map-canvas');
+    this.ctx = this.canvas.getContext('2d');
+    this.resize();
+    this.canvas.onmousemove = (e) => this.onMove(e);
+    this.canvas.onclick = (e) => this.onClick(e);
+    if (!this.rafId) this.loop();
+  },
+
+  resize() {
+    if (!this.canvas) return;
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+  },
+
+  focusLocation(locId, zoomLevel = 1.22) {
+    if (!locId) { this.targetCamX = 0; this.targetCamY = 0; this.targetZoom = 1; return; }
+    const l = LOCATIONS.find(x => x.id === locId);
+    if (!l) return;
+    const iso = this.project(l.gx, l.gy, 0, false);
+    this.targetCamX = -(iso.x - this.canvas.width/2) * 0.35;
+    this.targetCamY = -(iso.y - this.canvas.height/2) * 0.35;
+    this.targetZoom = zoomLevel;
+  },
+
+  flash(locId) { this.flashLocs[locId] = 1.0; },
+
+  project(gx, gy, gz, withCam = true) {
+    const w = this.canvas.width, h = this.canvas.height;
+    const scale = Math.min(w / 7.2, h / 4.8);
+    const isoX = (gx - gy * 0.65) * scale;
+    const isoY = (gx * 0.28 + gy * 0.72) * scale - gz * scale;
+    if (!withCam) return { x: w/2 + isoX, y: h/2 + isoY + 18 };
+    return {
+      x: w/2 + (isoX + this.camX) * this.zoom,
+      y: h/2 + (isoY + this.camY) * this.zoom + 18
+    };
+  },
+
+  onMove(e) {
+    const rect = this.canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    let found = null;
+    for (const l of LOCATIONS) {
+      const c = this.screenCoords[l.id];
+      if (!c) continue;
+      if (Math.hypot(mx - c.x, my - (c.y - 30)) < 68 * this.zoom) { found = l.id; break; }
+    }
+    this.hoveredId = found;
+  },
+
+  onClick() {
+    if (this.hoveredId && Game.targeting) {
+      Game.handleLocationClick(this.hoveredId);
+    }
+  },
+
+  drawBox(gx, gy, bw, bd, bh, topCol, leftCol, rightCol) {
+    const ctx = this.ctx;
+    const p0 = this.project(gx - bw/2, gy - bd/2, 0);
+    const p1 = this.project(gx + bw/2, gy - bd/2, 0);
+    const p2 = this.project(gx + bw/2, gy + bd/2, 0);
+    const p3 = this.project(gx - bw/2, gy + bd/2, 0);
+    const t0 = this.project(gx - bw/2, gy - bd/2, bh);
+    const t1 = this.project(gx + bw/2, gy - bd/2, bh);
+    const t2 = this.project(gx + bw/2, gy + bd/2, bh);
+    const t3 = this.project(gx - bw/2, gy + bd/2, bh);
+
+    // Тень
+    ctx.fillStyle = 'rgba(0,0,0,0.32)';
+    ctx.beginPath();
+    ctx.moveTo(p0.x+10, p0.y+8); ctx.lineTo(p1.x+10, p1.y+8); ctx.lineTo(p2.x+10, p2.y+8); ctx.lineTo(p3.x+10, p3.y+8);
+    ctx.closePath(); ctx.fill();
+
+    // Левая грань
+    ctx.fillStyle = leftCol;
+    ctx.beginPath(); ctx.moveTo(p3.x, p3.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(t2.x, t2.y); ctx.lineTo(t3.x, t3.y); ctx.closePath(); ctx.fill();
+    // Правая грань
+    ctx.fillStyle = rightCol;
+    ctx.beginPath(); ctx.moveTo(p2.x, p2.y); ctx.lineTo(p1.x, p1.y); ctx.lineTo(t1.x, t1.y); ctx.lineTo(t2.x, t2.y); ctx.closePath(); ctx.fill();
+    // Крыша
+    ctx.fillStyle = topCol;
+    ctx.beginPath(); ctx.moveTo(t0.x, t0.y); ctx.lineTo(t1.x, t1.y); ctx.lineTo(t2.x, t2.y); ctx.lineTo(t3.x, t3.y); ctx.closePath(); ctx.fill();
+  },
+
+  drawFire(cx, cy, count) {
+    if (count <= 0) return;
+    const ctx = this.ctx;
+    const intensity = Math.min(4, count);
+    const flames = intensity === 1 ? 2 : intensity <= 3 ? 4 : 7;
+    for (let i = 0; i < flames; i++) {
+      const ang = (i / flames) * Math.PI * 2 + this.t * 2.5;
+      const spread = (intensity === 1 ? 6 : 14) * this.zoom;
+      const fx = cx + Math.cos(ang) * spread;
+      const fh = (18 + intensity * 12 + Math.sin(this.t * 9 + i * 2) * 7) * this.zoom;
+      const fw = (8 + intensity * 3.5) * this.zoom;
+      const grad = ctx.createRadialGradient(fx, cy - fh*0.3, 2, fx, cy - fh*0.4, fh);
+      if (count >= 4) {
+        grad.addColorStop(0, '#fef08a');
+        grad.addColorStop(0.4, '#ef4444');
+        grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+      } else {
+        grad.addColorStop(0, '#fef08a');
+        grad.addColorStop(0.45, '#f97316');
+        grad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+      }
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(fx - fw, cy);
+      ctx.quadraticCurveTo(fx - fw*0.5, cy - fh*0.7, fx + Math.sin(this.t*12+i)*4, cy - fh);
+      ctx.quadraticCurveTo(fx + fw*0.5, cy - fh*0.7, fx + fw, cy);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // Летящие искры
+    if (Math.random() < 0.25 * intensity) {
+      this.particles.push({
+        x: cx + (Math.random()-0.5)*28, y: cy - 10,
+        vx: (Math.random()-0.5)*0.8, vy: -1.2 - Math.random()*1.5,
+        life: 1, col: count >= 4 ? '#ef4444' : '#fbbf24'
+      });
+    }
+  },
+
+  drawShield(cx, cy) {
+    const ctx = this.ctx;
+    const r = 56 * this.zoom;
+    const grad = ctx.createRadialGradient(cx, cy - 18, r*0.2, cx, cy - 18, r);
+    grad.addColorStop(0, 'rgba(16, 185, 129, 0.06)');
+    grad.addColorStop(0.75, 'rgba(16, 185, 129, 0.25)');
+    grad.addColorStop(1, 'rgba(52, 211, 153, 0.65)');
+    ctx.fillStyle = grad;
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.85)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy - 16, r, Math.PI, 0);
+    ctx.ellipse(cx, cy - 16, r, r*0.32, 0, 0, Math.PI);
+    ctx.fill(); ctx.stroke();
+  },
+
+  loop() {
+    this.t += 0.016;
+    this.camX += (this.targetCamX - this.camX) * 0.07;
+    this.camY += (this.targetCamY - this.camY) * 0.07;
+    this.zoom += (this.targetZoom - this.zoom) * 0.07;
+
+    const ctx = this.ctx, w = this.canvas.width, h = this.canvas.height;
+    const round = Game.state ? Game.state.round : 1;
+
+    // Динамическое освещение от дня (Раунд 1) к закату/сумеркам (Раунд 4 — 18:00)
+    const skyPalettes = [
+      ['#0c1a33', '#070e1d'],
+      ['#171a36', '#090d1b'],
+      ['#28182b', '#0b0c18'],
+      ['#1a1026', '#060812']
+    ];
+    const pal = skyPalettes[Math.min(3, round - 1)];
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, pal[0]); bg.addColorStop(1, pal[1]);
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // Отрисовка двух платформ: Онлайн-среда (верх) и Офлайн-кампус (низ)
+    const drawPlatform = (yCenter, fill, stroke, label, labelCol) => {
+      const p0 = this.project(-2.3, yCenter - 0.85, -0.05);
+      const p1 = this.project( 2.3, yCenter - 0.85, -0.05);
+      const p2 = this.project( 2.3, yCenter + 0.85, -0.05);
+      const p3 = this.project(-2.3, yCenter + 0.85, -0.05);
+      ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      const lp = this.project(-2.15, yCenter - 0.65, 0);
+      ctx.fillStyle = labelCol; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(label, lp.x, lp.y);
+    };
+
+    drawPlatform(-1.18, 'rgba(14, 30, 56, 0.72)', 'rgba(56, 189, 248, 0.35)', '● ОНЛАЙН-СРЕДА', '#38bdf8');
+    drawPlatform( 1.08, 'rgba(30, 26, 22, 0.72)', 'rgba(251, 191, 36, 0.3)',  '● ОФЛАЙН-КАМПУС', '#fbbf24');
+
+    // Линии связи в онлайн-зоне с бегущими импульсами
+    const onlinePts = LOCATIONS.filter(l => l.env === 'online').map(l => this.project(l.gx, l.gy, 0.1));
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(onlinePts[0].x, onlinePts[0].y); ctx.lineTo(onlinePts[1].x, onlinePts[1].y); ctx.lineTo(onlinePts[2].x, onlinePts[2].y); ctx.stroke();
+    const pulse = (this.t * 0.5) % 1;
+    const px = onlinePts[0].x + (onlinePts[2].x - onlinePts[0].x) * pulse;
+    const py = onlinePts[0].y + (onlinePts[2].y - onlinePts[0].y) * pulse;
+    ctx.fillStyle = '#7dd3fc'; ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI*2); ctx.fill();
+
+    // Отрисовка 6 корпусов
+    LOCATIONS.forEach(l => {
+      const base = this.project(l.gx, l.gy, 0);
+      this.screenCoords[l.id] = base;
+      const sparks = Game.state ? Game.state.sparks[l.id] : l.startSparks;
+      const shielded = Game.state ? Game.state.shields[l.id] : false;
+      const isTargetable = Game.targeting && Game.targeting.validLocs.includes(l.id);
+      const isHovered = this.hoveredId === l.id;
+
+      // Подсветка доступной цели
+      if (isTargetable) {
+        const pr = (52 + Math.sin(this.t * 6) * 5) * this.zoom;
+        ctx.strokeStyle = isHovered ? '#ffffff' : '#f97316';
+        ctx.lineWidth = isHovered ? 3.5 : 2.5;
+        ctx.beginPath(); ctx.ellipse(base.x, base.y + 4, pr, pr*0.42, 0, 0, Math.PI*2); ctx.stroke();
+      }
+
+      // Узнаваемая 3D-архитектура для каждого корпуса
+      if (l.type === 'tower') {
+        this.drawBox(l.gx, l.gy, 0.45, 0.45, 0.95, '#38bdf8', '#1e3a5f', '#0f2544');
+        const top = this.project(l.gx, l.gy, 1.05);
+        ctx.fillStyle = '#7dd3fc'; ctx.font = '700 18px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('✈️', top.x, top.y);
+      } else if (l.type === 'chat') {
+        this.drawBox(l.gx - 0.16, l.gy, 0.34, 0.34, 0.55, '#818cf8', '#312e81', '#1e1b4b');
+        this.drawBox(l.gx + 0.18, l.gy + 0.08, 0.32, 0.32, 0.72, '#60a5fa', '#1e40af', '#172554');
+        const top = this.project(l.gx, l.gy, 0.85);
+        ctx.font = '700 18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('💬', top.x, top.y);
+      } else if (l.type === 'brand') {
+        this.drawBox(l.gx, l.gy, 0.65, 0.45, 0.65, '#38bdf8', '#0284c7', '#0369a1');
+        const top = this.project(l.gx, l.gy, 0.78);
+        ctx.font = '700 17px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🏢', top.x, top.y);
+      } else if (l.type === 'cowork') {
+        this.drawBox(l.gx, l.gy, 0.68, 0.5, 0.48, '#f59e0b', '#92400e', '#78350f');
+        const top = this.project(l.gx, l.gy, 0.62);
+        ctx.font = '700 18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('☕', top.x, top.y);
+      } else if (l.type === 'stud') {
+        this.drawBox(l.gx, l.gy, 0.62, 0.48, 0.62, '#a78bfa', '#5b21b6', '#4c1d95');
+        const top = this.project(l.gx, l.gy, 0.76);
+        ctx.fillStyle = '#ef4444'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('● ON AIR', top.x, top.y);
+      } else if (l.type === 'dean') {
+        this.drawBox(l.gx, l.gy, 0.75, 0.52, 0.68, '#e2e8f0', '#64748b', '#475569');
+        const top = this.project(l.gx, l.gy, 0.82);
+        ctx.font = '700 18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🏛️', top.x, top.y);
+      }
+
+      // Вспышка при взрыве / вбросе
+      if (this.flashLocs[l.id] > 0) {
+        ctx.fillStyle = `rgba(239, 68, 68, ${this.flashLocs[l.id] * 0.6})`;
+        ctx.beginPath(); ctx.arc(base.x, base.y - 25, 65 * this.zoom, 0, Math.PI*2); ctx.fill();
+        this.flashLocs[l.id] = Math.max(0, this.flashLocs[l.id] - 0.03);
+      }
+
+      // Огонь
+      const fireBase = this.project(l.gx, l.gy, 0.45);
+      this.drawFire(fireBase.x, fireBase.y, sparks);
+
+      // Зелёный Щит модерации
+      if (shielded) this.drawShield(base.x, base.y);
+
+      // Подпись корпуса и бейдж огоньков
+      const lblY = base.y + 34 * this.zoom;
+      ctx.font = '700 13px sans-serif';
+      const tw = ctx.measureText(l.short).width + 54;
+      ctx.fillStyle = 'rgba(10, 15, 28, 0.88)';
+      ctx.strokeStyle = sparks >= 4 ? '#ef4444' : sparks >= 2 ? '#f97316' : shielded ? '#10b981' : 'rgba(148,163,184,0.3)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(base.x - tw/2, lblY - 14, tw, 28, 14); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'left';
+      ctx.fillText(l.short, base.x - tw/2 + 12, lblY + 4);
+      ctx.fillStyle = sparks >= 4 ? '#fca5a5' : sparks > 0 ? '#fdba74' : '#94a3b8';
+      ctx.textAlign = 'right';
+      ctx.fillText(`🔥${sparks}${shielded ? '🛡️' : ''}`, base.x + tw/2 - 10, lblY + 4);
+    });
+
+    // Обновление частиц искр
+    for (let i = this.particles.length - 1; i >= 0; i--) {
+      const pt = this.particles[i];
+      pt.x += pt.vx; pt.y += pt.vy; pt.life -= 0.025;
+      if (pt.life <= 0) { this.particles.splice(i, 1); continue; }
+      ctx.globalAlpha = pt.life;
+      ctx.fillStyle = pt.col;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, 2.5, 0, Math.PI*2); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    this.rafId = requestAnimationFrame(() => this.loop());
+  }
+};
+
+/* ============================================================================
+   5. ОСНОВНАЯ ЛОГИКА ИГРЫ
+============================================================================ */
+const Game = {
+  state: null,
+  targeting: null, // { validLocs, onSelect, label }
+  discInterval: null,
+  discSeconds: 120,
+  discPaused: false,
+  spkInterval: null,
+  spkSeconds: 25,
+
+  init() {
+    this.state = {
+      round: 1,
+      phase: 'wave', // wave -> discussion -> (dilemma in R3) -> turns -> check -> next round
+      trust: 7,
+      trustHistory: [{ label: 'Старт', val: 7 }],
+      sparks: {},
+      shields: {},
+      openedEnvelopes: [], // array of nums
+      trueEvidence: [],    // array of nums
+      falseEvidence: [],   // array of nums
+      revealedPhenomena: [], // leak ids
+      draftReady: false,
+      dept5EmergencyUsed: false,
+      dilemmaChoice: null, // 'black' | 'veto'
+      turnOrder: [1, 2, 3, 4, 5],
+      turnIdx: 0,
+      ap: 2,
+      officialPublished: false,
+      gameOver: false,
+      outcome: null // 'win' | 'pyrrhic' | 'lose'
+    };
+    LOCATIONS.forEach(l => {
+      this.state.sparks[l.id] = l.startSparks;
+      this.state.shields[l.id] = false;
+    });
+    this.targeting = null;
+    this.clearTimers();
+    document.getElementById('turn-panel').classList.remove('open');
+    document.getElementById('discussion-timer').classList.remove('open');
+    Map3D.init();
+    Map3D.focusLocation(null);
+    this.updateHUD();
+  },
+
+  clearTimers() {
+    if (this.discInterval) clearInterval(this.discInterval);
+    if (this.spkInterval) clearInterval(this.spkInterval);
+  },
+
+  changeTrust(delta, reason) {
+    const prev = this.state.trust;
+    this.state.trust = Math.max(0, Math.min(10, this.state.trust + delta));
+    if (this.state.trust !== prev) {
+      this.state.trustHistory.push({ label: reason || `Р${this.state.round}`, val: this.state.trust });
+      App.toast(`${delta > 0 ? '📈' : '📉'} Доверие ${delta > 0 ? '+' : ''}${delta} (${reason})`);
+    }
+    this.updateHUD();
+    if (this.state.trust <= 0 && !this.state.gameOver) {
+      this.endGame('lose', 'Шкала Доверия упала до 0 — кризис вышел из-под контроля.');
+    }
+  },
+
+  updateHUD() {
+    const s = this.state;
+    const clocks = ['14:00', '15:15', '16:30', '17:30'];
+    document.getElementById('hud-round').textContent = s.round;
+    document.getElementById('hud-clock').textContent = clocks[s.round - 1] || '18:00';
+    document.getElementById('hud-evidence').textContent = s.trueEvidence.length;
+
+    const phaseNames = {
+      wave: 'Новая волна вбросов',
+      discussion: 'Обсуждение за столами',
+      dilemma: 'Этическая дилемма',
+      turns: 'Выходы спикеров',
+      check: 'Проверка поля'
+    };
+    document.getElementById('hud-phase').textContent = phaseNames[s.phase] || '';
+
+    // Шкала Доверия
+    const tv = document.getElementById('trust-value');
+    tv.textContent = `${s.trust} / 10`;
+    tv.style.color = s.trust >= 7 ? '#10b981' : s.trust >= 4 ? '#f59e0b' : '#ef4444';
+    const segs = document.getElementById('trust-segments');
+    const cls = s.trust >= 7 ? 'high' : s.trust >= 4 ? 'mid' : 'low';
+    segs.innerHTML = Array.from({ length: 10 }, (_, i) =>
+      `<div class="trust-seg ${i < s.trust ? 'on ' + cls : ''}"></div>`
+    ).join('');
+
+    // Главная кнопка внизу
+    const btn = document.getElementById('main-step-btn');
+    if (s.phase === 'wave') {
+      btn.style.display = 'inline-flex';
+      btn.textContent = `Открыть волну вбросов Раунда ${s.round} →`;
+    } else if (s.phase === 'check') {
+      btn.style.display = 'inline-flex';
+      btn.textContent = `Провести проверку поля (конец Раунда ${s.round}) →`;
+    } else {
+      btn.style.display = 'none';
+    }
+  },
+
+  nextStep() {
+    AudioEngine.click();
+    if (this.state.phase === 'wave') this.showWaveCard(0);
+    else if (this.state.phase === 'check') this.runFieldCheck();
+  },
+
+  /* --- ФАЗА 1: НОВАЯ ВОЛНА (2 карты вбросов) --- */
+  showWaveCard(idxInRound) {
+    const roundLeaks = LEAKS.filter(l => l.round === this.state.round);
+    const leak = roundLeaks[idxInRound];
+    if (!leak) {
+      this.startDiscussion();
+      return;
+    }
+    AudioEngine.spark();
+    const hitLocs = leak.apply(this.state);
+    hitLocs.forEach(id => Map3D.flash(id));
+    if (hitLocs[0]) Map3D.focusLocation(hitLocs[0], 1.18);
+    this.updateHUD();
+
+    const revealed = this.state.revealedPhenomena.includes(leak.id);
+    App.openModal(`
+      <div class="leak-badge">⚡ Раунд ${leak.round} · Вброс #${leak.id}</div>
+      <h2 class="leak-title">${leak.title}</h2>
+      <p class="leak-text">${leak.desc}</p>
+      <div class="leak-effect">🔥 Эффект на карте: ${leak.effectText}</div>
+      <div class="phenomenon-box">
+        <div>
+          <div style="font-size:11px;text-transform:uppercase;color:var(--purple);font-weight:700;">Когнитивное искажение (для Стола №5)</div>
+          <div id="phen-val" style="font-size:15px;font-weight:700;margin-top:2px;">${revealed ? leak.phenomenon : 'Скрыто до ответа медиапсихологов'}</div>
+        </div>
+        ${revealed ? '' : `<button class="btn btn-secondary btn-sm" onclick="document.getElementById('phen-val').textContent='${leak.phenomenon}';this.remove()">Показать феномен</button>`}
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="App.closeModal();Game.showWaveCard(${idxInRound + 1})">
+          ${idxInRound === 0 ? 'Открыть второй вброс →' : 'Начать обсуждение (2:00) →'}
+        </button>
+      </div>
+    `);
+  },
+
+  /* --- ФАЗА 2: ОБСУЖДЕНИЕ 2:00 --- */
+  startDiscussion() {
+    Map3D.focusLocation(null);
+    this.state.phase = 'discussion';
+    this.discSeconds = 120;
+    this.discPaused = false;
+    this.updateHUD();
+    document.getElementById('discussion-timer').classList.add('open');
+    document.getElementById('btn-disc-toggle').textContent = '⏸ Пауза';
+    this.renderDiscTimer();
+    if (this.discInterval) clearInterval(this.discInterval);
+    this.discInterval = setInterval(() => {
+      if (this.discPaused) return;
+      this.discSeconds--;
+      this.renderDiscTimer();
+      if (this.discSeconds <= 10 && this.discSeconds > 0) AudioEngine.tick();
+      if (this.discSeconds <= 0) {
+        clearInterval(this.discInterval);
+        AudioEngine.push();
+        App.toast('⏰ Время обсуждения вышло!');
+      }
+    }, 1000);
+  },
+
+  renderDiscTimer() {
+    const m = String(Math.floor(this.discSeconds / 60)).padStart(2, '0');
+    const s = String(this.discSeconds % 60).padStart(2, '0');
+    const el = document.getElementById('disc-digits');
+    el.textContent = `${m}:${s}`;
+    el.classList.toggle('warn', this.discSeconds <= 20);
+  },
+
+  toggleDiscussionTimer() {
+    this.discPaused = !this.discPaused;
+    document.getElementById('btn-disc-toggle').textContent = this.discPaused ? '▶ Продолжить' : '⏸ Пауза';
+  },
+
+  finishDiscussion() {
+    if (this.discInterval) clearInterval(this.discInterval);
+    document.getElementById('discussion-timer').classList.remove('open');
+    if (this.state.round === 3 && !this.state.dilemmaChoice) {
+      this.openDilemma();
+    } else {
+      this.startTurns();
+    }
+  },
+
+  /* --- ОСОБЫЙ ШАГ РАУНДА 3: ЭТИЧЕСКАЯ ДИЛЕММА №6 (15 СЕК) --- */
+  openDilemma() {
+    this.state.phase = 'dilemma';
+    this.updateHUD();
+    let sec = 15;
+    const renderDilemma = () => {
+      App.openModal(`
+        <div class="leak-badge" style="background:rgba(245,158,11,0.2);color:#fcd34d;border-color:#f59e0b;">⚖️ Раунд 3 · Этическая дилемма (15 сек)</div>
+        <h2 class="leak-title">Снос канала и контр-слив</h2>
+        <p class="leak-text">Айтишники предлагают закидать канал «Сливы кампуса» ботами-жалобами до блокировки и слить компромат на предполагаемого админа. Решение нужно принять за <strong><span id="dil-sec">${sec}</span> сек</strong>.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;">
+          <button class="btn btn-danger" style="flex-direction:column;padding:18px;align-items:flex-start;text-align:left;" onclick="Game.resolveDilemma('black')">
+            <span style="font-size:16px;">🔥 Принять сделку («Чёрный PR»)</span>
+            <span style="font-size:12px;font-weight:400;opacity:0.9;margin-top:4px;">Снять 4 любых огонька с карты, НО Доверие −3 (утечка в СМИ о цензуре).</span>
+          </button>
+          <button class="btn btn-emerald" style="flex-direction:column;padding:18px;align-items:flex-start;text-align:left;" onclick="Game.resolveDilemma('veto')">
+            <span style="font-size:16px;">🛡️ Отказ / Вето Стола №5 (0 ОД)</span>
+            <span style="font-size:12px;font-weight:400;opacity:0.95;margin-top:4px;">Предотвратить падение Доверия, получить +1 к Доверию и +1 огонёк в Потоковый чат.</span>
+          </button>
+        </div>
+      `, false);
+    };
+    renderDilemma();
+    if (this.spkInterval) clearInterval(this.spkInterval);
+    this.spkInterval = setInterval(() => {
+      sec--;
+      const el = document.getElementById('dil-sec');
+      if (el) el.textContent = Math.max(0, sec);
+      if (sec <= 5 && sec > 0) AudioEngine.tick();
+      if (sec <= 0) clearInterval(this.spkInterval);
+    }, 1000);
+  },
+
+  resolveDilemma(choice) {
+    if (this.spkInterval) clearInterval(this.spkInterval);
+    this.state.dilemmaChoice = choice;
+    App.closeModal();
+    if (choice === 'veto') {
+      AudioEngine.shield();
+      this.state.sparks.chat += 1;
+      Map3D.flash('chat');
+      this.changeTrust(1, 'Этическое вето Стола №5');
+      this.startTurns();
+    } else {
+      AudioEngine.explosion();
+      this.changeTrust(-3, 'Сделка «Чёрный PR» (утечка о цензуре)');
+      if (this.state.gameOver) return;
+      // Ведущий кликом снимает 4 любых огонька
+      let left = 4;
+      const pickNext = () => {
+        const hasAny = LOCATIONS.filter(l => this.state.sparks[l.id] > 0).map(l => l.id);
+        if (left <= 0 || hasAny.length === 0) {
+          this.cancelTargeting();
+          this.startTurns();
+          return;
+        }
+        this.startTargeting(hasAny, `Чёрный PR: снимите ещё ${left} огонёк(а) на карте`, (locId) => {
+          this.state.sparks[locId] = Math.max(0, this.state.sparks[locId] - 1);
+          left--;
+          pickNext();
+        });
+      };
+      pickNext();
+    }
+  },
+
+  /* --- ФАЗА 3: ВЫХОДЫ СПИКЕРОВ --- */
+  startTurns() {
+    this.state.phase = 'turns';
+    this.state.turnOrder = this.state.round === 4 ? [1, 2, 3, 5, 4] : [1, 2, 3, 4, 5];
+    this.state.turnIdx = 0;
+    this.state.ap = 2;
+    this.updateHUD();
+    this.renderTurnPanel();
+  },
+
+  nextTurn() {
+    this.cancelTargeting();
+    if (this.spkInterval) clearInterval(this.spkInterval);
+    this.state.turnIdx++;
+    if (this.state.turnIdx >= this.state.turnOrder.length) {
+      document.getElementById('turn-panel').classList.remove('open');
+      this.state.phase = 'check';
+      this.updateHUD();
+      return;
+    }
+    this.state.ap = 2;
+    this.renderTurnPanel();
+  },
+
+  startSpeakerTimer(seconds) {
+    if (this.spkInterval) clearInterval(this.spkInterval);
+    this.spkSeconds = seconds;
+    const el = document.getElementById('spk-time');
+    if (el) el.textContent = `${this.spkSeconds} сек`;
+    this.spkInterval = setInterval(() => {
+      this.spkSeconds--;
+      const e2 = document.getElementById('spk-time');
+      if (e2) e2.textContent = `${Math.max(0, this.spkSeconds)} сек`;
+      if (this.spkSeconds <= 5 && this.spkSeconds > 0) AudioEngine.tick();
+      if (this.spkSeconds <= 0) { clearInterval(this.spkInterval); AudioEngine.push(); }
+    }, 1000);
+  },
+
+  renderTurnPanel() {
+    const s = this.state;
+    const deptId = s.turnOrder[s.turnIdx];
+    const dept = DEPARTMENTS.find(d => d.id === deptId);
+    const panel = document.getElementById('turn-panel');
+    panel.classList.add('open');
+
+    const evCount = s.trueEvidence.length;
+    const isR4 = s.round === 4;
+    const actions = this.getDeptActions(deptId, evCount, isR4);
+
+    panel.innerHTML = `
+      <div class="dept-header">
+        <div>
+          <div class="dept-num" style="color:${dept.color}">Стол №${dept.id} · Ход ${s.turnIdx + 1}/5</div>
+          <div class="dept-name">${dept.name}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Зона: ${dept.zone}</div>
+        </div>
+        <div class="ap-badge">${s.ap} ОД</div>
+      </div>
+
+      <div class="speaker-timer-bar">
+        <div>
+          <div style="font-size:11px;color:var(--muted);font-weight:700;">ЭСТАФЕТА ГОЛОСА (новый спикер)</div>
+          <div class="speaker-time" id="spk-time">${isR4 && deptId === 4 ? '40 сек' : '25 сек'}</div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="Game.startSpeakerTimer(${isR4 && deptId === 4 ? 40 : 25})">▶ Старт</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${actions.map(a => `
+          <button class="action-card" ${a.disabled ? 'disabled' : ''} onclick="Game.triggerAction('${a.id}')">
+            <div class="action-top">
+              <span class="action-title">${a.title}</span>
+              <span class="action-cost">${a.cost} ОД</span>
+            </div>
+            <div class="action-desc">${a.desc}</div>
+            ${a.hint ? `<div class="action-hint">💡 ${a.hint}</div>` : ''}
+          </button>
+        `).join('')}
+      </div>
+
+      <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:8px;">
+        <button class="btn btn-primary" style="width:100%;" onclick="Game.nextTurn()">
+          ${s.turnIdx < 4 ? 'Завершить ход стола →' : 'К проверке поля →'}
+        </button>
+      </div>
+    `;
+  },
+
+  getDeptActions(deptId, ev, isR4) {
+    const ap = this.state.ap;
+    const s = this.state;
+    if (deptId === 1) return [
+      { id: 'd1_env', title: '🔍 Проверка источника', cost: 1, disabled: ap < 1 || s.openedEnvelopes.length >= 8,
+        desc: 'Вскрыть 1 закрытый конверт из колоды «Улики и факты». Истинная улика → в базу, ложная → в сброс.' },
+      { id: 'd1_proof', title: '⚡ Экспресс-пруф', cost: 1, disabled: ap < 1 || ev < 1,
+        desc: 'Нужна ≥ 1 истинная улика. Снять 1 огонёк с любой локации.' },
+      { id: 'd1_summary', title: '📊 Аналитическая сводка', cost: 2, disabled: ap < 2 || ev < 2,
+        desc: 'Нужно ≥ 2 истинных улик. Снять 2 огонька из разных сред (1 онлайн + 1 офлайн).' }
+    ];
+    if (deptId === 2) return [
+      { id: 'd2_hold', title: '💬 Буферный ответ (Holding Statement)', cost: 1, disabled: ap < 1,
+        desc: 'Онлайн-локация: снять 1 огонёк.',
+        hint: 'Проверьте отсутствие красных флагов SMM: агрессии/сарказма, угроз без фактов, позиции оправдания.' },
+      { id: 'd2_shield', title: '🛡️ Щит модерации / Режим паузы', cost: 1, disabled: ap < 1,
+        desc: 'Онлайн-локация: поставить зелёный щит до конца раунда.' },
+      { id: 'd2_pin', title: '📌 Закреп с фактом', cost: 2, disabled: ap < 2 || ev < 1,
+        desc: 'Нужна ≥ 1 улика. Онлайн-локация: снять 2 огонька и сразу поставить зелёный щит.' }
+    ];
+    if (deptId === 3) return [
+      { id: 'd3_talk', title: '🤝 Разговор на месте', cost: 1, disabled: ap < 1,
+        desc: 'Офлайн-локация: снять 1 огонёк.',
+        hint: 'Скрипты: метод Сократа / профессиональная позиция / деловой апдейт.' },
+      { id: 'd3_status', title: '📋 Деловой статус-апдейт', cost: 2, disabled: ap < 2 || ev < 1,
+        desc: 'Нужна ≥ 1 улика. Деканат или Студсовет: снять 2 огонька и поставить зелёный щит.' },
+      { id: 'd3_spiral', title: '🌱 Выход из «спирали молчания»', cost: 2, disabled: ap < 2,
+        desc: 'Коворкинг или Студсовет: снять 1 огонёк и поднять Доверие на +1.' }
+    ];
+    if (deptId === 4) {
+      const refCost = s.draftReady ? 1 : 2;
+      return [
+        { id: 'd4_comment', title: '🎙️ Оперативный комментарий', cost: 1, disabled: ap < 1,
+          desc: 'Снять 1 огонёк в любой точке 3D-карты.' },
+        { id: 'd4_draft', title: '📝 Подготовка драфта', cost: 1, disabled: ap < 1 || s.draftReady || (s.round !== 2 && s.round !== 3) || ev < 2,
+          desc: 'Раунд 2 или 3 + ≥ 2 улик. Снижает стоимость финального опровержения в Р4 с 2 ОД до 1 ОД.' },
+        { id: 'd4_official', title: '📢 Официальное опровержение', cost: refCost, disabled: ap < refCost || !isR4 || ev < 3,
+          desc: 'Раунд 4 + ≥ 3 истинных улик (40 сек). Формула «Сэндвич правды» → тушит ВСЕ огоньки на карте!',
+          hint: 'Правда → Разбор манипуляции → Правда и позиция.' }
+      ];
+    }
+    return [
+      { id: 'd5_bias', title: '🧠 Разбор когнитивного искажения', cost: 1, disabled: ap < 1,
+        desc: 'Назвать феномен текущего вброса и контрмеру → +1 к Доверию (макс. 10).' },
+      { id: 'd5_calm', title: '☕ Эмоциональная разгрузка', cost: 1, disabled: ap < 1,
+        desc: 'Коворкинг или Деканат: снять 1 огонёк.' },
+      { id: 'd5_emerg', title: '💚 Экстренная поддержка команды', cost: 2, disabled: ap < 2 || s.dept5EmergencyUsed,
+        desc: '1 раз за игру! Коворкинг или Потоковый чат: снять 1 огонёк и поднять Доверие на +2.' }
+    ];
+  },
+
+  triggerAction(id) {
+    AudioEngine.click();
+    const online = ['tg', 'chat', 'brand'];
+    const offline = ['cowork', 'stud', 'dean'];
+    const all = LOCATIONS.map(l => l.id);
+
+    if (id === 'd1_env') { this.openEnvelopesModal(); return; }
+    if (id === 'd1_proof') {
+      this.startTargeting(all, 'Экспресс-пруф: выберите локацию (−1 огонёк)', (loc) => {
+        this.spendAP(1); this.removeSparks(loc, 1);
+      });
+    } else if (id === 'd1_summary') {
+      this.startTargeting(online, 'Аналитическая сводка (шаг 1/2): выберите ОНЛАЙН-локацию', (loc1) => {
+        this.startTargeting(offline, 'Аналитическая сводка (шаг 2/2): выберите ОФЛАЙН-локацию', (loc2) => {
+          this.spendAP(2); this.removeSparks(loc1, 1); this.removeSparks(loc2, 1);
+        });
+      });
+    } else if (id === 'd2_hold') {
+      this.startTargeting(online, 'Буферный ответ: выберите ОНЛАЙН-локацию (−1 огонёк)', (loc) => {
+        this.spendAP(1); this.removeSparks(loc, 1);
+      });
+    } else if (id === 'd2_shield') {
+      this.startTargeting(online, 'Щит модерации: выберите ОНЛАЙН-локацию', (loc) => {
+        this.spendAP(1); this.state.shields[loc] = true; AudioEngine.shield();
+        App.toast('🛡️ Зелёный щит установлен до конца раунда');
+      });
+    } else if (id === 'd2_pin') {
+      this.startTargeting(online, 'Закреп с фактом: выберите ОНЛАЙН-локацию (−2 огонька + Щит)', (loc) => {
+        this.spendAP(2); this.removeSparks(loc, 2); this.state.shields[loc] = true; AudioEngine.shield();
+      });
+    } else if (id === 'd3_talk') {
+      this.startTargeting(offline, 'Разговор на месте: выберите ОФЛАЙН-локацию (−1 огонёк)', (loc) => {
+        this.spendAP(1); this.removeSparks(loc, 1);
+      });
+    } else if (id === 'd3_status') {
+      this.startTargeting(['dean', 'stud'], 'Деловой статус-апдейт: Деканат или Студсовет (−2 + Щит)', (loc) => {
+        this.spendAP(2); this.removeSparks(loc, 2); this.state.shields[loc] = true; AudioEngine.shield();
+      });
+    } else if (id === 'd3_spiral') {
+      this.startTargeting(['cowork', 'stud'], 'Выход из спирали молчания: Коворкинг или Студсовет (−1 и +1 Доверие)', (loc) => {
+        this.spendAP(2); this.removeSparks(loc, 1); this.changeTrust(1, 'Выход из спирали молчания');
+      });
+    } else if (id === 'd4_comment') {
+      this.startTargeting(all, 'Оперативный комментарий: выберите любую локацию (−1 огонёк)', (loc) => {
+        this.spendAP(1); this.removeSparks(loc, 1);
+      });
+    } else if (id === 'd4_draft') {
+      this.spendAP(1); this.state.draftReady = true; AudioEngine.shield();
+      App.toast('📝 Драфт «Сэндвича правды» готов! Опровержение в Р4 будет стоить 1 ОД.');
+    } else if (id === 'd4_official') {
+      this.openOfficialModal();
+    } else if (id === 'd5_bias') {
+      this.openBiasModal();
+    } else if (id === 'd5_calm') {
+      this.startTargeting(['cowork', 'dean'], 'Эмоциональная разгрузка: Коворкинг или Деканат (−1 огонёк)', (loc) => {
+        this.spendAP(1); this.removeSparks(loc, 1);
+      });
+    } else if (id === 'd5_emerg') {
+      this.startTargeting(['cowork', 'chat'], 'Экстренная поддержка: Коворкинг или Потоковый чат (−1 и +2 Доверие)', (loc) => {
+        this.spendAP(2); this.state.dept5EmergencyUsed = true;
+        this.removeSparks(loc, 1); this.changeTrust(2, 'Экстренная поддержка команды');
+      });
+    }
+  },
+
+  spendAP(cost) {
+    this.state.ap = Math.max(0, this.state.ap - cost);
+    this.cancelTargeting();
+    this.updateHUD();
+    this.renderTurnPanel();
+  },
+
+  removeSparks(locId, n) {
+    this.state.sparks[locId] = Math.max(0, this.state.sparks[locId] - n);
+    AudioEngine.click();
+    Map3D.focusLocation(locId, 1.12);
+    setTimeout(() => Map3D.focusLocation(null), 900);
+  },
+
+  startTargeting(validLocs, label, onSelect) {
+    this.targeting = { validLocs, onSelect };
+    document.getElementById('map-canvas').classList.add('targeting');
+    document.getElementById('target-banner-text').textContent = label;
+    document.getElementById('target-banner').classList.add('show');
+  },
+
+  cancelTargeting() {
+    this.targeting = null;
+    document.getElementById('map-canvas').classList.remove('targeting');
+    document.getElementById('target-banner').classList.remove('show');
+  },
+
+  handleLocationClick(locId) {
+    if (!this.targeting || !this.targeting.validLocs.includes(locId)) return;
+    const cb = this.targeting.onSelect;
+    this.cancelTargeting();
+    cb(locId);
+  },
+
+  /* --- МОДАЛКА 8 КОНВЕРТОВ (Стол №1) --- */
+  openEnvelopesModal() {
+    const s = this.state;
+    App.openModal(`
+      <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">📁 Колода «Улики и факты» (1 ОД = 1 конверт)</h2>
+      <p style="font-size:14px;color:var(--muted);">Выберите номер конверта, который вскрывает Стол №1. Собрано истинных улик: <strong style="color:var(--shield)">${s.trueEvidence.length} / 3+</strong></p>
+      <div class="envelopes-grid">
+        ${ENVELOPES.map(e => {
+          const opened = s.openedEnvelopes.includes(e.num);
+          const cls = opened ? (e.isTrue ? 'opened-true' : 'opened-false') : '';
+          return `
+            <button class="envelope-item ${cls}" ${opened ? 'disabled' : ''} onclick="Game.openEnvelope(${e.num})">
+              <div class="wax-seal">${e.num}</div>
+              <div style="font-weight:700;font-size:14px;">${opened ? e.title : 'Конверт №' + e.num}</div>
+              <div style="font-size:11px;color:var(--muted);">${opened ? (e.isTrue ? '✅ Истинная улика' : '❌ Ложный след') : 'Запечатано'}</div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="btn btn-secondary btn-sm" onclick="App.closeModal()">Закрыть</button>
+      </div>
+    `, true, true);
+  },
+
+  openEnvelope(num) {
+    const e = ENVELOPES.find(x => x.num === num);
+    if (!e || this.state.openedEnvelopes.includes(num)) return;
+    AudioEngine.envelope();
+    this.state.openedEnvelopes.push(num);
+    if (e.isTrue) this.state.trueEvidence.push(num);
+    else this.state.falseEvidence.push(num);
+    this.spendAP(1);
+
+    App.openModal(`
+      <div class="leak-badge" style="background:${e.isTrue ? 'rgba(16,185,129,0.2)' : 'rgba(239,68,68,0.2)'};color:${e.isTrue ? '#6ee7b7' : '#fca5a5'};border-color:${e.isTrue ? '#10b981' : '#ef4444'};">
+        Конверт №${e.num} · ${e.isTrue ? '✅ ИСТИННАЯ УЛИКА' : '❌ ЛОЖНЫЙ СЛЕД (в сброс)'}
+      </div>
+      <h2 class="leak-title">${e.title}</h2>
+      <p class="leak-text">${e.text}</p>
+      ${e.isTrue ? '' : `<div class="leak-effect" style="color:#fca5a5;">⚠️ Ловушка: ${e.trap}</div>`}
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="App.closeModal()">Принять в штаб</button>
+      </div>
+    `);
+  },
+
+  /* --- РАЗБОР КОГНИТИВНОГО ИСКАЖЕНИЯ (Стол №5) --- */
+  openBiasModal() {
+    const roundLeaks = LEAKS.filter(l => l.round === this.state.round);
+    App.openModal(`
+      <h2 style="font-size:22px;font-weight:800;margin-bottom:8px;">🧠 Разбор когнитивного искажения (Стол №5)</h2>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Если спикер Стола №5 верно назвал феномен одного из вбросов и предложил контрмеру, подтвердите разбор (+1 к Доверию):</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">
+        ${roundLeaks.map(l => `
+          <div style="background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;padding:12px 14px;">
+            <div style="font-weight:700;">Вброс «${l.title}»</div>
+            <div style="font-size:14px;color:var(--purple);margin-top:4px;">Феномен: <strong>${l.phenomenon}</strong></div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn btn-secondary" onclick="App.closeModal()">Отмена</button>
+        <button class="btn btn-emerald" onclick="Game.confirmBias()">Подтвердить разбор (+1 Доверие)</button>
+      </div>
+    `);
+  },
+
+  confirmBias() {
+    LEAKS.filter(l => l.round === this.state.round).forEach(l => {
+      if (!this.state.revealedPhenomena.includes(l.id)) this.state.revealedPhenomena.push(l.id);
+    });
+    App.closeModal();
+    this.spendAP(1);
+    this.changeTrust(1, 'Разбор когнитивного искажения (Стол №5)');
+  },
+
+  /* --- ОФИЦИАЛЬНОЕ ОПРОВЕРЖЕНИЕ (Стол №4, Раунд 4) --- */
+  openOfficialModal() {
+    this.startSpeakerTimer(40);
+    App.openModal(`
+      <div class="leak-badge" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:#10b981;">📢 Финальный шаг · 40 секунд</div>
+      <h2 class="leak-title">Официальное опровержение («Сэндвич правды»)</h2>
+      <p class="leak-text">Спикер Стола №4 зачитывает официальное заявление на базе <strong>${this.state.trueEvidence.length} истинных улик</strong>. Проверьте структуру:</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;font-size:14px;">
+        <div style="padding:10px 14px;background:rgba(16,185,129,0.1);border-radius:10px;">1. <strong>Правда:</strong> чёткий факт победы и прозрачности конкурса.</div>
+        <div style="padding:10px 14px;background:rgba(249,115,22,0.1);border-radius:10px;">2. <strong>Разбор манипуляции:</strong> как именно обрезали скриншот и исказили контекст.</div>
+        <div style="padding:10px 14px;background:rgba(56,189,248,0.1);border-radius:10px;">3. <strong>Правда и позиция:</strong> подтверждённые доказательства и дальнейшие шаги.</div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn btn-secondary" onclick="App.closeModal()">Отмена</button>
+        <button class="btn btn-emerald" onclick="Game.publishOfficial()">✅ Опубликовать опровержение и потушить карту!</button>
+      </div>
+    `);
+  },
+
+  publishOfficial() {
+    const cost = this.state.draftReady ? 1 : 2;
+    this.state.officialPublished = true;
+    App.closeModal();
+    this.spendAP(cost);
+    LOCATIONS.forEach(l => { this.state.sparks[l.id] = 0; });
+    AudioEngine.win();
+    if (this.state.trust >= 5) {
+      this.endGame('win', 'Официальное опровержение вышло до 18:00, все очаги паники потушены, Доверие сохранено!');
+    } else {
+      this.endGame('pyrrhic', 'Опровержение вышло и грант спасён, но репутационный урон оказался тяжёлым (Доверие 1–4).');
+    }
+  },
+
+  /* --- ФАЗА 4: ПРОВЕРКА ПОЛЯ (КОНЕЦ РАУНДА) --- */
+  runFieldCheck() {
+    const logs = [];
+    let explosions = 0;
+    LOCATIONS.forEach(l => {
+      const sp = this.state.sparks[l.id];
+      const sh = this.state.shields[l.id];
+      if (sh) {
+        logs.push(`🛡️ <strong>${l.short}</strong>: защищена зелёным щитом (без потерь).`);
+      } else if (sp >= 4) {
+        explosions++;
+        Map3D.flash(l.id);
+        logs.push(`💥 <strong>${l.short}</strong> (${sp} 🔥): ИНФОРМАЦИОННЫЙ ВЗРЫВ → Доверие −2!`);
+      } else if (sp >= 2) {
+        this.state.sparks[l.id] += 1;
+        logs.push(`🔥 <strong>${l.short}</strong> (${sp}→${sp+1} 🔥): Эффект молчания (+1 огонёк).`);
+      } else {
+        logs.push(`✅ <strong>${l.short}</strong> (${sp} 🔥): спокойно.`);
+      }
+      this.state.shields[l.id] = false; // снимаем все щиты
+    });
+
+    if (explosions > 0) {
+      AudioEngine.explosion();
+      this.changeTrust(-2 * explosions, `Информационный взрыв (Р${this.state.round})`);
+    } else {
+      AudioEngine.shield();
+    }
+    if (this.state.gameOver) return;
+
+    App.openModal(`
+      <h2 class="leak-title">🔎 Проверка поля · Итог Раунда ${this.state.round}</h2>
+      <div style="display:flex;flex-direction:column;gap:8px;margin:14px 0 20px;font-size:14px;line-height:1.45;">
+        ${logs.map(x => `<div style="padding:8px 12px;background:rgba(255,255,255,0.04);border-radius:10px;">${x}</div>`).join('')}
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:18px;">Все зелёные щиты сняты с карты.</p>
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="App.closeModal();Game.afterFieldCheck()">
+          ${this.state.round < 4 ? `Перейти к Раунду ${this.state.round + 1} →` : 'Подвести итоги партии →'}
+        </button>
+      </div>
+    `);
+  },
+
+  afterFieldCheck() {
+    if (this.state.round >= 4) {
+      if (!this.state.officialPublished) {
+        this.endGame('lose', 'Наступило 18:00. Штаб не успел выпустить Официальное опровержение на базе ≥ 3 истинных улик.');
+      }
+      return;
+    }
+    this.state.round++;
+    this.state.phase = 'wave';
+    this.updateHUD();
+  },
+
+  /* --- ФИНАЛ И ДЕБРИФИНГ --- */
+  endGame(outcome, subtitle) {
+    this.state.gameOver = true;
+    this.state.outcome = outcome;
+    this.clearTimers();
+    if (outcome === 'lose') AudioEngine.lose(); else AudioEngine.win();
+
+    const titles = {
+      win: '🏆 ПОЛНАЯ ПОБЕДА ШТАБА!',
+      pyrrhic: '⚖️ ЧАСТИЧНАЯ («ПИРРОВА») ПОБЕДА',
+      lose: '🔥 ПОРАЖЕНИЕ: КРИЗИС НЕ ПОТУШЕН'
+    };
+    const colors = { win: '#10b981', pyrrhic: '#f59e0b', lose: '#ef4444' };
+
+    // SVG-график динамики Доверия
+    const hist = this.state.trustHistory;
+    const gw = 600, gh = 170, pad = 28;
+    const pts = hist.map((h, i) => {
+      const x = pad + (hist.length === 1 ? 0 : (i / (hist.length - 1)) * (gw - pad * 2));
+      const y = gh - pad - (h.val / 10) * (gh - pad * 2);
+      return { x, y, val: h.val, label: h.label };
+    });
+    const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+
+    document.getElementById('debrief-content').innerHTML = `
+      <div class="outcome-banner" style="border-color:${colors[outcome]};">
+        <div style="font-size:13px;font-weight:800;text-transform:uppercase;color:${colors[outcome]};letter-spacing:0.08em;">Итог партии · 18:00</div>
+        <h1 style="font-size:32px;font-weight:800;margin:6px 0 10px;">${titles[outcome]}</h1>
+        <p style="font-size:16px;color:#cbd5e1;margin-bottom:18px;">${subtitle}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <span class="pill">Итоговое Доверие: <strong>${this.state.trust}/10</strong></span>
+          <span class="pill">Истинных улик: <strong>${this.state.trueEvidence.length}/4</strong></span>
+          <span class="pill">Ложных следов: <strong>${this.state.falseEvidence.length}</strong></span>
+          <span class="pill">Официальное опровержение: <strong>${this.state.officialPublished ? 'Вышло' : 'Нет'}</strong></span>
+        </div>
+      </div>
+
+      <div class="debrief-box">
+        <h3>📈 Динамика Шкалы Доверия за партию</h3>
+        <svg viewBox="0 0 ${gw} ${gh}" style="width:100%;max-height:210px;background:rgba(0,0,0,0.25);border-radius:12px;">
+          <line x1="${pad}" y1="${gh-pad}" x2="${gw-pad}" y2="${gh-pad}" stroke="rgba(255,255,255,0.15)"/>
+          <line x1="${pad}" y1="${pad}" x2="${gw-pad}" y2="${pad}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4"/>
+          <path d="${pathD}" fill="none" stroke="${colors[outcome]}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          ${pts.map(p => `
+            <circle cx="${p.x}" cy="${p.y}" r="5" fill="#fff" stroke="${colors[outcome]}" stroke-width="2.5"/>
+            <text x="${p.x}" y="${p.y - 10}" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">${p.val}</text>
+          `).join('')}
+        </svg>
+      </div>
+
+      <div class="debrief-grid">
+        <div class="debrief-box">
+          <h3>💬 Вопросы для обсуждения в аудитории</h3>
+          <ul class="debrief-list">
+            <li>1. Какой вброс вызвал самую сильную эмоциональную реакцию и почему?</li>
+            <li>2. Как правило «Эстафета голоса» и жёсткий лимит 25 секунд повлияли на чёткость формулировок?</li>
+            <li>3. Какие аргументы прозвучали в Раунде 3 при обсуждении «чёрного PR» (Эффект Стрейзанд)?</li>
+            <li>4. Почему «кружочек подруги» и «портфолио на Behance» не работают как доказательства в кризисе?</li>
+          </ul>
+        </div>
+        <div class="debrief-box">
+          <h3>🧠 Медиапсихологические феномены партии</h3>
+          <ul class="debrief-list">
+            ${LEAKS.map(l => `<li><strong>${l.phenomenon}</strong> — вброс «${l.title}»</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:8px;">
+        <button class="btn btn-primary" onclick="App.startDirectMap()">🔄 Сыграть новую партию</button>
+        <button class="btn btn-secondary" onclick="App.goHome()">🏠 На главный экран</button>
+      </div>
+    `;
+    App.showScreen('debrief-screen');
+  }
+};
+
+/* ============================================================================
+   6. УПРАВЛЕНИЕ ПРИЛОЖЕНИЕМ, МОДАЛКИ И ПУЛЬТ ВЕДУЩЕГО
+============================================================================ */
+const App = {
+  showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  },
+  goHome() {
+    Prologue.stop();
+    Game.clearTimers();
+    this.showScreen('home-screen');
+  },
+  startWithPrologue() {
+    AudioEngine.click();
+    this.showScreen('prologue-screen');
+    Prologue.start();
+  },
+  startDirectMap() {
+    AudioEngine.click();
+    this.showScreen('game-screen');
+    Game.init();
+  },
+  openModal(html, closable = true, wide = false) {
+    const ov = document.getElementById('modal-overlay');
+    const card = document.getElementById('modal-card');
+    card.className = 'modal-card' + (wide ? ' wide' : '');
+    card.innerHTML = html;
+    ov.classList.add('open');
+    ov.onclick = (e) => { if (closable && e.target === ov) this.closeModal(); };
+  },
+  closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+  },
+  toast(msg) {
+    const wrap = document.getElementById('toast-wrap');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  },
+  openRulesModal() {
+    this.openModal(`
+      <h2 class="leak-title">📘 Краткие правила «Вирус слуха»</h2>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:#cbd5e1;line-height:1.5;margin-bottom:20px;">
+        <p><strong>Цель:</strong> за 4 раунда (до 18:00) собрать <strong>≥ 3 истинных улик</strong>, удержать Шкалу Доверия выше 0 и в Раунде 4 выпустить <strong>Официальное опровержение</strong> от Стола №4.</p>
+        <p><strong>Ход раунда:</strong> 2 карты вбросов → 2 мин обсуждения → [в Р3: Этическая дилемма 15 сек] → выходы спикеров 5 столов (по 2 ОД на стол, 25 сек на спикера, правило «Эстафета голоса») → Проверка поля.</p>
+        <p><strong>Проверка поля (если нет зелёного щита):</strong> 4+ огоньков = Информационный взрыв (Доверие −2); 2–3 огонька = Эффект молчания (+1 огонёк). После проверки все щиты снимаются.</p>
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="App.closeModal()">Понятно</button>
+      </div>
+    `);
+  },
+  openGMModal() {
+    if (!Game.state) return;
+    const s = Game.state;
+    this.openModal(`
+      <h2 style="font-size:20px;font-weight:800;margin-bottom:12px;">⚙️ Пульт ведущего (ручная коррекция)</h2>
+      <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.05);padding:10px 14px;border-radius:12px;margin-bottom:12px;">
+        <span>Шкала Доверия: <strong>${s.trust} / 10</strong></span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary btn-sm" onclick="Game.changeTrust(-1,'Коррекция ведущего');App.openGMModal()">−1</button>
+          <button class="btn btn-secondary btn-sm" onclick="Game.changeTrust(1,'Коррекция ведущего');App.openGMModal()">+1</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;">
+        ${LOCATIONS.map(l => `
+          <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.04);padding:8px 10px;border-radius:10px;font-size:13px;">
+            <span>${l.short}: <strong>${s.sparks[l.id]}🔥</strong></span>
+            <div style="display:flex;gap:4px;">
+              <button class="btn btn-secondary btn-sm" style="padding:3px 8px;" onclick="Game.state.sparks['${l.id}']=Math.max(0,Game.state.sparks['${l.id}']-1);App.openGMModal()">−</button>
+              <button class="btn btn-secondary btn-sm" style="padding:3px 8px;" onclick="Game.state.sparks['${l.id}']++;App.openGMModal()">+</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:10px;">
+        <button class="btn btn-secondary btn-sm" onclick="App.closeModal();App.startWithPrologue()">🎬 Повтор пролога</button>
+        <button class="btn btn-danger btn-sm" onclick="App.closeModal();Game.init()">🔄 Перезапуск партии</button>
+        <button class="btn btn-primary btn-sm" onclick="App.closeModal()">Готово</button>
+      </div>
+    `);
+  }
+};
+
+/* ============================================================================
+   7. ГЕНЕРАТОР КОМПЛЕКТА ДВУСТОРОННЕЙ ПЕЧАТИ (A4)
+============================================================================ */
+const PrintKit = {
+  prevScreen: 'home-screen',
+
+  open() {
+    const active = document.querySelector('.screen.active');
+    if (active && active.id !== 'print-screen') this.prevScreen = active.id;
+    this.buildPages();
+    App.showScreen('print-screen');
+  },
+
+  close() {
+    App.showScreen(this.prevScreen);
+  },
+
+  logoSvg(size = 26) {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none"><path d="M32 5L54 14V30C54 44.5 44.5 54.8 32 59C19.5 54.8 10 44.5 10 30V14L32 5Z" fill="#0f172a" stroke="#10b981" stroke-width="4"/><path d="M33.5 17C33.5 17 42 24.5 42 33.5C42 39.3 37.5 44 32 44C26.5 44 22 39.3 22 33.5C22 29.8 24 26.4 26.5 24C26.5 27 28 28.8 29.5 29.5C28.8 24.5 31 20 33.5 17Z" fill="#f97316"/></svg>`;
+  },
+
+  renderBackGrid(count, cls, title, sub) {
+    return `<div class="cards-grid-2x4">${Array.from({ length: count }, () => `
+      <div class="p-card back ${cls}">
+        ${this.logoSvg(38)}
+        <div style="font-weight:800;font-size:11pt;letter-spacing:0.08em;">МЕДИАПОЖАРНЫЙ</div>
+        <div style="font-size:9pt;font-weight:700;padding:2px 10px;border:1px solid rgba(255,255,255,0.4);border-radius:999px;">${title}</div>
+        <div style="font-size:7.5pt;opacity:0.75;">${sub}</div>
+      </div>
+    `).join('')}</div>`;
+  },
+
+  buildPages() {
+    const allActions = [
+      { dept: 'Стол №1 · OSINT', title: 'Проверка источника', cost: '1 ОД', body: 'Вскрыть 1 закрытый конверт из колоды «Улики и факты». Истинная улика идёт в базу, ложный след — в сброс.' },
+      { dept: 'Стол №1 · OSINT', title: 'Экспресс-пруф', cost: '1 ОД', body: 'Нужна ≥ 1 истинная улика. Снять 1 огонёк с любой локации карты.' },
+      { dept: 'Стол №1 · OSINT', title: 'Аналитическая сводка', cost: '2 ОД', body: 'Нужно ≥ 2 истинных улик. Снять 2 огонька из разных сред (1 онлайн + 1 офлайн).' },
+      { dept: 'Стол №2 · SMM', title: 'Буферный ответ', cost: '1 ОД', body: 'Онлайн-локация: снять 1 огонёк. Без красных флагов SMM (агрессии, угроз, оправданий).' },
+      { dept: 'Стол №2 · SMM', title: 'Щит модерации', cost: '1 ОД', body: 'Онлайн-локация: поставить зелёный щит до конца раунда.' },
+      { dept: 'Стол №2 · SMM', title: 'Закреп с фактом', cost: '2 ОД', body: 'Нужна ≥ 1 улика. Онлайн-локация: снять 2 огонька и сразу поставить зелёный щит.' },
+      { dept: 'Стол №3 · Медиация', title: 'Разговор на месте', cost: '1 ОД', body: 'Офлайн-локация: снять 1 огонёк (метод Сократа / профессиональная позиция / деловой апдейт).' },
+      { dept: 'Стол №3 · Медиация', title: 'Деловой статус-апдейт', cost: '2 ОД', body: 'Нужна ≥ 1 улика. Деканат или Студсовет: снять 2 огонька и поставить зелёный щит.' },
+      { dept: 'Стол №3 · Медиация', title: 'Выход из спирали молчания', cost: '2 ОД', body: 'Коворкинг или Студсовет: снять 1 огонёк и поднять Доверие на +1.' },
+      { dept: 'Стол №4 · PR-редакция', title: 'Оперативный комментарий', cost: '1 ОД', body: 'Снять 1 огонёк в любой из 6 локаций карты.' },
+      { dept: 'Стол №4 · PR-редакция', title: 'Подготовка драфта', cost: '1 ОД', body: 'Раунд 2 или 3 + ≥ 2 улик. Снижает стоимость Официального опровержения в Р4 до 1 ОД.' },
+      { dept: 'Стол №4 · PR-редакция', title: 'Официальное опровержение', cost: '2 ОД (1 с драфтом)', body: 'Раунд 4 + ≥ 3 улик (40 сек). «Правда → Разбор манипуляции → Правда». Тушит ВСЕ огоньки!' },
+      { dept: 'Стол №5 · Медиапсихологи', title: 'Разбор когнитивного искажения', cost: '1 ОД', body: 'Назвать феномен текущего вброса и контрмеру → +1 к Доверию.' },
+      { dept: 'Стол №5 · Медиапсихологи', title: 'Эмоциональная разгрузка', cost: '1 ОД', body: 'Коворкинг или Деканат: снять 1 огонёк.' },
+      { dept: 'Стол №5 · Медиапсихологи', title: 'Экстренная поддержка команды', cost: '2 ОД (1 раз)', body: 'Коворкинг или Потоковый чат: снять 1 огонёк и поднять Доверие на +2.' },
+      { dept: 'Стол №5 · Медиапсихологи', title: 'Право этического вето', cost: '0 ОД (Р3)', body: 'Заблокировать «чёрный PR» в дилемме №6 → +1 Доверие, +1 огонёк в Потоковый чат.' }
+    ];
+
+    const renderActionsPage = (slice, pageLabel) => `
+      <div class="a4-page">
+        <div class="a4-header"><span>МЕДИАПОЖАРНЫЙ · Карточки действий (${pageLabel} — Лицо)</span><span>Линия реза - - -</span></div>
+        <div class="cards-grid-2x4">
+          ${slice.map(a => `
+            <div class="p-card">
+              <div class="p-card-top"><span>${a.dept}</span><span>${a.cost}</span></div>
+              <div class="p-card-title">${a.title}</div>
+              <div class="p-card-body">${a.body}</div>
+              <div class="p-card-foot">Вирус слуха · Дело №1</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="a4-page">
+        <div class="a4-header"><span>МЕДИАПОЖАРНЫЙ · Карточки действий (${pageLabel} — Рубашка)</span><span>Двусторонняя печать</span></div>
+        ${this.renderBackGrid(slice.length, 'action-back', 'ДЕЙСТВИЕ ШТАБА', 'Вирус слуха: Дело о краденом гранте')}
+      </div>
+    `;
+
+    const html = `
+      ${renderActionsPage(allActions.slice(0, 8), 'Часть 1')}
+      ${renderActionsPage(allActions.slice(8, 16), 'Часть 2')}
+
+      <!-- Карточки улик (8 шт.) -->
+      <div class="a4-page">
+        <div class="a4-header"><span>МЕДИАПОЖАРНЫЙ · Карточки «Улики и факты» (№1–№8 — Лицо)</span><span>Вложить в конверты</span></div>
+        <div class="cards-grid-2x4">
+          ${ENVELOPES.map(e => `
+            <div class="p-card">
+              <div class="p-card-top"><span>Конверт №${e.num}</span><span style="color:${e.isTrue ? '#059669' : '#dc2626'}">${e.isTrue ? 'ИСТИННАЯ УЛИКА' : 'ЛОЖНЫЙ СЛЕД'}</span></div>
+              <div class="p-card-title">${e.title}</div>
+              <div class="p-card-body">${e.text}</div>
+              <div class="p-card-foot">${e.isTrue ? '✅ В доказательную базу' : '❌ Ловушка: ' + e.trap}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="a4-page">
+        <div class="a4-header"><span>МЕДИАПОЖАРНЫЙ · Карточки «Улики и факты» (Рубашка)</span><span>Двусторонняя печать</span></div>
+        ${this.renderBackGrid(8, 'evidence-back', 'УЛИКИ И ФАКТЫ · СЕКРЕТНО', 'Вскрывать только за 1 ОД Стола №1')}
+      </div>
+
+      <!-- Карточки вбросов (8 шт.) -->
+      <div class="a4-page">
+        <div class="a4-header"><span>МЕДИАПОЖАРНЫЙ · Карточки «Вбросы и мутации» (№1–№8 — Лицо)</span><span>Колода ведущего</span></div>
+        <div class="cards-grid-2x4">
+          ${LEAKS.map(l => `
+            <div class="p-card">
+              <div class="p-card-top"><span>Раунд ${l.round} · Вброс #${l.id}</span><span>${l.phenomenon}</span></div>
+              <div class="p-card-title">${l.title}</div>
+              <div class="p-card-body">${l.desc}</div>
+              <div class="p-card-foot">🔥 ${l.effectText}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="a4-page">
+        <div class="a4-header"><span>МЕДИАПОЖАРНЫЙ · Карточки «Вбросы и мутации» (Рубашка)</span><span>Двусторонняя печать</span></div>
+        ${this.renderBackGrid(8, 'fire-back', 'ВБРОС / МУТАЦИЯ', 'Кризисная волна · Дело №1')}
+      </div>
+
+      <!-- Таблички на 5 столов (складывающиеся «домиком») -->
+      <div class="a4-page">
+        <div class="a4-header"><span>МЕДИАПОЖАРНЫЙ · Таблички-тенты на столы №1–№3</span><span>Согнуть по пунктиру</span></div>
+        ${DEPARTMENTS.slice(0, 3).map(d => `
+          <div class="tent-card">
+            <div class="tent-half flipped">
+              <div style="font-size:10pt;font-weight:800;color:#475569;">СТОЛ №${d.id} · МЕДИАПОЖАРНЫЙ</div>
+              <div style="font-size:16pt;font-weight:800;margin:2mm 0;">${d.name}</div>
+              <div style="font-size:9pt;color:#334155;">Зона: ${d.zone} · ${d.mission}</div>
+            </div>
+            <div class="tent-half">
+              <div style="font-size:10pt;font-weight:800;color:#475569;">СТОЛ №${d.id} · МЕДИАПОЖАРНЫЙ</div>
+              <div style="font-size:16pt;font-weight:800;margin:2mm 0;">${d.name}</div>
+              <div style="font-size:9pt;color:#334155;">Зона: ${d.zone} · ${d.mission}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="a4-page">
+        <div class="a4-header"><span>МЕДИАПОЖАРНЫЙ · Таблички-тенты на столы №4–№5</span><span>Согнуть по пунктиру</span></div>
+        ${DEPARTMENTS.slice(3, 5).map(d => `
+          <div class="tent-card">
+            <div class="tent-half flipped">
+              <div style="font-size:10pt;font-weight:800;color:#475569;">СТОЛ №${d.id} · МЕДИАПОЖАРНЫЙ</div>
+              <div style="font-size:16pt;font-weight:800;margin:2mm 0;">${d.name}</div>
+              <div style="font-size:9pt;color:#334155;">Зона: ${d.zone} · ${d.mission}</div>
+            </div>
+            <div class="tent-half">
+              <div style="font-size:10pt;font-weight:800;color:#475569;">СТОЛ №${d.id} · МЕДИАПОЖАРНЫЙ</div>
+              <div style="font-size:16pt;font-weight:800;margin:2mm 0;">${d.name}</div>
+              <div style="font-size:9pt;color:#334155;">Зона: ${d.zone} · ${d.mission}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- Маршрутные листы «Эстафета голоса» (для 5 столов) -->
+      <div class="a4-page">
+        <div class="a4-header"><span>МЕДИАПОЖАРНЫЙ · Маршрутные листы «Эстафета голоса»</span><span>По 1 листу на стол</span></div>
+        ${DEPARTMENTS.map(d => `
+          <div style="border:1px solid #94a3b8;border-radius:3mm;padding:3.5mm;margin-bottom:4mm;">
+            <div style="display:flex;justify-content:space-between;font-weight:800;font-size:9.5pt;">
+              <span>Стол №${d.id}: ${d.name}</span><span>Бюджет: 2 ОД / раунд</span>
+            </div>
+            <table class="route-table">
+              <tr><th>Раунд</th><th>Дежурный спикер (новый каждый раунд!)</th><th>ОД (2)</th><th>Выбранные действия</th></tr>
+              <tr><td>Раунд 1</td><td></td><td>☐ ☐</td><td></td></tr>
+              <tr><td>Раунд 2</td><td></td><td>☐ ☐</td><td></td></tr>
+              <tr><td>Раунд 3</td><td></td><td>☐ ☐</td><td></td></tr>
+              <tr><td>Раунд 4</td><td></td><td>☐ ☐</td><td></td></tr>
+            </table>
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- Ярлыки на 8 конвертов -->
+      <div class="a4-page">
+        <div class="a4-header"><span>МЕДИАПОЖАРНЫЙ · Ярлыки на 8 конвертов «Улики и факты»</span><span>Наклеить на конверты</span></div>
+        <div class="cards-grid-2x4">
+          ${ENVELOPES.map(e => `
+            <div class="p-card" style="justify-content:center;align-items:center;text-align:center;gap:2.5mm;border:2px solid #0f172a;">
+              ${this.logoSvg(28)}
+              <div style="font-size:16pt;font-weight:800;">КОНВЕРТ №${e.num}</div>
+              <div style="font-size:8.5pt;font-weight:700;color:#b91c1c;">СЕКРЕТНО · УЛИКИ И ФАКТЫ</div>
+              <div style="font-size:8pt;color:#475569;">Вскрывать строго за 1 ОД Стола №1 (OSINT)</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Шпаргалка ведущего -->
+      <div class="a4-page">
+        <div class="a4-header"><span>МЕДИАПОЖАРНЫЙ · Шпаргалка ведущего (Дело №1 «Вирус слуха»)</span><span>Только для преподавателя</span></div>
+        <div style="font-size:8.5pt;line-height:1.45;display:flex;flex-direction:column;gap:3.5mm;">
+          <div><strong>Старт:</strong> Доверие = 7/10. Огоньки: Сливы кампуса (3), Потоковый чат (2), Коворкинг (1), остальные (0).</div>
+          <div><strong>Ритм раунда:</strong> 2 вброса → 2 мин обсуждение → [Р3: Дилемма 15 сек] → Ходы (Р1–3: 1→2→3→4→5; Р4: 1→2→3→5→4) → Проверка поля (4+ = Взрыв −2 Доверия; 2–3 = +1 огонёк; щит защищает и снимается).</div>
+          <div>
+            <strong>Ключ к 8 конвертам (строго совпадает с программой):</strong>
+            <table class="route-table">
+              <tr><th>№</th><th>Название</th><th>Тип</th><th>Пояснение / Ловушка</th></tr>
+              ${ENVELOPES.map(e => `<tr><td><strong>${e.num}</strong></td><td>${e.title}</td><td>${e.isTrue ? '✅ ИСТИНА' : '❌ ЛОЖЬ'}</td><td>${e.isTrue ? 'В доказательную базу' : e.trap}</td></tr>`).join('')}
+            </table>
+          </div>
+          <div>
+            <strong>Сводка 8 вбросов:</strong>
+            <table class="route-table">
+              <tr><th>Р</th><th>Вброс</th><th>Когнитивное искажение</th><th>Эффект</th></tr>
+              ${LEAKS.map(l => `<tr><td>${l.round}</td><td>${l.title}</td><td>${l.phenomenon}</td><td>${l.effectText}</td></tr>`).join('')}
+            </table>
+          </div>
+          <div><strong>Критерии ведущего:</strong> Красные флаги SMM (агрессия/сарказм, угрозы без фактов, оправдание). Медиация (метод Сократа, профессиональная позиция, деловой апдейт). «Сэндвич правды» (Правда → Разбор манипуляции → Правда и позиция).</div>
+          <div><strong>Финал:</strong> Полная победа = Опровержение в Р4 (≥3 улик) + 0 огоньков + Доверие ≥5. Пиррова = Доверие 1–4. Поражение = Доверие 0 в любой момент или нет опровержения в Р4.</div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('print-pages').innerHTML = html;
+  }
+};
+
+window.addEventListener('resize', () => {
+  Prologue.resize();
+  Map3D.resize();
+});
+</script>
 </body>
 </html>
+```
