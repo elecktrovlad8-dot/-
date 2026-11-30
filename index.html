@@ -4336,13 +4336,8 @@
         updateSubtitleUI(idx);
 
         if (!IS_VIEWER) {
-          AudioStudio.playSoftWhoosh();
           if (idx === 2) {
             setTimeout(() => { if (active && currentSceneIdx === 2) AudioStudio.playPhoneVibrate(); }, 750);
-          } else if (idx === 3) {
-            setTimeout(() => { if (active && currentSceneIdx === 3) AudioStudio.playWaveAlert(); }, 450);
-          } else if (idx === 5) {
-            setTimeout(() => { if (active && currentSceneIdx === 5) AudioStudio.playShieldUp(); }, 1000);
           }
           if (shouldSeekAudio) {
             AudioStudio.seekPrologueAudio(sceneStartSec[idx] || 0);
