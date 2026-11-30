@@ -8878,6 +8878,64 @@
         const dilemmaSummary = st.dilemmaChoice === 'ethical_veto'
           ? 'Этическое вето Стола № 5 (+1 Доверие)'
           : (st.dilemmaChoice === 'dark_pr' ? 'Принят «чёрный PR» (−3 Доверие, эффект Стрейзанд)' : 'Не дошли до Раунда 3');
+        // Отдельный одноэкранный итоговый слайд для Второго экрана зрителей (без прокрутки)
+        if (IS_VIEWER) {
+          const shortDilemma = st.dilemmaChoice === 'ethical_veto'
+            ? 'Этическое вето (+1)'
+            : (st.dilemmaChoice === 'dark_pr' ? 'Чёрный PR (−3)' : '—');
+
+          const viewerPhenomena = GAME_DATA.rumors.map(r => {
+            const happened = st.revealedRumors.includes(r.id);
+            const solved = st.analyzedBiases.includes(r.id);
+            return `
+              <div class="vd-phen-card ${solved ? 'solved' : ''} ${happened ? '' : 'unseen'}">
+                <div class="vd-phen-top">
+                  <span>РАУНД ${r.round}</span>
+                  <span style="color:${solved ? 'var(--accent-emerald-bright)' : 'var(--accent-flame)'}; font-weight:800;">
+                    ${solved ? '✓ РАЗОБРАНО' : (happened ? 'СРАБОТАЛО' : '—')}
+                  </span>
+                </div>
+                <div class="vd-phen-name">${Utils.escapeHtml(r.biasName)}</div>
+                <div class="vd-phen-rumor">«${Utils.escapeHtml(r.title)}»</div>
+              </div>
+            `;
+          }).join('');
+
+          shell.innerHTML = `
+            <section class="vd-hero ${heroClass}">
+              <div>
+                <span class="pill-tag ${st.outcome === 'victory' ? 'emerald' : (st.outcome === 'pyrrhic' ? 'flame' : 'crimson')}">${badge}</span>
+                <h1 class="vd-title">${title}</h1>
+                <p class="vd-sub">${desc}</p>
+              </div>
+              <div class="verdict-stats-cluster">
+                <div class="verdict-stat-box"><div class="verdict-stat-num">${st.trust}/10</div><div class="verdict-stat-lbl">Доверие</div></div>
+                <div class="verdict-stat-box"><div class="verdict-stat-num">${st.trueCluesFound.length}/4</div><div class="verdict-stat-lbl">Истинных улик</div></div>
+                <div class="verdict-stat-box"><div class="verdict-stat-num">${st.explosionsCount}</div><div class="verdict-stat-lbl">Взрывов</div></div>
+              </div>
+            </section>
+
+            <section class="vd-main-grid">
+              <div class="vd-panel">
+                <h2 class="debrief-card-title">Динамика Шкалы Доверия</h2>
+                <div class="vd-chart-box">${buildTrustChartSVG(st.trustHistory)}</div>
+                <div class="vd-markers-row">
+                  <div class="vd-marker-chip"><span>Дилемма Р3</span><strong>${shortDilemma}</strong></div>
+                  <div class="vd-marker-chip"><span>Разобрано феноменов</span><strong>${st.analyzedBiases.length} из ${st.revealedRumors.length}</strong></div>
+                  <div class="vd-marker-chip"><span>Щитов / ложн. следов</span><strong>${st.shieldsUsedCount} / ${st.falseLeadsFound.length}</strong></div>
+                </div>
+              </div>
+
+              <div class="vd-panel">
+                <h2 class="debrief-card-title">Медиапсихологические феномены партии</h2>
+                <div class="vd-phenomena-grid">${viewerPhenomena}</div>
+              </div>
+            </section>
+          `;
+
+          AppController.showScreen('debrief', true);
+          return;
+        }
 
         const phenomenaHtml = GAME_DATA.rumors.map(r => {
           const happened = st.revealedRumors.includes(r.id);
