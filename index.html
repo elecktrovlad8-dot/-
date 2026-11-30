@@ -9143,6 +9143,227 @@
     })();
 
     /* =========================================================================
+       МОДУЛЬ 9.5: ПРЕДМАТЧЕВЫЙ ЧЕК-ЛИСТ ГОТОВНОСТИ АУДИТОРИИ
+       ========================================================================= */
+    const PreGameChecklist = (() => {
+      const ITEMS = [
+        {
+          id: 'tables',
+          title: '5 столов-отделов сформированы',
+          desc: 'Студенты рассажены по 5–6 человек, таблички отделов стоят на столах.'
+        },
+        {
+          id: 'handouts',
+          title: 'Раздаточные материалы на столах',
+          desc: 'У каждого стола лежат карточки действий и маршрутный лист «Эстафета голоса».'
+        },
+        {
+          id: 'envelopes',
+          title: '8 конвертов «Улики и факты» готовы',
+          desc: 'Конверты № 1–8 запечатаны и находятся у ведущего (или на Столе № 1).'
+        },
+        {
+          id: 'tech',
+          title: 'Телефоны убраны, звук и экран проверены',
+          desc: 'Смартфоны студентов убраны со столов; при работе с проектором открыт «Экран зрителей».'
+        },
+        {
+          id: 'briefing',
+          title: 'Озвучены базовые правила штаба',
+          desc: '2 ОД на стол в раунд, «Эстафета голоса» (25с), цель — ≥ 3 улик и Доверие до 18:00.'
+        }
+      ];
+
+      function open(launchMode = 'prologue') {
+        const mount = Utils.$('global-modal-mount');
+        if (!mount) {
+          runLaunch(launchMode);
+          return;
+        }
+
+        const checkedSet = new Set();
+        const isPrologue = launchMode === 'prologue';
+
+        mount.innerHTML = `
+          <div class="pregame-backdrop" id="pregame-backdrop" role="dialog" aria-modal="true" aria-labelledby="pregame-modal-title">
+            <div class="pregame-card">
+              <div class="pregame-header">
+                <div>
+                  <span class="pill-tag flame">Подготовка аудитории · 1 минута</span>
+                  <h2 class="pregame-title" id="pregame-modal-title">Чек-лист перед стартом партии</h2>
+                  <p class="pregame-sub">Отметьте готовые пункты — либо запустите игру сразу.</p>
+                </div>
+                <button class="btn-icon" id="btn-pregame-close" title="Закрыть">
+                  <svg width="18" height="18"><use href="#icon-close" /></svg>
+                </button>
+              </div>
+
+              <div class="pregame-progress-wrap">
+                <div class="pregame-progress-meta" id="pregame-progress-meta">
+                  <span>Готовность штаба</span>
+                  <strong id="pregame-progress-text">0 из ${ITEMS.length}</strong>
+                </div>
+                <div class="pregame-progress-track">
+                  <div class="pregame-progress-fill" id="pregame-progress-fill"></div>
+                </div>
+              </div>
+
+              <div class="pregame-list">
+                ${ITEMS.map(item => `
+                  <button type="button" class="pregame-item" data-check-id="${item.id}" aria-pressed="false">
+                    <span class="pregame-check-box" aria-hidden="true">
+                      <svg class="pregame-check-svg" viewBox="0 0 18 18">
+                        <path class="pregame-check-path" d="M3.5 9.5 L7.4 13.4 L14.8 5.2" />
+                      </svg>
+                    </span>
+                    <span class="pregame-item-text">
+                      <span class="pregame-item-title">${Utils.escapeHtml(item.title)}</span>
+                      <span class="pregame-item-desc">${Utils.escapeHtml(item.desc)}</span>
+                    </span>
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="pregame-footer">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-pregame-check-all">Отметить всё</button>
+                <button type="button" class="btn btn-secondary pregame-launch-btn" id="btn-pregame-launch">
+                  <svg><use href="#icon-play" /></svg>
+                  <span id="pregame-launch-label">Пропустить и начать</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const backdrop = Utils.$('pregame-backdrop');
+        const launchBtn = Utils.$('btn-pregame-launch');
+        const launchLabel = Utils.$('pregame-launch-label');
+        const progFill = Utils.$('pregame-progress-fill');
+        const progText = Utils.$('pregame-progress-text');
+        const progMeta = Utils.$('pregame-progress-meta');
+        const checkAllBtn = Utils.$('btn-pregame-check-all');
+
+        // Плавное появление фона и карточки
+        requestAnimationFrame(() => backdrop?.classList.add('visible'));
+
+        function syncProgress(justCompletedAll = false) {
+          const count = checkedSet.size;
+          const total = ITEMS.length;
+          const allDone = count === total;
+          const pct = Math.round((count / total) * 100);
+
+          if (progFill) {
+            progFill.style.width = `${pct}%`;
+            progFill.classList.toggle('all-done', allDone);
+          }
+          if (progText) progText.textContent = allDone ? 'Все пункты выполнены!' : `${count} из ${total}`;
+          if (progMeta) progMeta.classList.toggle('all-done', allDone);
+          if (checkAllBtn) checkAllBtn.textContent = allDone ? 'Снять отметки' : 'Отметить всё';
+
+          if (launchBtn && launchLabel) {
+            if (allDone) {
+              launchBtn.className = 'btn btn-emerald pregame-launch-btn ready-glow';
+              launchLabel.textContent = isPrologue ? 'Начать с пролога' : 'Начать игру';
+            } else {
+              launchBtn.className = 'btn btn-secondary pregame-launch-btn';
+              launchLabel.textContent = 'Пропустить и начать';
+            }
+          }
+
+          if (justCompletedAll) {
+            AudioStudio.playClueTrue();
+          }
+        }
+
+        function closeAnimated(onAfterClose = null) {
+          if (!backdrop) {
+            mount.innerHTML = '';
+            if (onAfterClose) onAfterClose();
+            return;
+          }
+          backdrop.classList.remove('visible');
+          setTimeout(() => {
+            mount.innerHTML = '';
+            if (onAfterClose) onAfterClose();
+          }, 260);
+        }
+
+        // Переключение пунктов по клику
+        mount.querySelectorAll('.pregame-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.checkId;
+            const wasAllDone = checkedSet.size === ITEMS.length;
+            if (checkedSet.has(id)) {
+              checkedSet.delete(id);
+              btn.classList.remove('checked');
+              btn.setAttribute('aria-pressed', 'false');
+              AudioStudio.playClick();
+            } else {
+              checkedSet.add(id);
+              btn.classList.add('checked');
+              btn.setAttribute('aria-pressed', 'true');
+              if (checkedSet.size < ITEMS.length) AudioStudio.playClick();
+            }
+            syncProgress(!wasAllDone && checkedSet.size === ITEMS.length);
+          });
+        });
+
+        // Быстрая кнопка «Отметить всё» / «Снять отметки»
+        checkAllBtn?.addEventListener('click', () => {
+          const allDone = checkedSet.size === ITEMS.length;
+          mount.querySelectorAll('.pregame-item').forEach((btn, idx) => {
+            const id = btn.dataset.checkId;
+            if (allDone) {
+              checkedSet.delete(id);
+              btn.classList.remove('checked');
+              btn.setAttribute('aria-pressed', 'false');
+            } else {
+              setTimeout(() => {
+                checkedSet.add(id);
+                btn.classList.add('checked');
+                btn.setAttribute('aria-pressed', 'true');
+                if (idx === ITEMS.length - 1) syncProgress(true);
+              }, idx * 55);
+            }
+          });
+          if (allDone) {
+            AudioStudio.playClick();
+            syncProgress(false);
+          }
+        });
+
+        // Запуск партии
+        launchBtn?.addEventListener('click', () => {
+          AudioStudio.ensureContext();
+          AudioStudio.playSoftWhoosh();
+          closeAnimated(() => runLaunch(launchMode));
+        });
+
+        // Закрытие без старта
+        Utils.$('btn-pregame-close')?.addEventListener('click', () => {
+          AudioStudio.playClick();
+          closeAnimated();
+        });
+
+        backdrop?.addEventListener('click', e => {
+          if (e.target === backdrop) {
+            AudioStudio.playClick();
+            closeAnimated();
+          }
+        });
+      }
+
+      function runLaunch(launchMode) {
+        if (launchMode === 'direct') {
+          GameEngine.startNewGame();
+        } else {
+          AppController.launchPrologue(false);
+        }
+      }
+
+      return { open };
+    })();
+    /* =========================================================================
        МОДУЛЬ 10: КОНТРОЛЛЕР ПЛАТФОРМЫ, СТАРТОВАЯ ЗАСТАВКА И ЗАПУСК
        ========================================================================= */
     const AppController = (() => {
