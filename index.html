@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -2183,6 +2184,253 @@
       .cheat-table th, .cheat-table td { border: 0.25mm solid #cbd5e1; padding: 1.2mm 1.8mm; text-align: left; vertical-align: top; }
       .cheat-table th { background: #f1f5f9; font-weight: 800; }
     }
+
+    /* ==========================================================================
+       РАСШИРЕНИЕ ПРОДУКТА: МАСШТАБ ЗАЛА (A / A+ / A++), ЭКОСИСТЕМА И SUNO-СТУДИЯ
+       ========================================================================== */
+    :root {
+      --aud-scale: 1;
+    }
+
+    body.aud-scale-lg {
+      --aud-scale: 1.16;
+      font-size: 16.5px;
+    }
+
+    body.aud-scale-xl {
+      --aud-scale: 1.32;
+      font-size: 18px;
+    }
+
+    body.aud-scale-lg .map-pin-name { font-size: 17px; }
+    body.aud-scale-xl .map-pin-name { font-size: 20px; }
+    body.aud-scale-lg .map-pin-card { padding: 10px 16px 10px 12px; gap: 11px; }
+    body.aud-scale-xl .map-pin-card { padding: 12px 18px 12px 14px; gap: 12px; border-width: 2.2px; }
+    body.aud-scale-lg .fire-slot { width: 17px; height: 17px; }
+    body.aud-scale-xl .fire-slot { width: 20px; height: 20px; }
+
+    body.aud-scale-lg .hud-round-val { font-size: 19px; }
+    body.aud-scale-xl .hud-round-val { font-size: 22px; }
+    body.aud-scale-lg .hud-time { font-size: 21px; }
+    body.aud-scale-xl .hud-time { font-size: 25px; }
+    body.aud-scale-lg .trust-value-num { font-size: 28px; }
+    body.aud-scale-xl .trust-value-num { font-size: 34px; }
+    body.aud-scale-lg .trust-status-caption { font-size: 13.5px; }
+    body.aud-scale-xl .trust-status-caption { font-size: 15.5px; }
+    body.aud-scale-lg .hud-clues-pill { font-size: 15.5px; padding: 10px 16px; }
+    body.aud-scale-xl .hud-clues-pill { font-size: 18px; padding: 11px 18px; }
+    body.aud-scale-lg .phase-command-text { font-size: 17px; }
+    body.aud-scale-xl .phase-command-text { font-size: 20px; }
+
+    body.aud-scale-lg .cinema-subtitle-box { font-size: clamp(20px, 2.2vw, 27px); max-width: 1040px; padding: 18px 34px; }
+    body.aud-scale-xl .cinema-subtitle-box { font-size: clamp(24px, 2.6vw, 32px); max-width: 1160px; padding: 20px 38px; }
+    body.aud-scale-lg .rumor-title { font-size: clamp(24px, 2.6vw, 36px); }
+    body.aud-scale-xl .rumor-title { font-size: clamp(28px, 3vw, 42px); }
+    body.aud-scale-lg .rumor-body { font-size: clamp(17px, 1.7vw, 24px); }
+    body.aud-scale-xl .rumor-body { font-size: clamp(20px, 2vw, 27px); }
+    body.aud-scale-lg .discussion-title { font-size: 20px; }
+    body.aud-scale-xl .discussion-title { font-size: 24px; }
+    body.aud-scale-lg .timer-ring-value { font-size: 20px; }
+    body.aud-scale-xl .timer-ring-value { font-size: 24px; }
+    body.aud-scale-lg .modal-title { font-size: clamp(23px, 2.4vw, 32px); }
+    body.aud-scale-xl .modal-title { font-size: clamp(26px, 2.8vw, 36px); }
+    body.aud-scale-lg .viewer-speaker-banner { padding: 18px 32px; }
+    body.aud-scale-xl .viewer-speaker-banner { padding: 22px 36px; }
+
+    .btn-scale-toggle {
+      min-width: 44px;
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 12px;
+      background: var(--bg-hud);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s var(--ease-cinema);
+    }
+    .btn-scale-toggle:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.14);
+      transform: translateY(-1px);
+    }
+    .btn-scale-toggle.scaled {
+      border-color: rgba(255, 107, 43, 0.65);
+      background: rgba(255, 107, 43, 0.18);
+      color: var(--accent-flame-bright);
+    }
+
+    /* Институциональная строка экосистемы на главном экране */
+    .platform-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 16px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      animation: fadeDown 0.55s var(--ease-cinema) both;
+    }
+    .platform-ribbon-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .platform-status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #10b981; box-shadow: 0 0 10px #10b981;
+      animation: beaconBlink 2.2s infinite;
+    }
+    .platform-ribbon-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+    .platform-ribbon-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    /* Каталог симуляций (1 активная + 4 «СКОРО») */
+    .catalog-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeUp 0.8s var(--ease-cinema) 0.12s both;
+    }
+    .catalog-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .catalog-heading {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+    .catalog-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .sim-card {
+      position: relative;
+      padding: 16px 17px;
+      border-radius: 18px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      transition: all 0.24s var(--ease-cinema);
+      cursor: pointer;
+    }
+    .sim-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-bright);
+      box-shadow: var(--shadow-md);
+    }
+    .sim-card.active-sim {
+      border-color: rgba(255, 107, 43, 0.62);
+      background: linear-gradient(155deg, rgba(255, 107, 43, 0.12), var(--bg-surface) 60%);
+      box-shadow: 0 12px 32px rgba(255, 107, 43, 0.16);
+    }
+    .sim-card.soon-sim {
+      opacity: 0.86;
+      border-style: dashed;
+      border-color: var(--border-subtle);
+    }
+    .sim-card.soon-sim:hover { opacity: 1; border-style: solid; border-color: rgba(56, 189, 248, 0.55); }
+    .sim-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .sim-code { font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; color: var(--text-muted); }
+    .sim-title { font-family: var(--font-display); font-size: 15.5px; font-weight: 800; color: var(--text-primary); line-height: 1.24; }
+    .sim-desc { font-size: 12.2px; line-height: 1.44; color: var(--text-secondary); flex: 1; }
+    .sim-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .sim-mini-tag {
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      background: var(--bg-card-soft); color: var(--text-muted); border: 1px solid var(--border-hairline);
+    }
+    .sim-card.active-sim .sim-mini-tag { color: var(--accent-flame-bright); border-color: rgba(255, 107, 43, 0.35); }
+    .sim-rd-bar { height: 4px; border-radius: 999px; background: var(--bg-card-hover); overflow: hidden; margin-top: 2px; }
+    .sim-rd-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #38bdf8, #a855f7); }
+
+    /* Suno студия и Архитектура */
+    .suno-box {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .suno-pre {
+      margin: 0;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      user-select: text;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .arch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .arch-card {
+      padding: 15px 17px;
+      border-radius: 15px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .arch-card strong { font-size: 14.5px; color: var(--text-primary); }
+    .arch-card p { font-size: 12.6px; color: var(--text-secondary); line-height: 1.45; }
+
+    .print-mode-grid.three-cols { grid-template-columns: repeat(3, 1fr); }
+
+    @media (max-width: 1180px) {
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+      .print-mode-grid.three-cols, .arch-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .catalog-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .p-card-back.back-terms { background: linear-gradient(145deg, #064e3b 0%, #0f766e 55%, #042f2e 100%); }
+    }
+
   </style>
   </head>
   <body>
@@ -2422,6 +2670,20 @@
     <canvas id="hub-ambient-canvas"></canvas>
 
     <div class="hub-shell">
+      <div class="platform-ribbon host-only">
+        <div class="platform-ribbon-left">
+          <span class="platform-status-dot"></span>
+          <strong style="color:var(--text-primary);">МЕДИАПОЖАРНЫЙ OS v6.4</strong>
+          <span>·</span>
+          <span>Институт прикладной медиапсихологии</span>
+          <span>·</span>
+          <span style="color:var(--accent-emerald-bright);">1 активный модуль · 4 скоро</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="platform-ribbon-btn" id="btn-hub-about">Архитектура и о проекте</button>
+        </div>
+      </div>
+
       <header class="hub-topbar">
         <div class="brand-lockup">
           <div class="brand-emblem">
@@ -2455,6 +2717,10 @@
             <svg><use href="#icon-print" /></svg>
             <span>Печать A4</span>
           </button>
+          <button class="btn btn-secondary btn-sm" id="btn-hub-suno" title="Текст и кинематографичный промт озвучки пролога для Suno">
+            <span>🎙 Suno-пролог</span>
+          </button>
+          <button class="btn-scale-toggle" data-action="cycle-scale" title="Размер текста для дальних рядов аудитории (A / A+ / A++)">A</button>
           <button class="btn btn-secondary btn-sm" data-action="upload-bgm" title="Прикрепить фоновую музыку (MP3/OGG/WAV)">
             <svg><use href="#icon-upload" /></svg>
             <span data-role="bgm-btn-label">Музыка</span>
@@ -2552,6 +2818,89 @@
         </article>
       </main>
 
+      <section class="catalog-section" aria-label="Каталог симуляций экосистемы Медиапожарный">
+        <div class="catalog-header">
+          <div>
+            <span class="pillars-label">Экосистема образовательных симуляций · Библиотека кейсов</span>
+            <h2 class="catalog-heading">Выбор симуляции по медиапсихологии</h2>
+            <p class="catalog-sub">Флагманское дело № 01 готово к запуску в аудитории. Следующие модули разрабатываются профильными лабораториями проекта.</p>
+          </div>
+          <span class="pill-tag cyan">Всего в линейке: 5 кейсов</span>
+        </div>
+
+        <div class="catalog-grid">
+          <button type="button" class="sim-card active-sim" id="btn-catalog-case01">
+            <div class="sim-card-top">
+              <span class="sim-code">ДЕЛО № 01</span>
+              <span class="pill-tag emerald" style="font-size:10px; padding:2px 8px;">● ДОСТУПНО</span>
+            </div>
+            <div class="sim-title">Вирус слуха: Дело о краденом гранте</div>
+            <div class="sim-desc">Антикризисная схватка 6 команд за 300 000 ₽ и репутацию: 8 конвертов, карта кампуса и живые атаки «Сливов».</div>
+            <div class="sim-tags">
+              <span class="sim-mini-tag">Фрейминг</span>
+              <span class="sim-mini-tag">Стрейзанд</span>
+              <span class="sim-mini-tag">Сэндвич правды</span>
+            </div>
+          </button>
+
+          <button type="button" class="sim-card soon-sim" data-soon-sim="case02">
+            <div class="sim-card-top">
+              <span class="sim-code">ДЕЛО № 02</span>
+              <span class="pill-tag flame" style="font-size:10px; padding:2px 8px;">🔒 СКОРО</span>
+            </div>
+            <div class="sim-title">Эхо-камера: Лабиринт алгоритмов</div>
+            <div class="sim-desc">Симулятор рекомендательной ленты и пузырей фильтров: как алгоритмы поляризуют аудиторию за 48 часов.</div>
+            <div class="sim-tags">
+              <span class="sim-mini-tag">Эхо-камеры</span>
+              <span class="sim-mini-tag">Поляризация</span>
+            </div>
+            <div class="sim-rd-bar"><div class="sim-rd-fill" style="width:74%;"></div></div>
+          </button>
+
+          <button type="button" class="sim-card soon-sim" data-soon-sim="case03">
+            <div class="sim-card-top">
+              <span class="sim-code">ДЕЛО № 03</span>
+              <span class="pill-tag flame" style="font-size:10px; padding:2px 8px;">🔒 СКОРО</span>
+            </div>
+            <div class="sim-title">Дипфейк в прямом эфире</div>
+            <div class="sim-desc">Синтетический видеозвонок «ректора» перед сессией: расследование аудио- и видеоподделок и «дивиденд лжеца».</div>
+            <div class="sim-tags">
+              <span class="sim-mini-tag">Deepfake</span>
+              <span class="sim-mini-tag">Liar's Dividend</span>
+            </div>
+            <div class="sim-rd-bar"><div class="sim-rd-fill" style="width:52%;"></div></div>
+          </button>
+
+          <button type="button" class="sim-card soon-sim" data-soon-sim="case04">
+            <div class="sim-card-top">
+              <span class="sim-code">ДЕЛО № 04</span>
+              <span class="pill-tag flame" style="font-size:10px; padding:2px 8px;">🔒 СКОРО</span>
+            </div>
+            <div class="sim-title">Спираль травли: Цифровой шторм</div>
+            <div class="sim-desc">Групповая динамика кибербуллинга, эффект свидетеля и деиндивидуация в анонимных сообществах.</div>
+            <div class="sim-tags">
+              <span class="sim-mini-tag">Эффект свидетеля</span>
+              <span class="sim-mini-tag">Деиндивидуация</span>
+            </div>
+            <div class="sim-rd-bar"><div class="sim-rd-fill" style="width:36%;"></div></div>
+          </button>
+
+          <button type="button" class="sim-card soon-sim" data-soon-sim="case05">
+            <div class="sim-card-top">
+              <span class="sim-code">ДЕЛО № 05</span>
+              <span class="pill-tag flame" style="font-size:10px; padding:2px 8px;">🔒 СКОРО</span>
+            </div>
+            <div class="sim-title">Экономика кликбейта и тревоги</div>
+            <div class="sim-desc">Думскроллинг, эмоциональные заголовки и перегрузка инфопотоком: как редакция удерживает внимание без паники.</div>
+            <div class="sim-tags">
+              <span class="sim-mini-tag">Думскроллинг</span>
+              <span class="sim-mini-tag">Кликбейт</span>
+            </div>
+            <div class="sim-rd-bar"><div class="sim-rd-fill" style="width:22%;"></div></div>
+          </button>
+        </div>
+      </section>
+
       <section class="hub-pillars-section" aria-label="Что даёт практикум аудитории">
         <div class="pillars-header">
           <span class="pillars-label">Как работает практикум «Медиапожарный»</span>
@@ -2612,6 +2961,9 @@
         <button class="btn btn-secondary btn-sm" id="btn-prologue-upload-audio" title="Подгрузить MP3-файл озвучки пролога">
           <svg><use href="#icon-upload" /></svg>
           <span id="prologue-audio-label">Озвучка MP3</span>
+        </button>
+        <button class="btn btn-secondary btn-sm" id="btn-prologue-suno" title="Открыть текст 01:26 и промт озвучки для Suno">
+          <span>🎙 Промт Suno</span>
         </button>
       </div>
 
@@ -2704,8 +3056,12 @@
             <svg width="17" height="17"><use href="#icon-music-off" /></svg>
           </button>
         </div>
+        <button class="btn-scale-toggle host-only" data-action="cycle-scale" title="Размер текста для дальних рядов (A / A+ / A++)">A</button>
         <button class="btn-icon host-only" data-action="toggle-projector" title="Световой режим проектора (Тёмный зал / Яркий проектор)">
           <svg width="18" height="18"><use href="#icon-projector" /></svg>
+        </button>
+        <button class="btn-icon host-only" data-action="toggle-fullscreen" title="Полноэкранный режим (F)">
+          <svg width="18" height="18"><use href="#icon-fullscreen" /></svg>
         </button>
         <button class="btn-icon host-only" id="btn-open-facilitator" title="Пульт ведущего (Shift + F)">
           <svg width="18" height="18"><use href="#icon-sliders" /></svg>
@@ -7367,6 +7723,7 @@
         return {
           screen: AppController.getCurrentScreen(),
           projectorMode: AppController.isProjectorMode(),
+          auditoriumScale: AppController.getAuditoriumScale(),
           prologue: PrologueCinema.getSnapshot(),
           gameState: state,
           discussionTimer: { ...discussionTimer },
@@ -9851,6 +10208,7 @@
         if (!IS_VIEWER || !snap) return;
 
         AppController.setProjectorMode(!!snap.projectorMode, true);
+        if (typeof snap.auditoriumScale === "number") AppController.setAuditoriumScale(snap.auditoriumScale, true);
 
         if (snap.screen === 'hub') {
           document.body.classList.add('viewer-on-hub');
@@ -11287,6 +11645,18 @@
         ].join('');
       }
 
+      function buildTermsDuplexHTML() {
+        const termCards = GAME_DATA.glossary.map((g, idx) => ({
+          stripeColor: g.cat === 'tool' ? '#059669' : '#e11d48',
+          metaLeft: `ТЕРМИН № ${String(idx + 1).padStart(2, '0')} · ${g.cat === 'tool' ? 'ИНСТРУМЕНТ PR' : 'КОГНИТИВНАЯ ЛОВУШКА'}`,
+          metaRight: 'МЕДИАПСИХОЛОГИЯ',
+          title: g.name,
+          body: `Суть: ${g.short} Признак: ${g.symptom}`,
+          effect: `Противоядие: ${g.counter}`
+        }));
+        return buildDuplexDeckSheets(termCards, 'Карточки терминов медиапсихологии (12 шт.)', 'back-terms', 'КОДЕКС ТЕРМИНОВ');
+      }
+
       function buildDuplexDecksHTML() {
         const evidenceDocCards = GAME_DATA.envelopes.map(env => ({
           stripeColor: '#1e293b',
@@ -11320,6 +11690,9 @@
         if (mode === 'duplex') {
           mount.innerHTML = buildDuplexDecksHTML();
           Utils.toast('Двусторонние колоды (4 листа) готовы! В окне печати включите «Двусторонняя по длинному краю» и «Фоновая графика».', 'info', 6000);
+        } else if (mode === 'terms_duplex') {
+          mount.innerHTML = buildTermsDuplexHTML();
+          Utils.toast('Двусторонние карточки 12 терминов (4 листа) готовы! Включите «Двусторонняя по длинному краю» и «Фоновая графика».', 'info', 6000);
         } else {
           mount.innerHTML = buildSingleSidedKitHTML();
           Utils.toast('Односторонний комплект (16 листов) готов! Печатайте ОДНОСТОРОННЕ с опцией «Фоновая графика».', 'info', 6000);
@@ -11339,7 +11712,7 @@
         wrap.className = 'modal-backdrop';
         wrap.id = 'print-select-backdrop';
         wrap.innerHTML = `
-          <div class="modal-window" style="max-width:860px;">
+          <div class="modal-window" style="max-width:1080px;">
             <div class="modal-header">
               <div>
                 <span class="pill-tag cyan" style="width:fit-content; margin-bottom:4px;">Комплект материалов A4 · Раздельная печать</span>
@@ -11349,7 +11722,7 @@
               <button class="btn-icon" id="btn-close-print-modal" title="Закрыть"><svg width="18" height="18"><use href="#icon-close" /></svg></button>
             </div>
             <div class="modal-body">
-              <div class="print-mode-grid">
+              <div class="print-mode-grid three-cols">
                 <div class="print-mode-card" style="border-color:rgba(56,189,248,0.5);">
                   <span class="pill-tag cyan" style="width:fit-content;">Комплект 1 · Односторонняя печать</span>
                   <h4>Листы для столов, таблички и ведущий</h4>
@@ -11379,6 +11752,20 @@
                     <span>Печать двусторонних колод</span>
                   </button>
                 </div>
+
+                <div class="print-mode-card" style="border-color:rgba(16,185,129,0.5);">
+                  <span class="pill-tag emerald" style="width:fit-content;">Комплект 3 · Двусторонняя печать</span>
+                  <h4>Карточки терминов (12 понятий)</h4>
+                  <ul>
+                    <li><strong>Все 12 терминов медиапсихологии</strong> на отдельных карточках для викторин и закрепления</li>
+                    <li><strong>Зеркальные фирменные рубашки</strong> «Кодекс терминов» для ровной двусторонней печати A4</li>
+                    <li><em>Удобно раздать командам или оставить студентам как конспект после игры.</em></li>
+                  </ul>
+                  <button class="btn btn-secondary" id="btn-print-terms-duplex" style="border-color:rgba(16,185,129,0.55); color:var(--accent-emerald-bright);">
+                    <svg><use href="#icon-print" /></svg>
+                    <span>Печать карточек терминов</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -11390,6 +11777,7 @@
         wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
         wrap.querySelector('#btn-print-single')?.addEventListener('click', () => triggerPrint('single'));
         wrap.querySelector('#btn-print-duplex')?.addEventListener('click', () => triggerPrint('duplex'));
+        wrap.querySelector('#btn-print-terms-duplex')?.addEventListener('click', () => triggerPrint('terms_duplex'));
       }
 
       return { openPrintModal, triggerPrint };
@@ -11588,12 +11976,274 @@
       return { open };
     })();
 
+
+    /* =========================================================================
+       МОДУЛЬ 9.7: ЭКОСИСТЕМА ПЛАТФОРМЫ (R&D ПАСПОРТА «СКОРО» И АРХИТЕКТУРА)
+       ========================================================================= */
+    const PlatformEcosystem = (() => {
+      const UPCOMING_CASES = {
+        case02: {
+          code: 'ДЕЛО № 02 · В РАЗРАБОТКЕ (74%)',
+          title: 'Эхо-камера: Лабиринт алгоритмов',
+          eta: 'Релиз: Q2 2027 · Лаборатория алгоритмической психологии',
+          premise: 'Рекомендательный алгоритм университетского форума за 48 часов раскалывает кампус на два непримиримых лагеря. Командам предстоит управлять параметрами ленты и разрушать информационные пузыри.',
+          terms: ['Эхо-камера', 'Пузырь фильтров', 'Групповая поляризация', 'Эффект подтверждения', 'Алгоритмическое усиление возмущения'],
+          mechanics: 'Живая тепловая карта поляризации на 2-м экране + двусторонние карточки алгоритмических триггеров.'
+        },
+        case03: {
+          code: 'ДЕЛО № 03 · В РАЗРАБОТКЕ (52%)',
+          title: 'Дипфейк в прямом эфире',
+          eta: 'Релиз: Q3 2027 · Лаборатория верификации синтетических медиа',
+          premise: 'За час до защиты дипломов в чатах появляется видеообращение «декана» об отмене экзаменов. Реальность и синтетика смешиваются — даже подлинные заявления перестают вызывать доверие.',
+          terms: ['Deepfake и синтетические медиа', 'Дивиденд лжеца (Liar’s Dividend)', 'Эффект зловещей долины', 'Пребанкинг', 'Цифровая криминалистика'],
+          mechanics: 'Сравнение артефактов видео/аудио на проекторе + раунды экстренной верификации первоисточников.'
+        },
+        case04: {
+          code: 'ДЕЛО № 04 · В РАЗРАБОТКЕ (36%)',
+          title: 'Спираль травли: Цифровой шторм',
+          eta: 'Релиз: Q4 2027 · Лаборатория социальной психологии сети',
+          premise: 'Случайное видео с неудачным выступлением студента становится мемом за 30 минут. Командам нужно остановить травлю, преодолеть эффект свидетеля и выстроить этичную поддержку.',
+          terms: ['Эффект свидетеля (Bystander Effect)', 'Деиндивидуация в сети', 'Эффект растормаживания', 'Кибербуллинг', 'Вторичная виктимизация'],
+          mechanics: 'Симуляция чата в реальном времени с ролями модераторов, медиаторов и психологов.'
+        },
+        case05: {
+          code: 'ДЕЛО № 05 · КОНЦЕПТ-ДИЗАЙН (22%)',
+          title: 'Экономика кликбейта и тревоги',
+          eta: 'Релиз: 2028 · Лаборатория когнитивной нагрузки',
+          premise: 'Студенческое СМИ борется за охваты и скатывается в тревожный кликбейт. Аудитория выгорает от думскроллинга и перестаёт отличать важные новости от шума.',
+          terms: ['Думскроллинг', 'Экономика внимания', 'Смещение к негативу (Negativity Bias)', 'Кликбейт-фрейминг', 'Информационная усталость'],
+          mechanics: 'Редакционный симулятор заголовков с балансом охватов, доверия и уровня тревоги аудитории.'
+        }
+      };
+
+      function openRdPassport(simId) {
+        const sim = UPCOMING_CASES[simId];
+        if (!sim) return;
+        const target = Utils.$('global-modal-mount') || document.body;
+        target.innerHTML = '';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'modal-backdrop';
+        wrap.innerHTML = `
+          <div class="modal-window" style="max-width:740px;">
+            <div class="modal-header">
+              <div>
+                <span class="pill-tag flame" style="width:fit-content; margin-bottom:4px;">🔒 СКОРО · ${Utils.escapeHtml(sim.code)}</span>
+                <h3 class="modal-title">${Utils.escapeHtml(sim.title)}</h3>
+                <span class="modal-subtitle">${Utils.escapeHtml(sim.eta)}</span>
+              </div>
+              <button class="btn-icon" id="btn-close-rd" title="Закрыть"><svg width="18" height="18"><use href="#icon-close" /></svg></button>
+            </div>
+            <div class="modal-body" style="display:flex; flex-direction:column; gap:16px;">
+              <p style="font-size:15px; line-height:1.56; color:var(--text-primary);">${Utils.escapeHtml(sim.premise)}</p>
+              <div style="padding:14px 16px; border-radius:14px; background:var(--bg-card-soft); border:1px solid var(--border-subtle);">
+                <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--accent-cyan); margin-bottom:8px;">Изучаемые термины медиапсихологии:</div>
+                <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                  ${sim.terms.map(t => `<span class="pill-tag cyan" style="text-transform:none; letter-spacing:0;">${Utils.escapeHtml(t)}</span>`).join('')}
+                </div>
+              </div>
+              <div style="padding:13px 16px; border-radius:14px; background:rgba(16,185,129,0.09); border:1px solid rgba(16,185,129,0.35); font-size:13.5px; color:var(--text-secondary);">
+                <strong style="color:var(--accent-emerald-bright);">Игровая механика:</strong> ${Utils.escapeHtml(sim.mechanics)}
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; border-top:1px solid var(--border-hairline); padding-top:14px;">
+                <span style="font-size:12.5px; color:var(--text-muted);">Сейчас для проведения занятия доступен флагманский модуль «Дело № 01 · Вирус слуха».</span>
+                <button class="btn btn-primary btn-sm" id="btn-rd-play-c1">Запустить Дело № 01 →</button>
+              </div>
+            </div>
+          </div>
+        `;
+        target.appendChild(wrap);
+        const close = () => { AudioStudio.playClick(); target.innerHTML = ''; };
+        wrap.querySelector('#btn-close-rd')?.addEventListener('click', close);
+        wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
+        wrap.querySelector('#btn-rd-play-c1')?.addEventListener('click', () => {
+          close();
+          AppController.launchPrologue(false);
+        });
+      }
+
+      function openAboutPlatformModal() {
+        const target = Utils.$('global-modal-mount') || document.body;
+        target.innerHTML = '';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'modal-backdrop';
+        wrap.innerHTML = `
+          <div class="modal-window" style="max-width:960px;">
+            <div class="modal-header">
+              <div>
+                <span class="pill-tag cyan" style="width:fit-content; margin-bottom:4px;">МЕДИАПОЖАРНЫЙ OS v6.4 · Институциональная архитектура</span>
+                <h3 class="modal-title">О платформе и инженерной архитектуре</h3>
+                <span class="modal-subtitle">Модульный симулятор медиапсихологии, спроектированный по стандартам крупной образовательной платформы</span>
+              </div>
+              <button class="btn-icon" id="btn-close-about" title="Закрыть"><svg width="18" height="18"><use href="#icon-close" /></svg></button>
+            </div>
+            <div class="modal-body" style="display:flex; flex-direction:column; gap:18px;">
+              <div class="arch-grid">
+                <div class="arch-card">
+                  <span class="pill-tag flame" style="width:fit-content; font-size:10px;">Слой 1 · Core Engine</span>
+                  <strong>Ядро симуляции и Undo-стек</strong>
+                  <p>Детерминированная машина состояний раундов, шкала Доверия, расчёт цепных реакций на 3D-карте кампуса, 30-шаговый откат и автосохранение.</p>
+                </div>
+                <div class="arch-card">
+                  <span class="pill-tag cyan" style="width:fit-content; font-size:10px;">Слой 2 · Dual-Screen Sync</span>
+                  <strong>Протокол Второго экрана</strong>
+                  <p>Синхронизация в реальном времени через BroadcastChannel + postMessage + localStorage с кэшированием DOM (ноль мерцаний на проекторе).</p>
+                </div>
+                <div class="arch-card">
+                  <span class="pill-tag emerald" style="width:fit-content; font-size:10px;">Слой 3 · Cinema & Audio</span>
+                  <strong>Кинопролог 1280×720 и AudioStudio</strong>
+                  <p>6 процедурных сцен пролога с таймингом 01:26, интеграцией озвучки Suno (prologue.mp3), раздельной фоновой музыкой и синтезатором Web Audio SFX.</p>
+                </div>
+                <div class="arch-card">
+                  <span class="pill-tag violet" style="width:fit-content; font-size:10px;">Слой 4 · Print Studio A4</span>
+                  <strong>Типографский движок раздатки</strong>
+                  <p>Автоматическая генерация односторонних листов ролей, шпаргалки ведущего и двусторонних колод с зеркалированием столбцов по длинному краю A4.</p>
+                </div>
+                <div class="arch-card">
+                  <span class="pill-tag crimson" style="width:fit-content; font-size:10px;">Слой 5 · Analytics & Debrief</span>
+                  <strong>Дебрифинг и SVG-телеметрия</strong>
+                  <p>Автоматический график Шкалы Доверия, учёт перехваченных манипуляций, «Красных флагов», ошибок фактчекинга и 5 вопросов для рефлексии.</p>
+                </div>
+                <div class="arch-card">
+                  <span class="pill-tag flame" style="width:fit-content; font-size:10px;">Слой 6 · Content Packs</span>
+                  <strong>Масштабируемая библиотека дел</strong>
+                  <p>Изолированный формат GAME_DATA позволяет подключать новые кейсы (Дела № 02–05) без переписывания ядра, карты и движка печати.</p>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 16px; border-radius:14px; background:var(--bg-card-soft); border:1px solid var(--border-hairline); font-size:12.5px; color:var(--text-secondary);">
+                <span><strong>Аудиторная доступность:</strong> 3 уровня масштаба шрифта (A / A+ / A++) + режимы «Тёмный зал» и «Яркий проектор» + горячие клавиши (Shift+F, Esc, F).</span>
+                <button class="btn btn-primary btn-sm" id="btn-about-close-ok">Понятно</button>
+              </div>
+            </div>
+          </div>
+        `;
+        target.appendChild(wrap);
+        const close = () => { AudioStudio.playClick(); target.innerHTML = ''; };
+        wrap.querySelector('#btn-close-about')?.addEventListener('click', close);
+        wrap.querySelector('#btn-about-close-ok')?.addEventListener('click', close);
+        wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
+      }
+
+      return { openRdPassport, openAboutPlatformModal };
+    })();
+
+    /* =========================================================================
+       МОДУЛЬ 9.8: СТУДИЯ ОЗВУЧКИ SUNO (ТОЧНЫЙ ПРОМТ + ТЕКСТ 01:26 ПОД 6 СЦЕН)
+       ========================================================================= */
+    const SunoStudioModal = (() => {
+      const SUNO_STYLE_PROMPT = `Cinematic investigative thriller soundtrack, deep resonant Russian male narrator baritone voiceover, calm authoritative documentary tone, subtle dark pulsing analog synth bass, muted minimalist piano motif, soft ticking clock percussion building tension, Hans Zimmer and David Fincher atmosphere, crystal clear studio vocal mix, deliberate pacing, 01:26 duration, dramatic orchestral swell in final 20 seconds`;
+
+      const SUNO_SCRIPT_0126 = `[Scene 1 | 00:00–00:14 — Победа Марины на кейс-чемпионате]
+Главный кейс-чемпионат университета. Студентка третьего курса медиакоммуникаций Марина выигрывает грант — триста тысяч рублей и оплачиваемую стажировку в креативном агентстве.
+
+[Scene 2 | 00:14–00:26 — Договор на столе, часы на 18:00]
+На столе оргкомитета уже лежит готовый договор. Торжественное подписание назначено ровно на восемнадцать ноль-ноль. До финала остаются считаные часы.
+
+[Scene 3 | 00:26–00:41 — Вибрация экрана и пост «Сливы кампуса»]
+Внезапная вибрация экрана. В анонимном канале «Сливы кампуса» выходит пост-разоблачение: коллаж похожих слайдов и обрезанный скриншот переписки о переводе денег.
+
+[Scene 4 | 00:41–00:54 — Вирусная волна репостов]
+Подпись звучит как приговор: «Вот так на нашем факультете покупают жюри и воруют чужие концепты». За минуты репосты перекидывают огонь в потоковый чат и кофейню корпуса.
+
+[Scene 5 | 00:54–01:06 — Шёпот в коридорах, офлайн-паника]
+Коридоры факультета наполняются шёпотом. Экраны вспыхивают за каждым столиком. Онлайн-скандал выходит в офлайн, угрожая заморозить договор и обрушить доверие.
+
+[Scene 6 | 01:06–01:26 — Запуск Антикризисного штаба]
+Антикризисный штаб «Медиапожарный» приступает к работе. У вас четыре раунда до восемнадцати ноль-ноль: найдите минимум три истинных улики, отбейте атаки манипуляторов, удержите Шкалу Доверия и выпустите «Сэндвич правды». Время пошло.`;
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            Utils.toast(`${label} скопирован в буфер обмена!`, 'success', 2400);
+          }).catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          Utils.toast(`${label} скопирован!`, 'success', 2400);
+        } catch (_) {
+          Utils.toast('Выделите текст и нажмите Ctrl+C / Cmd+C', 'info', 2800);
+        }
+        ta.remove();
+      }
+
+      function open() {
+        const target = Utils.$('global-modal-mount') || document.body;
+        target.innerHTML = '';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'modal-backdrop';
+        wrap.innerHTML = `
+          <div class="modal-window" style="max-width:920px;">
+            <div class="modal-header">
+              <div>
+                <span class="pill-tag violet" style="width:fit-content; margin-bottom:4px;">Кинопролог 01:26 · 6 сцен (14 + 12 + 15 + 13 + 12 + 20 сек)</span>
+                <h3 class="modal-title">Студия озвучки пролога для Suno</h3>
+                <span class="modal-subtitle">Сгенерируйте дорожку, сохраните рядом с файлом как <strong>prologue.mp3</strong> или загрузите кнопкой ниже</span>
+              </div>
+              <button class="btn-icon" id="btn-close-suno" title="Закрыть"><svg width="18" height="18"><use href="#icon-close" /></svg></button>
+            </div>
+            <div class="modal-body" style="display:flex; flex-direction:column; gap:16px;">
+              <div class="suno-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <strong style="font-size:14.5px; color:var(--accent-cyan);">1. Style Prompt для Suno (кинематографичный голос + саундтрек)</strong>
+                  <button class="btn btn-secondary btn-sm" id="btn-copy-suno-style">Скопировать промт</button>
+                </div>
+                <pre class="suno-pre">${Utils.escapeHtml(SUNO_STYLE_PROMPT)}</pre>
+              </div>
+
+              <div class="suno-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <strong style="font-size:14.5px; color:var(--accent-flame-bright);">2. Текст диктора с точным таймингом под 6 сцен (01:26)</strong>
+                  <button class="btn btn-secondary btn-sm" id="btn-copy-suno-script">Скопировать текст</button>
+                </div>
+                <pre class="suno-pre">${Utils.escapeHtml(SUNO_SCRIPT_0126)}</pre>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                <span style="font-size:12.5px; color:var(--text-muted);">Совет: при воспроизведении пролога фоновая музыка автоматически ставится на паузу и возвращается после окончания.</span>
+                <button class="btn btn-primary btn-sm" id="btn-suno-load-mp3">
+                  <svg><use href="#icon-upload" /></svg>
+                  <span>Загрузить готовый MP3 пролога</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        target.appendChild(wrap);
+
+        const close = () => { AudioStudio.playClick(); target.innerHTML = ''; };
+        wrap.querySelector('#btn-close-suno')?.addEventListener('click', close);
+        wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
+        wrap.querySelector('#btn-copy-suno-style')?.addEventListener('click', () => copyText(SUNO_STYLE_PROMPT, 'Промт Suno'));
+        wrap.querySelector('#btn-copy-suno-script')?.addEventListener('click', () => copyText(SUNO_SCRIPT_0126, 'Текст пролога (01:26)'));
+        wrap.querySelector('#btn-suno-load-mp3')?.addEventListener('click', () => {
+          AudioStudio.playClick();
+          Utils.$('prologue-audio-file-input')?.click();
+        });
+      }
+
+      return { open };
+    })();
+
     /* =========================================================================
        МОДУЛЬ 10: КОНТРОЛЛЕР ПЛАТФОРМЫ, РАЗДЕЛЬНОЕ АУДИО И ЗАПУСК
        ========================================================================= */
     const AppController = (() => {
       let currentScreen = 'hub';
       let projectorMode = false;
+      let auditoriumScale = 1; // 1 = A, 2 = A+, 3 = A++
       let clearSaveArmed = false;
 
       function dismissLaunchSplash(immediate = false) {
@@ -11678,6 +12328,36 @@
         setProjectorMode(!projectorMode, false);
       }
 
+      function setAuditoriumScale(level, fromRemote = false) {
+        const next = Utils.clamp(Number(level) || 1, 1, 3);
+        auditoriumScale = next;
+        document.body.classList.toggle('aud-scale-lg', next === 2);
+        document.body.classList.toggle('aud-scale-xl', next === 3);
+        const labels = { 1: 'A', 2: 'A+', 3: 'A++' };
+        document.querySelectorAll('[data-action="cycle-scale"]').forEach(btn => {
+          btn.textContent = labels[next];
+          btn.classList.toggle('scaled', next > 1);
+          btn.title = `Масштаб для дальних рядов: ${labels[next]} (нажмите для переключения)`;
+        });
+        if (!IS_VIEWER && !fromRemote) {
+          AudioStudio.playClick();
+          Utils.toast(`Масштаб текста для зала: ${labels[next]}`, 'info', 2000);
+          GameEngine.broadcastSync();
+        }
+      }
+
+      function cycleAuditoriumScale() {
+        setAuditoriumScale((auditoriumScale % 3) + 1, false);
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
       function launchPrologue(returnToExistingGame = false) {
         AudioStudio.ensureContext();
         showScreen('prologue');
@@ -11700,9 +12380,15 @@
           });
         });
 
-        // Световой режим проектора
+        // Световой режим проектора, масштаб зала (A / A+ / A++) и полный экран
         document.querySelectorAll('[data-action="toggle-projector"]').forEach(btn => {
           btn.addEventListener('click', () => toggleProjectorMode());
+        });
+        document.querySelectorAll('[data-action="cycle-scale"]').forEach(btn => {
+          btn.addEventListener('click', () => cycleAuditoriumScale());
+        });
+        document.querySelectorAll('[data-action="toggle-fullscreen"]').forEach(btn => {
+          btn.addEventListener('click', () => { AudioStudio.playClick(); toggleFullscreen(); });
         });
 
         // Раздельное управление: Звуки эффектов и Фоновая музыка
@@ -11770,6 +12456,20 @@
         Utils.$('btn-hub-glossary')?.addEventListener('click', () => { AudioStudio.playClick(); GameEngine.openGlossaryModal(false); });
         Utils.$('btn-hub-rules')?.addEventListener('click', () => { AudioStudio.playClick(); GameEngine.openRulesModal(); });
         Utils.$('btn-hub-print')?.addEventListener('click', () => PrintStudio.openPrintModal());
+        Utils.$('btn-hub-suno')?.addEventListener('click', () => { AudioStudio.playClick(); SunoStudioModal.open(); });
+        Utils.$('btn-prologue-suno')?.addEventListener('click', () => { AudioStudio.playClick(); SunoStudioModal.open(); });
+        Utils.$('btn-hub-about')?.addEventListener('click', () => { AudioStudio.playClick(); PlatformEcosystem.openAboutPlatformModal(); });
+        Utils.$('btn-catalog-case01')?.addEventListener('click', () => {
+          AudioStudio.ensureContext();
+          AudioStudio.playSoftWhoosh();
+          launchPrologue(false);
+        });
+        document.querySelectorAll('[data-soon-sim]').forEach(card => {
+          card.addEventListener('click', () => {
+            AudioStudio.playClick();
+            PlatformEcosystem.openRdPassport(card.dataset.soonSim);
+          });
+        });
 
         // Пролог + загрузка MP3 озвучки пролога
         const fileInput = Utils.$('prologue-audio-file-input');
@@ -11908,6 +12608,9 @@
         launchPrologue,
         setProjectorMode,
         toggleProjectorMode,
+        setAuditoriumScale,
+        cycleAuditoriumScale,
+        getAuditoriumScale: () => auditoriumScale,
         isProjectorMode: () => projectorMode,
         getCurrentScreen: () => currentScreen
       };
@@ -11919,3 +12622,4 @@
   </script>
 </body>
 </html>
+```
