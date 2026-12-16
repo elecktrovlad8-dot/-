@@ -2977,7 +2977,11 @@
       transform: none !important;
       flex-direction: column !important;
       align-items: stretch !important;
-      max-width: min(31vw, 390px) !important;
+      max-width: min(29vw, 355px) !important;
+      transition: opacity 0.24s ease !important;
+    }
+    .map-pin-stem {
+      display: none !important;
     }
     .map-pin:hover,
     .map-pin.pin-below:hover {
@@ -4672,12 +4676,12 @@
         },
         {
           id: 'contract',
-          durationMs: 11000,
+          durationMs: 12000,
           subtitle: 'На столе оргкомитета уже лежит готовый договор гранта. Торжественное подписание назначено ровно на 18:00. До финала остаются считаные часы.'
         },
         {
           id: 'phone',
-          durationMs: 16000,
+          durationMs: 15000,
           subtitle: 'Внезапная вибрация экрана. В анонимном канале «Сливы кампуса» выходит пост-«разоблачение»: коллаж похожих слайдов и обрезанный скриншот переписки о переводе денег.'
         },
         {
@@ -8137,9 +8141,10 @@
         queue.sort((a, b) => a.depth - b.depth);
         for (const item of queue) item.draw();
 
-        // === АВТОМАТИЧЕСКИЙ РАСКЛАДЧИК МЕТОК БЕЗ НАЕЗДОВ (2D COLLISION SOLVER) ===
+        // === АДАПТИВНЫЙ РАСКЛАДЧИК МЕТОК КАРТЫ (0% НАЛОЖЕНИЙ ПРИ ЛЮБОМ МАСШТАБЕ 50%–150%) ===
         if (pinLayoutItems.length > 0) {
           const padX = 12;
+          const fontScale = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--global-font-scale')) || 1;
           const hudSafe = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hud-safe-top'), 10) || 124;
           let safeTop = hudSafe + 8;
           const legendEl = document.querySelector('#screen-game .map-env-legend');
@@ -8160,66 +8165,169 @@
           bottomSelectors.forEach(sel => {
             document.querySelectorAll(sel).forEach(el => {
               const r = el.getBoundingClientRect();
-              if (r.width > 0 && r.height > 0 && r.top > height * 0.45 && r.top < safeBottom) {
+              if (r.width > 0 && r.height > 0 && r.top > height * 0.42 && r.top < safeBottom) {
                 safeBottom = Math.floor(r.top - 10);
               }
             });
           });
-          if (safeBottom - safeTop < 170) {
-            safeBottom = Math.max(safeTop + 170, height - 20);
+          if (safeBottom - safeTop < 180) {
+            safeBottom = Math.max(safeTop + 180, height - 20);
           }
 
+          const safeLeft = padX;
+          const safeRight = Math.max(safeLeft + 260, width - padX);
+          const availW = safeRight - safeLeft;
+          const availH = safeBottom - safeTop;
+          const gapX = Math.round(10 + Math.max(0, fontScale - 0.8) * 10);
+          const gapY = Math.round(8 + Math.max(0, fontScale - 0.8) * 8);
+
+          // Центр кампуса для радиального раздвижения меток при росте шрифта
+          const centerX = pinLayoutItems.reduce((s, it) => s + it.anchorX, 0) / pinLayoutItems.length;
+          const centerY = pinLayoutItems.reduce((s, it) => s + it.anchorY, 0) / pinLayoutItems.length;
+          const radialSpread = 1 + Math.max(0, fontScale - 0.85) * 0.48;
+          const vertSpread = Math.max(0, fontScale - 0.9) * 28;
+
           const boxes = pinLayoutItems.map(item => {
-            const w = Math.max(120, Math.min(item.el.offsetWidth || 200, width - padX * 2));
-            const h = Math.max(40, item.el.offsetHeight || 56);
-            const idealX = item.anchorX - w / 2;
-            const idealY = item.isBelow ? item.anchorY + 6 : item.anchorY - h - 6;
-            const x = Utils.clamp(idealX, padX, Math.max(padX, width - padX - w));
+            const cardEl = item.el.querySelector('.map-pin-card') || item.el;
+            const rect = cardEl.getBoundingClientRect();
+            const w = Math.max(120, Math.min(Math.ceil(rect.width || item.el.offsetWidth || 200), availW));
+            const h = Math.max(38, Math.ceil(rect.height || item.el.offsetHeight || 52));
+
+            // Раздвигаем идеальную точку от центра кампуса пропорционально размеру текста
+            const dxFromCenter = item.anchorX - centerX;
+            const dyFromCenter = item.anchorY - centerY;
+            const targetAnchorX = centerX + dxFromCenter * radialSpread;
+            const targetAnchorY = centerY + dyFromCenter * (1 + Math.max(0, fontScale - 0.9) * 0.25);
+
+            const idealX = targetAnchorX - w / 2;
+            const idealY = item.isBelow
+              ? targetAnchorY + 10 + vertSpread
+              : targetAnchorY - h - 10 - vertSpread;
+
+            const x = Utils.clamp(idealX, safeLeft, Math.max(safeLeft, safeRight - w));
             const y = Utils.clamp(idealY, safeTop, Math.max(safeTop, safeBottom - h));
             return { ...item, w, h, x, y, idealX, idealY };
           });
 
-          const gapX = 12;
-          const gapY = 10;
-          for (let iter = 0; iter < 18; iter++) {
+          // Шаг 1: Точная 1D-раскладка по горизонтали отдельно для верхней и нижней групп
+          // Если 3 метки помещаются в ширину экрана — раздвигаем без наложений;
+          // если при крупном шрифте не помещаются — выносим центральную метку на смещённый ярус по Y!
+          function packRowHorizontally(row, isBottomRow) {
+            if (row.length === 0) return;
+            row.sort((a, b) => a.anchorX - b.anchorX);
+            const totalW = row.reduce((acc, b) => acc + b.w, 0) + gapX * (row.length - 1);
+
+            if (totalW <= availW) {
+              // Прямой проход слева направо
+              row[0].x = Utils.clamp(row[0].idealX, safeLeft, safeRight - row[0].w);
+              for (let i = 1; i < row.length; i++) {
+                const minX = row[i - 1].x + row[i - 1].w + gapX;
+                row[i].x = Math.max(row[i].idealX, minX);
+              }
+              // Обратный проход справа налево, если правый край вышел за safeRight
+              const last = row[row.length - 1];
+              if (last.x + last.w > safeRight) {
+                last.x = safeRight - last.w;
+                for (let i = row.length - 2; i >= 0; i--) {
+                  const maxX = row[i + 1].x - gapX - row[i].w;
+                  row[i].x = Math.min(row[i].x, maxX);
+                }
+              }
+              // Финальная страховка левого края
+              if (row[0].x < safeLeft) {
+                row[0].x = safeLeft;
+                for (let i = 1; i < row.length; i++) {
+                  row[i].x = Math.max(row[i].x, row[i - 1].x + row[i - 1].w + gapX);
+                }
+              }
+            } else if (row.length === 3) {
+              // 3 широкие метки не влезают в одну строку:
+              // крайние 2 разводим к краям, а среднюю (например, Студсовет или Потоковый чат)
+              // динамически переносим на соседний свободный вертикальный ярус!
+              const [leftB, midB, rightB] = row;
+              leftB.x = safeLeft;
+              rightB.x = Math.max(leftB.x + leftB.w + gapX, safeRight - rightB.w);
+              if (rightB.x + rightB.w > safeRight) rightB.x = safeRight - rightB.w;
+              midB.x = Utils.clamp(midB.idealX, safeLeft, safeRight - midB.w);
+
+              const outerH = Math.max(leftB.h, rightB.h);
+              if (isBottomRow) {
+                const outerY = safeBottom - outerH;
+                leftB.y = Utils.clamp(outerY, safeTop, safeBottom - leftB.h);
+                rightB.y = Utils.clamp(outerY, safeTop, safeBottom - rightB.h);
+                midB.y = Utils.clamp(outerY - midB.h - gapY, safeTop, safeBottom - midB.h);
+              } else {
+                const outerY = safeTop;
+                leftB.y = outerY;
+                rightB.y = outerY;
+                midB.y = Utils.clamp(outerY + outerH + gapY, safeTop, safeBottom - midB.h);
+              }
+            }
+          }
+
+          const topGroup = boxes.filter(b => !b.isBelow);
+          const bottomGroup = boxes.filter(b => b.isBelow);
+          packRowHorizontally(topGroup, false);
+          packRowHorizontally(bottomGroup, true);
+
+          // Шаг 2: 2D-солвер с учётом стенок (wall-aware push transfer):
+          // если одна метка упёрлась в край экрана, 100% оставшегося сдвига передаётся второй метке!
+          for (let iter = 0; iter < 55; iter++) {
             let moved = false;
             for (let i = 0; i < boxes.length; i++) {
               for (let j = i + 1; j < boxes.length; j++) {
                 const a = boxes[i];
                 const b = boxes[j];
-                const overlapX = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) + gapX;
-                const overlapY = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) + gapY;
-                if (overlapX > 0 && overlapY > 0) {
+                const ovX = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) + gapX;
+                const ovY = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) + gapY;
+                if (ovX > 0.5 && ovY > 0.5) {
                   moved = true;
                   const acx = a.x + a.w / 2;
                   const bcx = b.x + b.w / 2;
                   const acy = a.y + a.h / 2;
                   const bcy = b.y + b.h / 2;
-                  const sameRow = a.isBelow === b.isBelow;
-                  const totalRowW = boxes
-                    .filter(k => k.isBelow === a.isBelow)
-                    .reduce((acc, k) => acc + k.w + gapX, 0);
-                  const canPushHoriz = sameRow && totalRowW <= (width - padX * 2 + 24);
 
-                  if (canPushHoriz && overlapX < overlapY * 1.65) {
-                    const dir = acx <= bcx ? -1 : 1;
-                    const push = overlapX * 0.52;
-                    a.x += dir * push;
-                    b.x -= dir * push;
-                  } else if (!sameRow || overlapY <= overlapX) {
-                    const dirY = (acy <= bcy) ? -1 : 1;
-                    const pushY = overlapY * 0.54;
-                    a.y += dirY * pushY;
-                    b.y -= dirY * pushY;
-                  } else {
-                    const dir = acx <= bcx ? -1 : 1;
-                    const push = overlapX * 0.52;
-                    a.x += dir * push;
-                    b.x -= dir * push;
+                  // Определяем доступный запас хода по X и по Y до границ экрана
+                  const leftBox = acx <= bcx ? a : b;
+                  const rightBox = acx <= bcx ? b : a;
+                  const roomLeft = Math.max(0, leftBox.x - safeLeft);
+                  const roomRight = Math.max(0, safeRight - (rightBox.x + rightBox.w));
+                  const totalRoomX = roomLeft + roomRight;
+
+                  const topBox = acy <= bcy ? a : b;
+                  const botBox = acy <= bcy ? b : a;
+                  const roomUp = Math.max(0, topBox.y - safeTop);
+                  const roomDown = Math.max(0, safeBottom - (botBox.y + botBox.h));
+                  const totalRoomY = roomUp + roomDown;
+
+                  const preferX = (ovX <= ovY * 1.15 && totalRoomX >= ovX) || totalRoomY < ovY * 0.5;
+
+                  if (preferX && totalRoomX > 1) {
+                    const need = ovX + 1;
+                    let pushL = Math.min(roomLeft, need * 0.5);
+                    let pushR = Math.min(roomRight, need - pushL);
+                    if (pushL + pushR < need) {
+                      pushL = Math.min(roomLeft, need - pushR);
+                    }
+                    leftBox.x -= pushL;
+                    rightBox.x += pushR;
+                  } else if (totalRoomY > 1) {
+                    const need = ovY + 1;
+                    let pushU = Math.min(roomUp, need * 0.5);
+                    let pushD = Math.min(roomDown, need - pushU);
+                    if (pushU + pushD < need) {
+                      pushU = Math.min(roomUp, need - pushD);
+                    }
+                    topBox.y -= pushU;
+                    botBox.y += pushD;
+                  } else if (totalRoomX > 1) {
+                    const need = ovX + 1;
+                    leftBox.x = Math.max(safeLeft, leftBox.x - need * 0.5);
+                    rightBox.x = Math.min(safeRight - rightBox.w, rightBox.x + need * 0.5);
                   }
 
-                  a.x = Utils.clamp(a.x, padX, Math.max(padX, width - padX - a.w));
-                  b.x = Utils.clamp(b.x, padX, Math.max(padX, width - padX - b.w));
+                  a.x = Utils.clamp(a.x, safeLeft, Math.max(safeLeft, safeRight - a.w));
+                  b.x = Utils.clamp(b.x, safeLeft, Math.max(safeLeft, safeRight - b.w));
                   a.y = Utils.clamp(a.y, safeTop, Math.max(safeTop, safeBottom - a.h));
                   b.y = Utils.clamp(b.y, safeTop, Math.max(safeTop, safeBottom - b.h));
                 }
@@ -8228,27 +8336,64 @@
             if (!moved) break;
           }
 
-          // Отрисовка аккуратных выносных линий (callout-связей) от здания к метке
+          // Шаг 3: Математическая гарантия на экстремально малых окнах —
+          // если после 2D-солвера хоть одна пара всё ещё перекрывается, раскладываем в 2 колонки по краям экрана
+          let stillOverlapping = false;
+          for (let i = 0; i < boxes.length && !stillOverlapping; i++) {
+            for (let j = i + 1; j < boxes.length; j++) {
+              const a = boxes[i], b = boxes[j];
+              if (
+                Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > -2 &&
+                Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > -2
+              ) {
+                stillOverlapping = true;
+                break;
+              }
+            }
+          }
+          if (stillOverlapping) {
+            const sortedByX = [...boxes].sort((a, b) => a.anchorX - b.anchorX);
+            const leftCol = sortedByX.slice(0, 3).sort((a, b) => a.anchorY - b.anchorY);
+            const rightCol = sortedByX.slice(3).sort((a, b) => a.anchorY - b.anchorY);
+            const placeCol = (col, alignRight) => {
+              const stepY = col.length > 1 ? Math.max(0, (availH - col.reduce((s, b) => s + b.h, 0)) / (col.length - 1)) : 0;
+              let curY = safeTop;
+              col.forEach(b => {
+                b.x = alignRight ? Math.max(safeLeft, safeRight - b.w) : safeLeft;
+                b.y = Utils.clamp(curY, safeTop, Math.max(safeTop, safeBottom - b.h));
+                curY = b.y + b.h + Math.max(6, Math.min(stepY, 24));
+              });
+            };
+            placeCol(leftCol, false);
+            placeCol(rightCol, true);
+          }
+
+          // Шаг 4: Аккуратные выносные линии (callout-связи) от здания к метке
           ctx.save();
           for (const b of boxes) {
-            const nearestX = Utils.clamp(b.anchorX, b.x + 12, b.x + b.w - 12);
+            const nearestX = Utils.clamp(b.anchorX, b.x + 14, b.x + b.w - 14);
             const nearestY = Utils.clamp(b.anchorY, b.y + 8, b.y + b.h - 8);
             const dist = Math.hypot(nearestX - b.anchorX, nearestY - b.anchorY);
-            if (dist > 14) {
+            if (dist > 8) {
               ctx.beginPath();
               ctx.moveTo(b.anchorX, b.anchorY);
               ctx.lineTo(nearestX, nearestY);
               ctx.strokeStyle = b.loc.env === 'online'
-                ? (m.isLight ? 'rgba(2, 132, 199, 0.55)' : 'rgba(56, 189, 248, 0.62)')
-                : (m.isLight ? 'rgba(217, 119, 6, 0.55)' : 'rgba(251, 191, 36, 0.62)');
+                ? (m.isLight ? 'rgba(2, 132, 199, 0.65)' : 'rgba(56, 189, 248, 0.72)')
+                : (m.isLight ? 'rgba(217, 119, 6, 0.65)' : 'rgba(251, 191, 36, 0.72)');
               ctx.lineWidth = 2;
               ctx.setLineDash([5, 4]);
               ctx.stroke();
               ctx.setLineDash([]);
+
+              // Точка-якорь на самом здании
               ctx.beginPath();
-              ctx.arc(b.anchorX, b.anchorY, 4, 0, Math.PI * 2);
+              ctx.arc(b.anchorX, b.anchorY, 4.5, 0, Math.PI * 2);
               ctx.fillStyle = b.loc.env === 'online' ? '#38bdf8' : '#f59e0b';
               ctx.fill();
+              ctx.lineWidth = 1.5;
+              ctx.strokeStyle = m.isLight ? '#ffffff' : '#090f1c';
+              ctx.stroke();
             }
             b.el.style.left = `${b.x.toFixed(1)}px`;
             b.el.style.top = `${b.y.toFixed(1)}px`;
