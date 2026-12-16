@@ -2976,9 +2976,13 @@
     .map-pin.pin-below {
       transform: none !important;
       flex-direction: column !important;
-      align-items: stretch !important;
-      max-width: min(29vw, 355px) !important;
+      align-items: flex-start !important;
+      width: max-content !important;
+      max-width: min(28vw, 330px) !important;
       transition: opacity 0.24s ease !important;
+    }
+    .map-env-legend {
+      display: none !important;
     }
     .map-pin-stem {
       display: none !important;
@@ -3003,7 +3007,7 @@
       overflow-wrap: break-word !important;
       word-break: break-word !important;
       line-height: 1.18 !important;
-      flex: 1 1 110px !important;
+      flex: 0 1 auto !important;
       min-width: 0 !important;
       font-size: clamp(11px, calc(14px * var(--global-font-scale)), min(21px, 1.9vw)) !important;
     }
@@ -3290,7 +3294,7 @@
     /* Карта и метки на Втором экране: чистый вид и соразмерный текст */
     body.viewer-mode .map-pin,
     body.viewer-mode .map-pin.pin-below {
-      max-width: min(30vw, 375px) !important;
+      max-width: min(29vw, 350px) !important;
     }
     body.viewer-mode .map-pin-card {
       padding: clamp(7px, 0.95vh, 12px) clamp(11px, 1.2vw, 17px) !important;
@@ -3968,11 +3972,7 @@
       <button class="btn btn-secondary btn-sm" id="btn-cancel-targeting" style="color:#fff; border-color:rgba(255,255,255,0.4);">Отмена</button>
     </div>
 
-    <div class="map-env-legend">
-      <span class="legend-item"><span class="legend-dot online"></span>Онлайн (SMM)</span>
-      <span class="legend-item"><span class="legend-dot offline"></span>Офлайн (ВнутрКом)</span>
-      <span class="legend-item" style="color:var(--accent-flame); font-weight:800;">🔥 3 слота → 4-й ВЗРЫВ (−2)</span>
-    </div>
+    <!-- Легенда убрана по запросу пользователя для чистоты карты -->
 
     <div id="hud-bottom-bar" class="hud-bottom-bar"></div>
 
@@ -4815,12 +4815,12 @@
       prologueScenes: [
         {
           id: 'award',
-          durationMs: 16000,
+          durationMs: 15000,
           subtitle: 'Главный кейс-чемпионат университета. Студентка третьего курса медиакоммуникаций Марина выигрывает грант 300 000 ₽ и оплачиваемую стажировку в креативном агентстве.'
         },
         {
           id: 'contract',
-          durationMs: 11000,
+          durationMs: 12000,
           subtitle: 'На столе оргкомитета уже лежит готовый договор гранта. Торжественное подписание назначено ровно на 18:00. До финала остаются считаные часы.'
         },
         {
@@ -8329,7 +8329,14 @@
           }
 
           const safeLeft = padX;
-          const safeRight = Math.max(safeLeft + 260, width - padX);
+          let safeRight = Math.max(safeLeft + 260, width - padX);
+          const dockEl = document.querySelector('#dynamic-dock-mount .department-dock');
+          if (dockEl && getComputedStyle(dockEl).display !== 'none') {
+            const dr = dockEl.getBoundingClientRect();
+            if (dr.width > 0 && dr.left > safeLeft + 260 && dr.left < safeRight) {
+              safeRight = Math.floor(dr.left - 12);
+            }
+          }
           const availW = safeRight - safeLeft;
           const availH = safeBottom - safeTop;
           const gapX = Math.round(10 + Math.max(0, fontScale - 0.8) * 10);
@@ -13687,7 +13694,7 @@
         AudioStudio.playClick();
         const next = Utils.clamp(auditoriumScale + delta, 0, FONT_SCALE_STEPS.length - 1);
         setAuditoriumScale(next, false);
-        Utils.toast(`Размер шрифта везде: ${Math.round(FONT_SCALE_STEPS[next] * 100)}%`, 'info', 1800);
+        document.querySelectorAll('#toast-stack .toast').forEach(t => { if (t.textContent.includes('Размер шрифта')) t.remove(); }); Utils.toast(`Размер шрифта везде: ${Math.round(FONT_SCALE_STEPS[next] * 100)}%`, 'info', 1400);
       }
 
       function cycleAuditoriumScale() {
