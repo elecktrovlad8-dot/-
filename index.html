@@ -264,7 +264,7 @@
     }
 
     @keyframes splashLogoIn {
-      0% { opacity: 0; transform: scale(0.82) translateY(14px); }
+      0% { opacity: 0; transform: scalehtml2) translateY(14px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
@@ -2271,49 +2271,6 @@
       color: var(--accent-flame-bright);
     }
 
-    /* Институциональная строка экосистемы на главном экране */
-    .platform-ribbon {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 9px 16px;
-      border-radius: 14px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      flex-wrap: wrap;
-      animation: fadeDown 0.55s var(--ease-cinema) both;
-    }
-    .platform-ribbon-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .platform-status-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: #10b981; box-shadow: 0 0 10px #10b981;
-      animation: beaconBlink 2.2s infinite;
-    }
-    .platform-ribbon-btn {
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--bg-card-soft);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      transition: all 0.2s ease;
-    }
-    .platform-ribbon-btn:hover {
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.12);
-    }
-
     /* Каталог симуляций (1 активная + 4 «СКОРО») */
     .catalog-section {
       display: flex;
@@ -2384,32 +2341,6 @@
     .sim-card.active-sim .sim-mini-tag { color: var(--accent-flame-bright); border-color: rgba(255, 107, 43, 0.35); }
     .sim-rd-bar { height: 4px; border-radius: 999px; background: var(--bg-card-hover); overflow: hidden; margin-top: 2px; }
     .sim-rd-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #38bdf8, #a855f7); }
-
-    /* Аудиостудия и Архитектура */
-    .audio-studio-box {
-      padding: 16px 18px;
-      border-radius: 16px;
-      background: var(--bg-card-soft);
-      border: 1.5px solid var(--border-subtle);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .audio-studio-pre {
-      margin: 0;
-      padding: 13px 15px;
-      border-radius: 12px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-hairline);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: var(--text-primary);
-      white-space: pre-wrap;
-      user-select: text;
-      max-height: 280px;
-      overflow-y: auto;
-    }
 
     .arch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
     .arch-card {
@@ -2823,6 +2754,220 @@
       font-weight: 600;
     }
 
+
+    /* ==========================================================================
+       ФИНАЛЬНАЯ ЗАЩИТА ОТ НАЛОЖЕНИЙ (50%–150%), ЗАСТАВКА С ЧАСТЯМИ И КНОПКА СЛЕВА
+       ========================================================================== */
+    :root {
+      --hud-safe-top: 118px;
+    }
+
+    #viewer-standby-screen {
+      padding: 28px 36px !important;
+      gap: 26px !important;
+      overflow-y: auto !important;
+    }
+    .standby-header-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .standby-main-title {
+      font-family: var(--font-display);
+      font-size: calc(clamp(36px, 4.6vw, 66px) * var(--global-font-scale));
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.06;
+    }
+    .standby-parts-grid {
+      width: 100%;
+      max-width: 1440px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 15px;
+    }
+    .standby-part-card {
+      padding: 18px 16px;
+      border-radius: 20px;
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      min-width: 0;
+    }
+    .standby-part-card.active-part {
+      border: 2px solid #ff6b2b;
+      background: linear-gradient(160deg, rgba(255, 107, 43, 0.16), var(--bg-surface-solid));
+      box-shadow: 0 18px 44px rgba(255, 107, 43, 0.22);
+    }
+    .standby-part-card.soon-part {
+      opacity: 0.76;
+      border-style: dashed;
+    }
+    .standby-part-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: calc(clamp(10px, 0.95vw, 13.5px) * var(--global-font-scale));
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .standby-part-badge.live { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.5); }
+    .standby-part-badge.soon { background: rgba(148, 163, 184, 0.16); color: var(--text-muted); border: 1px solid var(--border-subtle); }
+    .standby-part-card h3 {
+      font-family: var(--font-display);
+      font-size: calc(clamp(15px, 1.45vw, 22px) * var(--global-font-scale));
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1.18;
+      overflow-wrap: break-word;
+    }
+    .standby-part-card p {
+      font-size: calc(clamp(12px, 1.1vw, 16.5px) * var(--global-font-scale));
+      line-height: 1.38;
+      color: var(--text-secondary);
+      overflow-wrap: break-word;
+    }
+    @media (max-width: 1120px) {
+      .standby-parts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* СТРОГОЕ РАЗВЕДЕНИЕ ВСЕХ ОКОН И ПАНЕЛЕЙ НА ЛЮБОМ МАСШТАБЕ (50%–150%) */
+    .hud-top {
+      display: flex !important;
+      align-items: flex-start !important;
+      justify-content: space-between !important;
+      gap: 12px !important;
+      flex-wrap: wrap !important;
+      pointer-events: none;
+    }
+    .hud-top > * {
+      min-width: 0;
+      pointer-events: auto;
+    }
+    .trust-gauge-hud {
+      min-width: 0 !important;
+      flex: 1 1 280px;
+      max-width: min(520px, 38vw) !important;
+    }
+    body.viewer-mode .trust-gauge-hud {
+      min-width: 0 !important;
+      max-width: min(640px, 42vw) !important;
+    }
+
+    /* Легенда карты перенесена ВВЕРХ под левый блок HUD — низ слева на 100% свободен под кнопку! */
+    .map-env-legend {
+      top: var(--hud-safe-top, 118px) !important;
+      bottom: auto !important;
+      left: 20px !important;
+      z-index: 25 !important;
+      max-width: min(460px, 44vw);
+      flex-wrap: wrap;
+    }
+
+    /* Баннер выбора цели и тосты всегда строго ниже реальной высоты .hud-top */
+    .targeting-banner {
+      top: calc(var(--hud-safe-top, 118px) + 46px) !important;
+      max-width: calc(100vw - 48px) !important;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    #toast-stack {
+      top: var(--hud-safe-top, 118px) !important;
+    }
+
+    /* Кнопка «Показать действия штаба» слева снизу — не пересекается ни с каким текстом */
+    .host-choices-fab-wrap {
+      left: 20px !important;
+      bottom: 18px !important;
+      z-index: 460 !important;
+      max-width: min(340px, 32vw);
+    }
+
+    /* Нижний бар фазы и таймер обсуждения у ведущего не заходят на левую кнопку и правый док */
+    body:not(.viewer-mode) #hud-bottom-bar {
+      max-width: calc(100vw - 600px);
+      bottom: 18px !important;
+    }
+    body:not(.viewer-mode) .discussion-widget,
+    body:not(.viewer-mode) .inspection-banner {
+      max-width: calc(100vw - 560px) !important;
+      bottom: 18px !important;
+    }
+
+    /* Правый док отдела строго под реальным HUD, не наезжает на верх и низ */
+    .department-dock {
+      top: var(--hud-safe-top, 118px) !important;
+      bottom: 18px !important;
+      right: 18px !important;
+      width: min(448px, 36vw) !important;
+      max-height: calc(100vh - var(--hud-safe-top, 118px) - 18px) !important;
+    }
+
+    /* Модальные окна, вбросы и баннеры: строгие границы 100vh + внутренний скролл, ноль перекрытий */
+    .modal-backdrop {
+      padding: 16px !important;
+      overflow: hidden !important;
+    }
+    .modal-window {
+      max-height: calc(100vh - 32px) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+    }
+    .modal-header {
+      flex-shrink: 0 !important;
+    }
+    .modal-body {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+    }
+    .story-chronicle-card {
+      max-height: calc(100vh - 44px) !important;
+      overflow-y: auto !important;
+    }
+    .wave-theater {
+      max-height: calc(100vh - 32px) !important;
+      overflow: hidden !important;
+    }
+    .wave-cards-grid {
+      min-height: 0 !important;
+      min-width: 0 !important;
+    }
+    .rumor-card {
+      min-height: 0 !important;
+      min-width: 0 !important;
+      overflow-y: auto !important;
+      overflow-wrap: break-word !important;
+    }
+    .choices-showcase-card,
+    .choices-mini-dept,
+    .featured-case-card,
+    .sim-card,
+    .pillar-card,
+    .action-card {
+      min-width: 0 !important;
+      overflow-wrap: break-word !important;
+    }
+    .viewer-speaker-banner,
+    .discussion-widget,
+    .inspection-banner,
+    .phase-command-pill {
+      max-width: calc(100vw - 40px) !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+    }
+
     @media print {
       .print-cards-grid {
         flex: none !important;
@@ -3062,23 +3207,43 @@
   <input type="file" id="bgm-audio-file-input" accept="audio/*" class="sr-only" />
 
   <!-- ЗАСТАВКА ВТОРОГО ЭКРАНА (ЭКРАНА ЗРИТЕЛЕЙ) -->
-  <div id="viewer-standby-screen" aria-label="Экран зрителей — ожидание старта">
-    <div class="brand-emblem" style="width:104px; height:104px; border-radius:28px;">
-      <svg style="width:68px; height:68px;"><use href="#icon-brand-logo" /></svg>
+  <div id="viewer-standby-screen" aria-label="Экран зрителей — главное меню Медиапожарный">
+    <div class="standby-header-block">
+      <div class="brand-emblem" style="width:88px; height:88px; border-radius:24px; flex-shrink:0;">
+        <svg style="width:58px; height:58px;"><use href="#icon-brand-logo" /></svg>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+        <span class="pill-tag flame">Образовательная экосистема по медиапсихологии</span>
+        <h1 class="standby-main-title">Медиапожарный</h1>
+      </div>
     </div>
-    <div style="display:flex; flex-direction:column; gap:10px; align-items:center;">
-      <span class="pill-tag flame">Антикризисный симулятор · Экран аудитории</span>
-      <h1 style="font-family:var(--font-display); font-size:clamp(40px, 5vw, 66px); font-weight:900; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-primary);">
-        Медиапожарный
-      </h1>
-      <p style="font-size:clamp(20px, 2vw, 28px); color:var(--text-secondary); max-width:760px;">
-        Дело № 01 · «Вирус слуха: Дело о краденом гранте»
-      </p>
-    </div>
-    <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:10px;">
-      <span class="pill-tag crimson">Штаб против канала «Сливы кампуса»</span>
-      <span class="pill-tag cyan">Дедлайн 18:00</span>
-      <span class="pill-tag emerald">Ставка: 300 000 ₽ и репутация</span>
+
+    <div class="standby-parts-grid">
+      <div class="standby-part-card active-part">
+        <span class="standby-part-badge live">● Часть 01 · Доступно</span>
+        <h3>Вирус слуха</h3>
+        <p>Дело о краденом гранте · 300 000 ₽ и репутация факультета</p>
+      </div>
+      <div class="standby-part-card soon-part">
+        <span class="standby-part-badge soon">Скоро</span>
+        <h3>Часть 02 · Эхо-камера</h3>
+        <p>Лабиринт алгоритмов и поляризация аудитории</p>
+      </div>
+      <div class="standby-part-card soon-part">
+        <span class="standby-part-badge soon">Скоро</span>
+        <h3>Часть 03 · Дипфейк</h3>
+        <p>Синтетический видеозвонок и проверка подлинности</p>
+      </div>
+      <div class="standby-part-card soon-part">
+        <span class="standby-part-badge soon">Скоро</span>
+        <h3>Часть 04 · Спираль травли</h3>
+        <p>Цифровой шторм и эффект свидетеля в сети</p>
+      </div>
+      <div class="standby-part-card soon-part">
+        <span class="standby-part-badge soon">Скоро</span>
+        <h3>Часть 05 · Экономика кликбейта</h3>
+        <p>Думскроллинг и защита внимания от паники</p>
+      </div>
     </div>
   </div>
 
@@ -3094,20 +3259,6 @@
     <canvas id="hub-ambient-canvas"></canvas>
 
     <div class="hub-shell">
-      <div class="platform-ribbon host-only">
-        <div class="platform-ribbon-left">
-          <span class="platform-status-dot"></span>
-          <strong style="color:var(--text-primary);">МЕДИАПОЖАРНЫЙ OS v6.4</strong>
-          <span>·</span>
-          <span>Институт прикладной медиапсихологии</span>
-          <span>·</span>
-          <span style="color:var(--accent-emerald-bright);">1 активный модуль · 4 скоро</span>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <button class="platform-ribbon-btn" id="btn-hub-about">Архитектура и о проекте</button>
-        </div>
-      </div>
-
       <header class="hub-topbar">
         <div class="brand-lockup">
           <div class="brand-emblem">
@@ -3140,9 +3291,6 @@
           <button class="btn btn-secondary btn-sm" id="btn-hub-print">
             <svg><use href="#icon-print" /></svg>
             <span>Печать A4</span>
-          </button>
-          <button class="btn-icon" id="btn-hub-audio-studio" title="Озвучка и музыка пролога (текст, промпт, загрузка MP3)" aria-label="Озвучка и музыка пролога" style="font-size:19px; font-weight:900; color:var(--accent-cyan);">
-            <span aria-hidden="true">♪</span>
           </button>
           <div class="font-scale-control" title="Масштаб текста везде и на Втором экране сразу">
             <button class="fsc-btn" data-action="font-dec" aria-label="Уменьшить шрифт">A−</button>
@@ -3390,9 +3538,6 @@
           <svg><use href="#icon-upload" /></svg>
           <span id="prologue-audio-label">Озвучка MP3</span>
         </button>
-        <button class="btn-icon" id="btn-prologue-audio-studio" title="Озвучка и музыка пролога (текст, промпт, загрузка MP3)" aria-label="Озвучка и музыка пролога" style="font-size:19px; font-weight:900; color:var(--accent-cyan);">
-          <span aria-hidden="true">♪</span>
-        </button>
         <div class="font-scale-control host-only" title="Масштаб текста везде и на Втором экране сразу">
           <button class="fsc-btn" data-action="font-dec" aria-label="Уменьшить шрифт">A−</button>
           <span class="fsc-val" data-role="font-scale-pct">100%</span>
@@ -3540,7 +3685,7 @@
           <path d="M8 21h8M12 17v4"></path>
           <path d="M7 8h4M7 12h10"></path>
         </svg>
-        <span id="host-choices-fab-label">Варианты на экран</span>
+        <span id="host-choices-fab-label">Показать действия штаба</span>
       </button>
     </div>
     <aside id="facilitator-drawer" class="facilitator-drawer host-only" aria-label="Пульт ведущего">
@@ -4358,7 +4503,7 @@
       prologueScenes: [
         {
           id: 'award',
-          durationMs: 14000,
+          durationMs: 16000,
           subtitle: 'Главный кейс-чемпионат университета. Студентка третьего курса медиакоммуникаций Марина выигрывает грант 300 000 ₽ и оплачиваемую стажировку в креативном агентстве.'
         },
         {
@@ -4635,7 +4780,8 @@
       let customAudioUrl = null;
       let customAudioName = null;
 
-      // Фоновая музыка (опциональная, прикрепляется файлом)
+      // Фоновая музыка (автоподхват bgm.mp3 рядом с HTML или загрузка своего файла)
+      const DEFAULT_BGM_SRC = 'bgm.mp3';
       let bgmAudio = null;
       let bgmUrl = null;
       let bgmName = null;
@@ -4769,8 +4915,29 @@
       function toggleMusic() {
         if (IS_VIEWER) return false;
         if (!bgmUrl) {
-          const inp = Utils.$('bgm-audio-file-input');
-          if (inp) inp.click();
+          if (!bgmAudio) {
+            bgmAudio = new Audio();
+            bgmAudio.loop = true;
+            bgmAudio.preload = 'auto';
+          }
+          bgmAudio.volume = bgmVolume;
+          bgmAudio.src = DEFAULT_BGM_SRC;
+          const p = bgmAudio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              bgmUrl = DEFAULT_BGM_SRC;
+              bgmName = DEFAULT_BGM_SRC;
+              musicEnabled = true;
+              syncMusicIcons();
+              Utils.toast('Фоновая музыка bgm.mp3 включена', 'success', 2200);
+            }).catch(() => {
+              const inp = Utils.$('bgm-audio-file-input');
+              if (inp) inp.click();
+            });
+          } else {
+            const inp = Utils.$('bgm-audio-file-input');
+            if (inp) inp.click();
+          }
           return false;
         }
         setMusicEnabled(!musicEnabled);
@@ -7778,7 +7945,8 @@
 
               const isBelow = loc.pinPlacement === 'below';
               const pinX = isBelow ? footP.x : roofP.x;
-              const topMinY = IS_VIEWER ? Math.max(122, height * 0.175) : 122;
+              const hudSafe = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hud-safe-top'), 10) || 128;
+              const topMinY = Math.max(hudSafe + 38, IS_VIEWER ? height * 0.18 : 140);
               const pinY = isBelow ? Math.min(height - 96, footP.y + 8) : Math.max(topMinY, roofP.y - 4);
 
               hitTargets[loc.id] = {
@@ -9471,7 +9639,7 @@
         const bar = Utils.$('host-choices-dept-bar');
         const isShowing = publicModal && publicModal.type === 'choices_showcase';
         if (fab) fab.classList.toggle('broadcasting', !!isShowing);
-        if (lbl) lbl.textContent = isShowing ? 'Варианты на экране (Скрыть)' : 'Варианты на экран';
+        if (lbl) lbl.textContent = isShowing ? 'Скрыть действия штаба' : 'Показать действия штаба';
         if (bar) {
           bar.classList.toggle('hidden', !isShowing);
           if (isShowing) {
@@ -12798,179 +12966,7 @@
         });
       }
 
-      function openAboutPlatformModal() {
-        const target = Utils.$('global-modal-mount') || document.body;
-        target.innerHTML = '';
-
-        const wrap = document.createElement('div');
-        wrap.className = 'modal-backdrop';
-        wrap.innerHTML = `
-          <div class="modal-window" style="max-width:960px;">
-            <div class="modal-header">
-              <div>
-                <span class="pill-tag cyan" style="width:fit-content; margin-bottom:4px;">МЕДИАПОЖАРНЫЙ OS v6.4 · Институциональная архитектура</span>
-                <h3 class="modal-title">О платформе и инженерной архитектуре</h3>
-                <span class="modal-subtitle">Модульный симулятор медиапсихологии, спроектированный по стандартам крупной образовательной платформы</span>
-              </div>
-              <button class="btn-icon" id="btn-close-about" title="Закрыть"><svg width="18" height="18"><use href="#icon-close" /></svg></button>
-            </div>
-            <div class="modal-body" style="display:flex; flex-direction:column; gap:18px;">
-              <div class="arch-grid">
-                <div class="arch-card">
-                  <span class="pill-tag flame" style="width:fit-content; font-size:10px;">Слой 1 · Core Engine</span>
-                  <strong>Ядро симуляции и Undo-стек</strong>
-                  <p>Детерминированная машина состояний раундов, шкала Доверия, расчёт цепных реакций на 3D-карте кампуса, 30-шаговый откат и автосохранение.</p>
-                </div>
-                <div class="arch-card">
-                  <span class="pill-tag cyan" style="width:fit-content; font-size:10px;">Слой 2 · Dual-Screen Sync</span>
-                  <strong>Протокол Второго экрана</strong>
-                  <p>Синхронизация в реальном времени через BroadcastChannel + postMessage + localStorage с кэшированием DOM (ноль мерцаний на проекторе).</p>
-                </div>
-                <div class="arch-card">
-                  <span class="pill-tag emerald" style="width:fit-content; font-size:10px;">Слой 3 · Cinema & Audio</span>
-                  <strong>Кинопролог 1280×720 и AudioStudio</strong>
-                  <p>6 процедурных сцен пролога с таймингом 01:26, интеграцией дикторской озвучки (prologue.mp3), раздельной фоновой музыкой и синтезатором Web Audio SFX.</p>
-                </div>
-                <div class="arch-card">
-                  <span class="pill-tag violet" style="width:fit-content; font-size:10px;">Слой 4 · Print Studio A4</span>
-                  <strong>Типографский движок раздатки</strong>
-                  <p>Автоматическая генерация односторонних листов ролей, шпаргалки ведущего и двусторонних колод с зеркалированием столбцов по длинному краю A4.</p>
-                </div>
-                <div class="arch-card">
-                  <span class="pill-tag crimson" style="width:fit-content; font-size:10px;">Слой 5 · Analytics & Debrief</span>
-                  <strong>Дебрифинг и SVG-телеметрия</strong>
-                  <p>Автоматический график Шкалы Доверия, учёт перехваченных манипуляций, «Красных флагов», ошибок фактчекинга и 5 вопросов для рефлексии.</p>
-                </div>
-                <div class="arch-card">
-                  <span class="pill-tag flame" style="width:fit-content; font-size:10px;">Слой 6 · Content Packs</span>
-                  <strong>Масштабируемая библиотека дел</strong>
-                  <p>Изолированный формат GAME_DATA позволяет подключать новые кейсы (Дела № 02–05) без переписывания ядра, карты и движка печати.</p>
-                </div>
-              </div>
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 16px; border-radius:14px; background:var(--bg-card-soft); border:1px solid var(--border-hairline); font-size:12.5px; color:var(--text-secondary);">
-                <span><strong>Аудиторная доступность:</strong> 3 уровня масштаба шрифта (A / A+ / A++) + режимы «Тёмный зал» и «Яркий проектор» + горячие клавиши (Shift+F, Esc, F).</span>
-                <button class="btn btn-primary btn-sm" id="btn-about-close-ok">Понятно</button>
-              </div>
-            </div>
-          </div>
-        `;
-        target.appendChild(wrap);
-        const close = () => { AudioStudio.playClick(); target.innerHTML = ''; };
-        wrap.querySelector('#btn-close-about')?.addEventListener('click', close);
-        wrap.querySelector('#btn-about-close-ok')?.addEventListener('click', close);
-        wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
-      }
-
-      return { openRdPassport, openAboutPlatformModal };
-    })();
-
-    /* =========================================================================
-       МОДУЛЬ 9.8: АУДИОСТУДИЯ ОЗВУЧКИ ПРОЛОГА (ТОЧНЫЙ ПРОМТ + ТЕКСТ 01:26 ПОД 6 СЦЕН)
-       ========================================================================= */
-    const PrologueAudioStudio = (() => {
-      const PROLOGUE_STYLE_PROMPT = `Cinematic investigative thriller soundtrack, deep resonant Russian male narrator baritone voiceover, calm authoritative documentary tone, subtle dark pulsing analog synth bass, muted minimalist piano motif, soft ticking clock percussion building tension, Hans Zimmer and David Fincher atmosphere, crystal clear studio vocal mix, deliberate pacing, 01:26 duration, dramatic orchestral swell in final 20 seconds`;
-
-      const PROLOGUE_SCRIPT_0126 = `[Scene 1 | 00:00–00:14 — Победа Марины на кейс-чемпионате]
-Главный кейс-чемпионат университета. Студентка третьего курса медиакоммуникаций Марина выигрывает грант — триста тысяч рублей и оплачиваемую стажировку в креативном агентстве.
-
-[Scene 2 | 00:14–00:26 — Договор на столе, часы на 18:00]
-На столе оргкомитета уже лежит готовый договор. Торжественное подписание назначено ровно на восемнадцать ноль-ноль. До финала остаются считаные часы.
-
-[Scene 3 | 00:26–00:41 — Вибрация экрана и пост «Сливы кампуса»]
-Внезапная вибрация экрана. В анонимном канале «Сливы кампуса» выходит пост-разоблачение: коллаж похожих слайдов и обрезанный скриншот переписки о переводе денег.
-
-[Scene 4 | 00:41–00:54 — Вирусная волна репостов]
-Подпись звучит как приговор: «Вот так на нашем факультете покупают жюри и воруют чужие концепты». За минуты репосты перекидывают огонь в потоковый чат и кофейню корпуса.
-
-[Scene 5 | 00:54–01:06 — Шёпот в коридорах, офлайн-паника]
-Коридоры факультета наполняются шёпотом. Экраны вспыхивают за каждым столиком. Онлайн-скандал выходит в офлайн, угрожая заморозить договор и обрушить доверие.
-
-[Scene 6 | 01:06–01:26 — Запуск Антикризисного штаба]
-Антикризисный штаб «Медиапожарный» приступает к работе. У вас четыре раунда до восемнадцати ноль-ноль: найдите минимум три истинных улики, отбейте атаки манипуляторов, удержите Шкалу Доверия и выпустите «Сэндвич правды». Время пошло.`;
-
-      function copyText(text, label) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => {
-            Utils.toast(`${label} скопирован в буфер обмена!`, 'success', 2400);
-          }).catch(() => fallbackCopy(text, label));
-        } else {
-          fallbackCopy(text, label);
-        }
-      }
-
-      function fallbackCopy(text, label) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          Utils.toast(`${label} скопирован!`, 'success', 2400);
-        } catch (_) {
-          Utils.toast('Выделите текст и нажмите Ctrl+C / Cmd+C', 'info', 2800);
-        }
-        ta.remove();
-      }
-
-      function open() {
-        const target = Utils.$('global-modal-mount') || document.body;
-        target.innerHTML = '';
-
-        const wrap = document.createElement('div');
-        wrap.className = 'modal-backdrop';
-        wrap.innerHTML = `
-          <div class="modal-window" style="max-width:920px;">
-            <div class="modal-header">
-              <div>
-                <span class="pill-tag violet" style="width:fit-content; margin-bottom:4px;">Кинопролог 01:26 · 6 сцен (14 + 12 + 15 + 13 + 12 + 20 сек)</span>
-                <h3 class="modal-title">Аудиостудия пролога (озвучка и музыка)</h3>
-                <span class="modal-subtitle">Сгенерируйте дорожку, сохраните рядом с файлом как <strong>prologue.mp3</strong> или загрузите кнопкой ниже</span>
-              </div>
-              <button class="btn-icon" id="btn-close-audio-studio" title="Закрыть"><svg width="18" height="18"><use href="#icon-close" /></svg></button>
-            </div>
-            <div class="modal-body" style="display:flex; flex-direction:column; gap:16px;">
-              <div class="audio-studio-box">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-                  <strong style="font-size:14.5px; color:var(--accent-cyan);">1. Style Prompt для озвучки (кинематографичный голос + саундтрек)</strong>
-                  <button class="btn btn-secondary btn-sm" id="btn-copy-audio-style">Скопировать промт</button>
-                </div>
-                <pre class="audio-studio-pre">${Utils.escapeHtml(PROLOGUE_STYLE_PROMPT)}</pre>
-              </div>
-
-              <div class="audio-studio-box">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-                  <strong style="font-size:14.5px; color:var(--accent-flame-bright);">2. Текст диктора с точным таймингом под 6 сцен (01:26)</strong>
-                  <button class="btn btn-secondary btn-sm" id="btn-copy-audio-script">Скопировать текст</button>
-                </div>
-                <pre class="audio-studio-pre">${Utils.escapeHtml(PROLOGUE_SCRIPT_0126)}</pre>
-              </div>
-
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-                <span style="font-size:12.5px; color:var(--text-muted);">Совет: при воспроизведении пролога фоновая музыка автоматически ставится на паузу и возвращается после окончания.</span>
-                <button class="btn btn-primary btn-sm" id="btn-audio-load-mp3">
-                  <svg><use href="#icon-upload" /></svg>
-                  <span>Загрузить готовый MP3 пролога</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-        target.appendChild(wrap);
-
-        const close = () => { AudioStudio.playClick(); target.innerHTML = ''; };
-        wrap.querySelector('#btn-close-audio-studio')?.addEventListener('click', close);
-        wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
-        wrap.querySelector('#btn-copy-audio-style')?.addEventListener('click', () => copyText(PROLOGUE_STYLE_PROMPT, 'Промпт озвучки'));
-        wrap.querySelector('#btn-copy-audio-script')?.addEventListener('click', () => copyText(PROLOGUE_SCRIPT_0126, 'Текст пролога (01:26)'));
-        wrap.querySelector('#btn-audio-load-mp3')?.addEventListener('click', () => {
-          AudioStudio.playClick();
-          Utils.$('prologue-audio-file-input')?.click();
-        });
-      }
-
-      return { open };
+      return { openRdPassport };
     })();
 
     /* =========================================================================
@@ -12979,8 +12975,26 @@
     const AppController = (() => {
       let currentScreen = 'hub';
       let projectorMode = false;
-      let auditoriumScale = 1; // 1 = A, 2 = A+, 3 = A++
+      let auditoriumScale = 5; // индекс в FONT_SCALE_STEPS (5 = 100%, диапазон 50%–150%)
       let clearSaveArmed = false;
+
+      function syncHudSafeTop() {
+        const hud = document.querySelector('#screen-game .hud-top');
+        if (!hud) return;
+        const rect = hud.getBoundingClientRect();
+        const safeTop = Math.max(104, Math.ceil(rect.bottom + 12));
+        document.documentElement.style.setProperty('--hud-safe-top', `${safeTop}px`);
+      }
+
+      function initHudObserver() {
+        const hud = document.querySelector('#screen-game .hud-top');
+        if (hud && typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(() => syncHudSafeTop());
+          ro.observe(hud);
+        }
+        window.addEventListener('resize', syncHudSafeTop);
+        setTimeout(syncHudSafeTop, 120);
+      }
 
       function dismissLaunchSplash(immediate = false) {
         const splash = Utils.$('brand-launch-splash');
@@ -13064,11 +13078,11 @@
         setProjectorMode(!projectorMode, false);
       }
 
-      const FONT_SCALE_STEPS = [0.85, 1.0, 1.15, 1.3, 1.45, 1.6];
+      const FONT_SCALE_STEPS = [0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5];
 
       function setAuditoriumScale(level, fromRemote = false) {
         const idx = Utils.clamp(Math.round(Number(level)), 0, FONT_SCALE_STEPS.length - 1);
-        auditoriumScale = Number.isNaN(idx) ? 1 : idx;
+        auditoriumScale = Number.isNaN(idx) ? 5 : idx;
         const factor = FONT_SCALE_STEPS[auditoriumScale];
         document.documentElement.style.setProperty('--global-font-scale', String(factor));
         document.body.classList.toggle('aud-scale-lg', factor >= 1.15 && factor < 1.4);
@@ -13077,6 +13091,7 @@
         document.querySelectorAll('[data-role="font-scale-pct"]').forEach(el => {
           el.textContent = pctLabel;
         });
+        syncHudSafeTop();
         if (!fromRemote && !IS_VIEWER) {
           GameEngine.broadcastSync();
         }
@@ -13212,9 +13227,6 @@
         Utils.$('btn-hub-glossary')?.addEventListener('click', () => { AudioStudio.playClick(); GameEngine.openGlossaryModal(false); });
         Utils.$('btn-hub-rules')?.addEventListener('click', () => { AudioStudio.playClick(); GameEngine.openRulesModal(); });
         Utils.$('btn-hub-print')?.addEventListener('click', () => PrintStudio.openPrintModal());
-        Utils.$('btn-hub-audio-studio')?.addEventListener('click', () => { AudioStudio.playClick(); PrologueAudioStudio.open(); });
-        Utils.$('btn-prologue-audio-studio')?.addEventListener('click', () => { AudioStudio.playClick(); PrologueAudioStudio.open(); });
-        Utils.$('btn-hub-about')?.addEventListener('click', () => { AudioStudio.playClick(); PlatformEcosystem.openAboutPlatformModal(); });
         Utils.$('btn-catalog-case01')?.addEventListener('click', () => {
           AudioStudio.ensureContext();
           AudioStudio.playSoftWhoosh();
@@ -13345,6 +13357,8 @@
       }
 
       function init() {
+        initHudObserver();
+        setAuditoriumScale(5, true);
         if (IS_VIEWER) {
           initViewerMode();
         } else {
