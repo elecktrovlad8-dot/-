@@ -2095,19 +2095,27 @@
     @media print {
       @page { size: A4 portrait; margin: 0; }
       html, body {
-        width: 210mm !important; height: auto !important; overflow: visible !important;
+        width: 210mm !important; height: auto !important; min-height: 0 !important;
+        margin: 0 !important; padding: 0 !important; overflow: visible !important;
+        display: block !important; font-size: 14px !important;
         background: #ffffff !important; color: #0f172a !important;
         -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
       }
-      .screen, #brand-launch-splash, #global-modal-mount, #toast-stack, #facilitator-drawer,
-      #viewer-standby-screen, #viewer-fullscreen-trigger, #tension-vignette, .modal-backdrop, .dilemma-theater, .stage-overlay {
+      body > *:not(#print-mount) {
         display: none !important;
       }
-      #print-mount { display: block !important; width: 210mm; font-family: var(--font-sans); color: #0f172a; }
+      #print-mount {
+        display: block !important; position: static !important;
+        width: 210mm !important; margin: 0 !important; padding: 0 !important;
+        font-family: var(--font-sans); color: #0f172a;
+      }
 
       .print-sheet {
-        position: relative; width: 210mm; height: 297mm; padding: 10mm 10.5mm 11mm;
-        page-break-after: always; break-after: page; background: #ffffff;
+        position: relative; width: 210mm; height: 294mm; box-sizing: border-box;
+        padding: 8.5mm 9.5mm 9mm; margin: 0;
+        page-break-after: always; break-after: page;
+        page-break-inside: avoid; break-inside: avoid;
+        background: #ffffff;
         display: flex; flex-direction: column; overflow: hidden;
       }
       .print-sheet:last-child { page-break-after: auto; break-after: auto; }
@@ -2186,7 +2194,7 @@
     }
 
     /* ==========================================================================
-       РАСШИРЕНИЕ ПРОДУКТА: МАСШТАБ ЗАЛА (A / A+ / A++), ЭКОСИСТЕМА И SUNO-СТУДИЯ
+       РАСШИРЕНИЕ ПРОДУКТА: МАСШТАБ ЗАЛА (A / A+ / A++), ЭКОСИСТЕМА И АУДИОСТУДИЯ ПРОЛОГА
        ========================================================================== */
     :root {
       --aud-scale: 1;
@@ -2378,8 +2386,8 @@
     .sim-rd-bar { height: 4px; border-radius: 999px; background: var(--bg-card-hover); overflow: hidden; margin-top: 2px; }
     .sim-rd-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #38bdf8, #a855f7); }
 
-    /* Suno студия и Архитектура */
-    .suno-box {
+    /* Аудиостудия и Архитектура */
+    .audio-studio-box {
       padding: 16px 18px;
       border-radius: 16px;
       background: var(--bg-card-soft);
@@ -2388,7 +2396,7 @@
       flex-direction: column;
       gap: 10px;
     }
-    .suno-pre {
+    .audio-studio-pre {
       margin: 0;
       padding: 13px 15px;
       border-radius: 12px;
@@ -2430,6 +2438,423 @@
     @media print {
       .p-card-back.back-terms { background: linear-gradient(145deg, #064e3b 0%, #0f766e 55%, #042f2e 100%); }
     }
+
+    /* ==========================================================================
+       V2 UPGRADE: ГЛОБАЛЬНЫЙ МАСШТАБ, КРУПНЫЙ ЭКРАН ЗРИТЕЛЯ, ХРОНИКА И КНОПКА ВЫБОРА
+       ========================================================================== */
+    :root {
+      --global-font-scale: 1;
+    }
+
+    html {
+      font-size: calc(15px * var(--global-font-scale));
+    }
+
+    .font-scale-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px 4px;
+      border-radius: 11px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(15, 23, 42, 0.85);
+      flex-shrink: 0;
+    }
+    body.projector-mode .font-scale-control {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(2, 132, 199, 0.45);
+    }
+    .fsc-btn {
+      min-width: 30px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+    .fsc-btn:hover { background: rgba(56, 189, 248, 0.3); transform: translateY(-1px); }
+    .fsc-val {
+      min-width: 44px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      padding: 0 3px;
+    }
+
+    /* Применение глобального масштаба везде и сразу (и у ведущего, и на втором экране) */
+    .hub-headline { font-size: calc(clamp(30px, 3.6vw, 50px) * var(--global-font-scale)); }
+    .hub-sub { font-size: calc(16px * var(--global-font-scale)); }
+    .case-title { font-size: calc(25px * var(--global-font-scale)); }
+    .case-desc { font-size: calc(14.5px * var(--global-font-scale)); }
+    .action-card-name { font-size: calc(15px * var(--global-font-scale)); }
+    .action-card-effect { font-size: calc(12.8px * var(--global-font-scale)); }
+    .dept-name { font-size: calc(19px * var(--global-font-scale)); }
+    .modal-title { font-size: calc(clamp(19px, 1.9vw, 26px) * var(--global-font-scale)); }
+    .modal-subtitle { font-size: calc(13.5px * var(--global-font-scale)); }
+    .prologue-narration { font-size: calc(clamp(18px, 2vw, 28px) * var(--global-font-scale)) !important; }
+    .prologue-scene-title { font-size: calc(clamp(26px, 3vw, 42px) * var(--global-font-scale)) !important; }
+
+    /* МАКСИМАЛЬНО КРУПНЫЙ ТЕКСТ НА ЭКРАНЕ ЗРИТЕЛЯ (ВСЕ ЭЛЕМЕНТЫ + ОГРОМНЫЙ ВБРОС) */
+    body.viewer-mode .hud-round-label,
+    body.viewer-mode .hud-deadline-sub {
+      font-size: calc(clamp(14px, 1.3vw, 18px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .hud-round-val {
+      font-size: calc(clamp(22px, 2.2vw, 32px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .hud-time {
+      font-size: calc(clamp(26px, 2.6vw, 38px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .trust-gauge-hud {
+      min-width: clamp(380px, 38vw, 620px) !important;
+      max-width: 660px !important;
+      padding: 13px 26px 15px !important;
+    }
+    body.viewer-mode .trust-gauge-title {
+      font-size: calc(clamp(15px, 1.4vw, 20px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .trust-value-num {
+      font-size: calc(clamp(30px, 3vw, 44px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .trust-value-max {
+      font-size: calc(clamp(17px, 1.6vw, 23px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .trust-status-caption {
+      font-size: calc(clamp(15px, 1.4vw, 20px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .hud-clues-pill {
+      padding: 12px 22px !important;
+      font-size: calc(clamp(18px, 1.8vw, 26px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .map-pin-card {
+      padding: 12px 18px 12px 14px !important;
+      border-radius: 18px !important;
+    }
+    body.viewer-mode .map-pin-name {
+      font-size: calc(clamp(18px, 1.75vw, 26px) * var(--global-font-scale)) !important;
+      font-weight: 900 !important;
+    }
+    body.viewer-mode .fire-slot { width: 20px !important; height: 20px !important; }
+    body.viewer-mode .map-env-legend {
+      font-size: calc(clamp(15px, 1.45vw, 21px) * var(--global-font-scale)) !important;
+      padding: 11px 20px !important;
+    }
+    body.viewer-mode .phase-command-step {
+      font-size: calc(clamp(15px, 1.4vw, 20px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .phase-command-text {
+      font-size: calc(clamp(24px, 2.3vw, 34px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .discussion-title {
+      font-size: calc(clamp(23px, 2.2vw, 32px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .discussion-hint {
+      font-size: calc(clamp(17px, 1.6vw, 24px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .timer-ring-value {
+      font-size: calc(clamp(22px, 2.2vw, 30px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .viewer-speaker-banner {
+      padding: 18px 34px !important;
+      gap: 24px !important;
+    }
+    body.viewer-mode .inspection-banner strong {
+      font-size: calc(clamp(24px, 2.3vw, 34px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .inspection-banner span {
+      font-size: calc(clamp(18px, 1.75vw, 26px) * var(--global-font-scale)) !important;
+    }
+
+    /* ОГРОМНЫЕ ВБРОСЫ НА ЭКРАНЕ ЗРИТЕЛЯ (ЗАПОЛНЯЮТ ВСЕ СВОБОДНОЕ ПРОСТРАНСТВО) */
+    body.viewer-mode .stage-overlay {
+      padding: 16px 24px !important;
+    }
+    body.viewer-mode .wave-theater {
+      max-width: 97vw !important;
+      max-height: calc(100vh - 28px) !important;
+      gap: 18px !important;
+    }
+    body.viewer-mode .wave-title {
+      font-size: calc(clamp(34px, min(4.2vw, 6.2vh), 62px) * var(--global-font-scale)) !important;
+      line-height: 1.08 !important;
+    }
+    body.viewer-mode .wave-cards-grid {
+      gap: 24px !important;
+    }
+    body.viewer-mode .rumor-card {
+      padding: clamp(24px, 3vh, 38px) clamp(26px, 2.8vw, 42px) !important;
+      gap: clamp(14px, 2vh, 22px) !important;
+      border-width: 3px !important;
+    }
+    body.viewer-mode .rumor-num {
+      font-size: calc(clamp(17px, min(1.6vw, 2.4vh), 24px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .rumor-title {
+      font-size: calc(clamp(30px, min(3.4vw, 5.2vh), 52px) * var(--global-font-scale)) !important;
+      line-height: 1.1 !important;
+    }
+    body.viewer-mode .rumor-body {
+      font-size: calc(clamp(22px, min(2.35vw, 3.6vh), 36px) * var(--global-font-scale)) !important;
+      line-height: 1.36 !important;
+      color: var(--text-primary) !important;
+      font-weight: 600 !important;
+    }
+    body.viewer-mode .rumor-tension-quote {
+      padding: 16px 22px !important;
+      border-left-width: 6px !important;
+      font-size: calc(clamp(20px, min(2.15vw, 3.2vh), 32px) * var(--global-font-scale)) !important;
+      line-height: 1.35 !important;
+      font-weight: 700 !important;
+    }
+    body.viewer-mode .rumor-effect-box {
+      padding: 16px 22px !important;
+      font-size: calc(clamp(19px, min(2vw, 3vh), 29px) * var(--global-font-scale)) !important;
+      font-weight: 800 !important;
+    }
+    body.viewer-mode .modal-window {
+      max-width: min(1540px, 96vw) !important;
+    }
+    body.viewer-mode .modal-title {
+      font-size: calc(clamp(28px, min(3vw, 4.4vh), 46px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .modal-subtitle {
+      font-size: calc(clamp(18px, min(1.8vw, 2.7vh), 26px) * var(--global-font-scale)) !important;
+    }
+    body.viewer-mode .pill-tag {
+      font-size: calc(clamp(14px, min(1.3vw, 2vh), 19px) * var(--global-font-scale)) !important;
+      padding: 6px 16px !important;
+    }
+
+    /* КНОПКА ВЕДУЩЕГО СЛЕВА СНИЗУ: ПОКАЗАТЬ ВАРИАНТЫ ВЫБОРА НА ЭКРАН */
+    .host-choices-fab-wrap {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 460;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    body.viewer-mode .host-choices-fab-wrap { display: none !important; }
+    .host-choices-fab {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(14, 116, 144, 0.88));
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(2, 132, 199, 0.35), 0 0 0 1px rgba(255,255,255,0.08) inset;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .host-choices-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px rgba(56, 189, 248, 0.45);
+    }
+    .host-choices-fab.broadcasting {
+      background: linear-gradient(135deg, #059669, #0284c7);
+      border-color: #34d399;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25), 0 16px 38px rgba(16, 185, 129, 0.42);
+    }
+    .host-choices-dept-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 8px;
+      border-radius: 13px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+    .host-choices-dept-bar.hidden { display: none; }
+    .hcd-pill {
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hcd-pill.active, .hcd-pill:hover {
+      background: rgba(56, 189, 248, 0.26);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    /* ХРОНИКА ИСТОРИИ ПОСЛЕ РЕШЕНИЯ ОТДЕЛА */
+    .story-chronicle-card {
+      padding: clamp(22px, 3vh, 36px) clamp(24px, 3vw, 42px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .story-headline {
+      font-family: var(--font-display);
+      font-size: calc(clamp(26px, min(3vw, 4.5vh), 44px) * var(--global-font-scale));
+      font-weight: 900;
+      line-height: 1.14;
+      color: var(--text-primary);
+    }
+    .story-narrative {
+      font-size: calc(clamp(18px, min(2vw, 3vh), 30px) * var(--global-font-scale));
+      line-height: 1.46;
+      color: var(--text-primary);
+      font-weight: 500;
+      padding: 20px 24px;
+      border-radius: 18px;
+      background: var(--bg-card-soft);
+      border-left: 5px solid var(--accent-cyan);
+    }
+    .story-psych-box {
+      padding: 16px 22px;
+      border-radius: 16px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      font-size: calc(clamp(16px, min(1.65vw, 2.5vh), 24px) * var(--global-font-scale));
+      line-height: 1.42;
+      color: var(--accent-emerald-bright);
+      font-weight: 700;
+    }
+    .story-psych-box.antag {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.48);
+      color: #fda4af;
+    }
+    body.projector-mode .story-psych-box.antag { color: #be123c; }
+    .story-outcome-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .story-outcome-badge {
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-family: var(--font-mono);
+      font-size: calc(clamp(14px, 1.4vw, 20px) * var(--global-font-scale));
+      font-weight: 900;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: var(--text-primary);
+    }
+
+    /* ЭКРАН ВАРИАНТОВ ВЫБОРА ДЛЯ АУДИТОРИИ (CHOICES SHOWCASE) */
+    .choices-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .choices-showcase-card {
+      padding: clamp(20px, 2.6vh, 32px);
+      border-radius: 22px;
+      background: var(--bg-card-soft);
+      border: 2px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .choices-showcase-card.available { border-color: rgba(56, 189, 248, 0.55); }
+    .choices-showcase-card.disabled-opt { opacity: 0.52; }
+    .choices-showcase-letter {
+      display: inline-flex;
+      width: fit-content;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: calc(clamp(14px, 1.4vw, 20px) * var(--global-font-scale));
+      font-weight: 900;
+      color: #ffffff;
+      background: var(--dept-color, #0284c7);
+    }
+    .choices-showcase-name {
+      font-family: var(--font-display);
+      font-size: calc(clamp(24px, min(2.6vw, 3.8vh), 38px) * var(--global-font-scale));
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+    .choices-showcase-desc {
+      font-size: calc(clamp(18px, min(1.9vw, 2.8vh), 28px) * var(--global-font-scale));
+      line-height: 1.42;
+      color: var(--text-secondary);
+      font-weight: 600;
+      flex: 1;
+    }
+    .choices-showcase-all-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .choices-mini-dept {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .choices-mini-dept h4 {
+      font-size: calc(clamp(16px, 1.55vw, 22px) * var(--global-font-scale));
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+    .choices-mini-opt {
+      font-size: calc(clamp(14px, 1.35vw, 19px) * var(--global-font-scale));
+      line-height: 1.32;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    @media print {
+      .print-cards-grid {
+        flex: none !important;
+        height: 263mm !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        grid-template-rows: repeat(4, 1fr) !important;
+        gap: 3mm !important;
+      }
+      .print-cards-grid.grid-2x3 {
+        grid-template-rows: repeat(3, 1fr) !important;
+        gap: 4.5mm !important;
+      }
+      .print-cards-grid.grid-2x3 .p-card-title { font-size: 12.5pt !important; margin: 2mm 0 1.6mm !important; }
+      .print-cards-grid.grid-2x3 .p-card-body { font-size: 9.2pt !important; line-height: 1.4 !important; }
+      .print-cards-grid.grid-2x3 .p-card-effect { font-size: 8.6pt !important; padding: 2mm 3mm !important; }
+      .p-glossary-grid {
+        flex: none !important;
+        height: 248mm !important;
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: repeat(6, 1fr) !important;
+        gap: 2.5mm !important;
+      }
+      .red-flags-sheet-grid { flex: none !important; height: 263mm !important; }
+      .print-labels-grid { flex: none !important; height: 263mm !important; }
+      .print-tent-wrap { flex: none !important; height: 263mm !important; }
+      .cheat-grid { gap: 2.5mm !important; font-size: 7.5pt !important; }
+      .cheat-box { padding: 2.2mm 3mm !important; }
+      .cheat-table { font-size: 7pt !important; }
+      .cheat-table th, .cheat-table td { padding: 1mm 1.5mm !important; }
+    }
+
 
   </style>
   </head>
@@ -2717,10 +3142,14 @@
             <svg><use href="#icon-print" /></svg>
             <span>Печать A4</span>
           </button>
-          <button class="btn btn-secondary btn-sm" id="btn-hub-suno" title="Текст и кинематографичный промт озвучки пролога для Suno">
-            <span>🎙 Suno-пролог</span>
+          <button class="btn-icon" id="btn-hub-audio-studio" title="Озвучка и музыка пролога (текст, промпт, загрузка MP3)" aria-label="Озвучка и музыка пролога" style="font-size:19px; font-weight:900; color:var(--accent-cyan);">
+            <span aria-hidden="true">♪</span>
           </button>
-          <button class="btn-scale-toggle" data-action="cycle-scale" title="Размер текста для дальних рядов аудитории (A / A+ / A++)">A</button>
+          <div class="font-scale-control" title="Масштаб текста везде и на Втором экране сразу">
+            <button class="fsc-btn" data-action="font-dec" aria-label="Уменьшить шрифт">A−</button>
+            <span class="fsc-val" data-role="font-scale-pct">100%</span>
+            <button class="fsc-btn" data-action="font-inc" aria-label="Увеличить шрифт">A+</button>
+          </div>
           <button class="btn btn-secondary btn-sm" data-action="upload-bgm" title="Прикрепить фоновую музыку (MP3/OGG/WAV)">
             <svg><use href="#icon-upload" /></svg>
             <span data-role="bgm-btn-label">Музыка</span>
@@ -2962,9 +3391,14 @@
           <svg><use href="#icon-upload" /></svg>
           <span id="prologue-audio-label">Озвучка MP3</span>
         </button>
-        <button class="btn btn-secondary btn-sm" id="btn-prologue-suno" title="Открыть текст 01:26 и промт озвучки для Suno">
-          <span>🎙 Промт Suno</span>
+        <button class="btn-icon" id="btn-prologue-audio-studio" title="Озвучка и музыка пролога (текст, промпт, загрузка MP3)" aria-label="Озвучка и музыка пролога" style="font-size:19px; font-weight:900; color:var(--accent-cyan);">
+          <span aria-hidden="true">♪</span>
         </button>
+        <div class="font-scale-control host-only" title="Масштаб текста везде и на Втором экране сразу">
+          <button class="fsc-btn" data-action="font-dec" aria-label="Уменьшить шрифт">A−</button>
+          <span class="fsc-val" data-role="font-scale-pct">100%</span>
+          <button class="fsc-btn" data-action="font-inc" aria-label="Увеличить шрифт">A+</button>
+        </div>
       </div>
 
       <div class="cinema-progress-track" id="prologue-timeline">
@@ -3056,7 +3490,11 @@
             <svg width="17" height="17"><use href="#icon-music-off" /></svg>
           </button>
         </div>
-        <button class="btn-scale-toggle host-only" data-action="cycle-scale" title="Размер текста для дальних рядов (A / A+ / A++)">A</button>
+        <div class="font-scale-control host-only" title="Масштаб текста везде и на Втором экране сразу">
+          <button class="fsc-btn" data-action="font-dec" aria-label="Уменьшить шрифт">A−</button>
+          <span class="fsc-val" data-role="font-scale-pct">100%</span>
+          <button class="fsc-btn" data-action="font-inc" aria-label="Увеличить шрифт">A+</button>
+        </div>
         <button class="btn-icon host-only" data-action="toggle-projector" title="Световой режим проектора (Тёмный зал / Яркий проектор)">
           <svg width="18" height="18"><use href="#icon-projector" /></svg>
         </button>
@@ -3087,6 +3525,25 @@
     <div id="dynamic-modal-mount"></div>
     <div id="dynamic-dilemma-mount"></div>
 
+    <div id="host-choices-fab-wrap" class="host-choices-fab-wrap host-only" aria-label="Вывод вариантов выбора на экран зрителей">
+      <div id="host-choices-dept-bar" class="host-choices-dept-bar hidden">
+        <button class="hcd-pill" data-choices-dept="all" title="Показать варианты всех 6 отделов">Все 6</button>
+        <button class="hcd-pill" data-choices-dept="1" title="Стол 1 · OSINT">С1</button>
+        <button class="hcd-pill" data-choices-dept="2" title="Стол 2 · SMM">С2</button>
+        <button class="hcd-pill" data-choices-dept="3" title="Стол 3 · ВнутрКом">С3</button>
+        <button class="hcd-pill" data-choices-dept="4" title="Стол 4 · PR">С4</button>
+        <button class="hcd-pill" data-choices-dept="5" title="Стол 5 · Психологи">С5</button>
+        <button class="hcd-pill" data-choices-dept="6" title="Стол 6 · Антагонисты">С6</button>
+      </div>
+      <button id="btn-host-show-choices" class="host-choices-fab" title="Вывести возможности выбора на экран зрителей для всей аудитории">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2.5"></rect>
+          <path d="M8 21h8M12 17v4"></path>
+          <path d="M7 8h4M7 12h10"></path>
+        </svg>
+        <span id="host-choices-fab-label">Варианты на экран</span>
+      </button>
+    </div>
     <aside id="facilitator-drawer" class="facilitator-drawer host-only" aria-label="Пульт ведущего">
       <div class="fac-header">
         <div>
@@ -7756,6 +8213,7 @@
         const hadPublic = publicModal !== null;
         publicModal = null;
 
+        syncChoicesFabUI();
         if (hadDynamic || hadPublic) {
           if (!silent) AudioStudio.playClick();
           CampusMapEngine.resetCamera();
@@ -8627,8 +9085,8 @@
                     ${speakerTimer.remaining}с
                   </span>
                   <div class="speaker-relay-desc">
-                    <strong>Эстафета голоса (${speakerTimer.total}с)</strong>
-                    <span>${isAntag ? 'Провокация вживую без названия термина' : 'Новый спикер стола'}</span>
+                    <strong>Решение отдела (${speakerTimer.total}с)</strong>
+                    <span>${isAntag ? 'Озвучьте ход с места — история на экране' : 'Озвучьте выбор А или Б — история на экране'}</span>
                   </div>
                 </div>
                 <div style="display:flex; gap:6px;">
@@ -8793,6 +9251,257 @@
         }
       }
 
+
+      /* -----------------------------------------------------------------------
+         ЖИВАЯ ХРОНИКА ИСТОРИИ ПО РЕШЕНИЮ ОТДЕЛА + ПОКАЗ ВАРИАНТОВ НА ЭКРАН
+         ----------------------------------------------------------------------- */
+      function buildStoryForAction(actionId, dept, loc, extra = {}) {
+        const locName = loc ? loc.name : 'Кампус';
+        const roundTime = GAME_DATA.meta.roundTimes[state.round] || '16:00';
+        const trustNow = `${state.trust}/10`;
+        const badges = [];
+        if (extra.sparksDelta && extra.sparksDelta < 0) badges.push(`${extra.sparksDelta}🔥 в «${loc.shortName}»`);
+        if (extra.sparksDelta && extra.sparksDelta > 0) badges.push(`+${extra.sparksDelta}🔥 в «${loc.shortName}»`);
+        if (extra.shieldAdded) badges.push(`🛡️ Щит на «${loc.shortName}»`);
+        if (extra.shieldBroken) badges.push(`🛡️✕ Щит пробит в «${loc.shortName}»`);
+        if (extra.trustDelta) badges.push(`Доверие ${extra.trustDelta > 0 ? '+' : ''}${extra.trustDelta} → ${trustNow}`);
+        else badges.push(`Доверие: ${trustNow}`);
+
+        const templates = {
+          smm_holding: {
+            tag: `ХРОНИКА · ${roundTime} · ${dept.shortName}`,
+            headline: `Буферный ответ сбивает накал в «${locName}»`,
+            narrative: `Отдел SMM оперативно публикует выверенный Holding Statement без оправданий и повтора слуха: «Мы видим обсуждение, прямо сейчас сверяем оригиналы документов с оргкомитетом и дадим полную сводку к 18:00». В «${locName}» резко падает число панических репостов — студенты ставят спокойные реакции и переключаются в режим ожидания фактов.`,
+            psych: 'Медиапсихология: Holding Statement закрывает информационный вакуум и перехватывает инициативу, не активируя Эффект иллюзии правды.',
+            isAntag: false
+          },
+          smm_shield: {
+            tag: `ХРОНИКА · ${roundTime} · ${dept.shortName}`,
+            headline: `Щит модерации и закреп факта в «${locName}»`,
+            narrative: `Команда SMM переводит обсуждение в «${locName}» в медленный режим, закрепляет прозрачную памятку о проверке фактов и отказывается от удаления неудобных вопросов. Провокаторы теряют рычаг обвинения в цензуре, а площадка получает устойчивый Щит до конца раунда.`,
+            psych: 'Медиапсихология: прозрачная модерация без цензуры предотвращает Эффект Стрейзанд и снижает эмоциональное заражение.',
+            isAntag: false
+          },
+          osint_proof: {
+            tag: `ХРОНИКА · ${roundTime} · ${dept.shortName}`,
+            headline: `Экспресс-пруф OSINT бьёт по слуху в «${locName}»`,
+            narrative: `Отдел OSINT выкладывает подтверждённый документ из доказательной базы прямо в очаг обсуждения «${locName}». Проверяемые метаданные и факты моментально обесценивают анонимный скриншот — участники пересылают первоисточник вместо слуха, и пожар стремительно стихает.`,
+            psych: 'Медиапсихология: предъявление верифицируемого первоисточника разрушает когнитивную лёгкость фейка и возвращает критическое мышление.',
+            isAntag: false
+          },
+          internal_talk: {
+            tag: `ХРОНИКА · ${roundTime} · ${dept.shortName}`,
+            headline: extra.prophylactic
+              ? `Профилактический брифинг укрепляет «${locName}»`
+              : `Диалог по Методу Сократа гасит слухи в «${locName}»`,
+            narrative: extra.prophylactic
+              ? `Отдел ВнутрКом заранее выходит на связь с активом и администрацией в «${locName}», объясняя хронологию событий до прихода слухов. Корпус получает информационный иммунитет и надёжный зелёный Щит.`
+              : `Команда ВнутрКом проводит спокойный очный разговор в «${locName}» без споров и давления, задавая точный вопрос: «Видели ли вы полную переписку или только обрезанный кадр?». Шёпот в коридорах стихает — люди начинают проверять первоисточник.`,
+            psych: 'Медиапсихология: Метод Сократа обходит защитную реакцию (эффект обратного результата) и мягко включает аналитическую Систему 2.',
+            isAntag: false
+          },
+          internal_spiral: {
+            tag: `ХРОНИКА · ${roundTime} · ${dept.shortName}`,
+            headline: `Спираль молчания прорвана в «${locName}»!`,
+            narrative: `ВнутрКом собирает нейтральное большинство и уважаемых свидетелей в «${locName}». Когда спокойные голоса звучат открыто, иллюзия «все вокруг верят слуху» рассыпается на глазах: доверие к Штабу растёт, а корпус получает Щит.`,
+            psych: 'Медиапсихология: преодоление «Спирали молчания» снимает ложный консенсус и возвращает аудитории чувство социальной опоры.',
+            isAntag: false
+          },
+          pr_support: {
+            tag: `ХРОНИКА · ${roundTime} · ${dept.shortName}`,
+            headline: `Экстренный PR-брифинг берёт под контроль «${locName}»`,
+            narrative: `Антикризисная PR-редакция оперативно выходит с единым брифингом в «${locName}», синхронизируя позицию оргкомитета и факультета. Утечка домыслов остановлена, очаг охлаждается и закрывается Щитом до конца раунда.`,
+            psych: 'Медиапсихология: единый голос (One-Voice Policy) устраняет когнитивный диссонанс и снижает тревожность аудитории.',
+            isAntag: false
+          },
+          psy_calm: {
+            tag: `ХРОНИКА · ${roundTime} · ${dept.shortName}`,
+            headline: `Деэскалация паники возвращает спокойствие в «${locName}»`,
+            narrative: `Медиапсихологи признают тревогу студентов в «${locName}», валидируют их желание справедливости и переводят разговор из поиска виноватых в проверку фактов. Градус агрессии падает вдвое, а паника отступает.`,
+            psych: 'Медиапсихология: валидация эмоций снижает активацию амигдалы и выводит аудиторию из состояния эмоционального заражения.',
+            isAntag: false
+          },
+          antag_raid: {
+            tag: `⚡ АТАКА «СЛИВОВ» · ${roundTime} · Стол № 6`,
+            headline: `Рейд ботов обрушивается на «${locName}»!`,
+            narrative: `Редакция «Сливов кампуса» запускает скоординированный вброс комментариев и репостов по «${locName}». ${extra.shieldBroken ? 'Защитный Щит не выдерживает натиска и рассыпается, а в ленте вспыхивает новый очаг паники!' : 'Лента мгновенно наполняется провокациями, и в «' + locName + '» разгорается новый очаг слуха!'}`,
+            psych: 'Манипуляция: искусственный астротурфинг создаёт иллюзию массового возмущения и подталкивает людей к стадному репосту.',
+            isAntag: true
+          },
+          antag_manipulate_hit: {
+            tag: `⚡ УДАР МАНИПУЛЯЦИИ · ${roundTime} · Стол № 6`,
+            headline: `Провокация «${extra.strikeLabel || 'Манипуляция'}» накрывает «${locName}»!`,
+            narrative: `Штаб не успел вовремя распознать приём «${extra.strikeLabel || 'Манипуляция'}» — вирусный пост «Сливов кампуса» стремительно разлетается по «${locName}», вызывая резкий всплеск паники и недоверия!`,
+            psych: 'Урок медиапсихологии: нераспознанный манипулятивный фрейм действует в обход критического анализа и удваивает силу слуха.',
+            isAntag: true
+          }
+        };
+
+        const tpl = templates[actionId] || {
+          tag: `ХРОНИКА · ${roundTime} · ${dept.shortName}`,
+          headline: `Решение отдела «${dept.name}» в «${locName}»`,
+          narrative: `Отдел «${dept.name}» реализовал решение «${extra.actionName || ''}» в локации «${locName}». Обстановка в кампусе немедленно изменилась.`,
+          psych: 'Каждое коммуникационное решение напрямую меняет динамику доверия и распространения слухов.',
+          isAntag: !!dept.isAntagonist
+        };
+
+        return { ...tpl, badges, deptColor: dept.color };
+      }
+
+      function renderStoryChronicleHTML(story, forViewer = false) {
+        if (!story) return '';
+        return `
+          <div class="modal-backdrop" id="story-chronicle-backdrop">
+            <div class="modal-window wide-viewer" style="border-color:${story.isAntag ? '#f43f5e' : (story.deptColor || '#38bdf8')}; border-width:2.5px;">
+              <div class="story-chronicle-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                  <span class="pill-tag ${story.isAntag ? 'crimson' : 'cyan'}" style="width:fit-content;">
+                    ${Utils.escapeHtml(story.tag)}
+                  </span>
+                  <span class="pill-tag amber" style="width:fit-content;">Развитие истории</span>
+                </div>
+                <h2 class="story-headline">${Utils.escapeHtml(story.headline)}</h2>
+                <div class="story-narrative" style="border-left-color:${story.isAntag ? '#f43f5e' : (story.deptColor || '#38bdf8')};">
+                  ${Utils.escapeHtml(story.narrative)}
+                </div>
+                <div class="story-psych-box ${story.isAntag ? 'antag' : ''}">
+                  ${Utils.escapeHtml(story.psych)}
+                </div>
+                <div class="story-outcome-row">
+                  ${(story.badges || []).map(b => `<span class="story-outcome-badge">${Utils.escapeHtml(b)}</span>`).join('')}
+                </div>
+                ${forViewer ? '' : `
+                  <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+                    <button class="btn btn-primary" id="btn-close-story-chronicle">Продолжить игру →</button>
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function openStoryChronicleModal(story) {
+        if (!story || isGameOverOrEnding()) return;
+        state.lastStory = story;
+        publicModal = { type: 'story_chronicle', story };
+        broadcastSync();
+        const mount = Utils.$('dynamic-modal-mount');
+        if (!mount) return;
+        mount.innerHTML = renderStoryChronicleHTML(story, false);
+        Utils.$('btn-close-story-chronicle')?.addEventListener('click', () => {
+          AudioStudio.playClick();
+          closeActiveModal();
+        });
+      }
+
+      function renderChoicesShowcaseHTML(deptIdOrAll, forViewer = false) {
+        if (deptIdOrAll === 'all') {
+          return `
+            <div class="modal-backdrop" id="choices-showcase-backdrop">
+              <div class="modal-window wide-viewer" style="max-width:min(1540px, 96vw);">
+                <div class="modal-header">
+                  <div>
+                    <span class="pill-tag cyan" style="width:fit-content; margin-bottom:4px;">Раунд ${state.round} · ${GAME_DATA.meta.roundTimes[state.round]}</span>
+                    <h3 class="modal-title">Возможности выбора всех 6 отделов</h3>
+                    <span class="modal-subtitle">Каждый отдел обсуждает ситуацию и озвучивает своё решение (Вариант А или Б)</span>
+                  </div>
+                  ${forViewer ? '' : '<button class="btn-icon" id="btn-close-choices-showcase" title="Скрыть с экрана"><svg width="18" height="18"><use href="#icon-close" /></svg></button>'}
+                </div>
+                <div class="modal-body">
+                  <div class="choices-showcase-all-grid">
+                    ${GAME_DATA.departments.map(d => `
+                      <div class="choices-mini-dept" style="border-top:4px solid ${d.color};">
+                        <h4>${Utils.escapeHtml(d.shortName)}</h4>
+                        ${d.actions.map(a => `
+                          <div class="choices-mini-opt">
+                            <strong style="color:${d.color};">Вариант ${a.option}:</strong> ${Utils.escapeHtml(a.name)}
+                          </div>
+                        `).join('')}
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const dept = Utils.getDepartment(Number(deptIdOrAll)) || Utils.getDepartment(getCurrentDeptId()) || GAME_DATA.departments[0];
+        return `
+          <div class="modal-backdrop" id="choices-showcase-backdrop">
+            <div class="modal-window wide-viewer" style="max-width:min(1500px, 96vw); border-color:${dept.color}; border-width:2.5px;">
+              <div class="modal-header">
+                <div>
+                  <span class="pill-tag ${dept.isAntagonist ? 'crimson' : 'cyan'}" style="width:fit-content; margin-bottom:4px;">
+                    Стол № ${dept.id} · Раунд ${state.round} · Выбор решения
+                  </span>
+                  <h3 class="modal-title">${Utils.escapeHtml(dept.name)}</h3>
+                  <span class="modal-subtitle">${Utils.escapeHtml(dept.mission)}</span>
+                </div>
+                ${forViewer ? '' : '<button class="btn-icon" id="btn-close-choices-showcase" title="Скрыть с экрана"><svg width="18" height="18"><use href="#icon-close" /></svg></button>'}
+              </div>
+              <div class="modal-body" style="display:flex; flex-direction:column; gap:18px;">
+                <div class="choices-showcase-grid" style="--dept-color:${dept.color};">
+                  ${dept.actions.map(action => {
+                    const avail = checkActionAvailability(dept, action);
+                    return `
+                      <div class="choices-showcase-card ${avail.canUse ? 'available' : 'disabled-opt'}">
+                        <span class="choices-showcase-letter">Вариант ${action.option}</span>
+                        <div class="choices-showcase-name">${Utils.escapeHtml(action.name)}</div>
+                        <div class="choices-showcase-desc">${Utils.escapeHtml(action.effectSummary)}</div>
+                        <div style="font-size:calc(clamp(14px, 1.35vw, 19px) * var(--global-font-scale)); font-weight:800; color:${avail.canUse ? 'var(--accent-emerald-bright)' : '#fca5a5'};">
+                          ${avail.canUse ? '● Доступно для выбора сейчас' : `✕ ${Utils.escapeHtml(avail.reason)}`}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+                <div style="padding:14px 20px; border-radius:16px; background:var(--bg-card-soft); border:1px solid var(--border-subtle); font-size:calc(clamp(15px, 1.45vw, 21px) * var(--global-font-scale)); color:var(--text-secondary);">
+                  <strong style="color:var(--text-primary);">${Utils.escapeHtml(dept.formulaTitle)}:</strong> ${Utils.escapeHtml(dept.formulaText)}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function syncChoicesFabUI() {
+        const fab = Utils.$('btn-host-show-choices');
+        const lbl = Utils.$('host-choices-fab-label');
+        const bar = Utils.$('host-choices-dept-bar');
+        const isShowing = publicModal && publicModal.type === 'choices_showcase';
+        if (fab) fab.classList.toggle('broadcasting', !!isShowing);
+        if (lbl) lbl.textContent = isShowing ? 'Варианты на экране (Скрыть)' : 'Варианты на экран';
+        if (bar) {
+          bar.classList.toggle('hidden', !isShowing);
+          if (isShowing) {
+            bar.querySelectorAll('.hcd-pill').forEach(p => {
+              p.classList.toggle('active', String(p.dataset.choicesDept) === String(publicModal.deptIdOrAll));
+            });
+          }
+        }
+      }
+
+      function toggleChoicesShowcase(forcedDept = null) {
+        if (!state || isGameOverOrEnding()) return;
+        const alreadyShowing = publicModal && publicModal.type === 'choices_showcase';
+        if (alreadyShowing && forcedDept === null) {
+          publicModal = null;
+          broadcastSync();
+          syncChoicesFabUI();
+          Utils.toast('Варианты выбора скрыты со Второго экрана', 'info', 2000);
+          return;
+        }
+        const targetDept = forcedDept !== null
+          ? forcedDept
+          : (state.phase === 'turns' ? String(getCurrentDeptId()) : 'all');
+        publicModal = { type: 'choices_showcase', deptIdOrAll: targetDept };
+        broadcastSync();
+        syncChoicesFabUI();
+        Utils.toast(targetDept === 'all' ? 'Варианты всех 6 отделов выведены на экран зрителей' : `Варианты Стола № ${targetDept} выведены на экран зрителей`, 'success', 2400);
+      }
+
       function handleLocationClick(locId) {
         if (IS_VIEWER || isGameOverOrEnding()) return;
 
@@ -8831,11 +9540,14 @@
             CampusMapEngine.focusLocation(locId, 1600);
             changeSparks(locId, power, true, { isAntag: true });
             addLog(`Стол № 6 (Антагонисты) · ${label} → ${loc.shortName} (+${power}🔥)`);
-            Utils.toast(`Удар Антагонистов по «${loc.shortName}»: +${power}🔥!`, 'danger');
+            const antagStory = buildStoryForAction('antag_manipulate_hit', Utils.getDepartment(6), loc, { sparksDelta: power, strikeLabel: label });
             targeting.mode = null;
             cancelTargeting(true);
             saveToStorage();
-            if (!isGameOverOrEnding()) renderPhaseTurns();
+            if (!isGameOverOrEnding()) {
+              renderPhaseTurns();
+              openStoryChronicleModal(antagStory);
+            }
             return;
           }
 
@@ -8852,14 +9564,19 @@
             if (action.shieldIfNoFire && locSt.sparks === 0) {
               applyShield(locId);
               addLog(`${dept.shortName} · Профилактический брифинг → Щит на ${loc.shortName}`);
-              Utils.toast(`Профилактический щит установлен на «${loc.shortName}»`, 'success');
+              const prophStory = buildStoryForAction(action.id, dept, loc, { shieldAdded: true, prophylactic: true, actionName: action.name });
               cancelTargeting(true);
               saveToStorage();
-              if (!isGameOverOrEnding()) renderPhaseTurns();
+              if (!isGameOverOrEnding()) {
+                renderPhaseTurns();
+                openStoryChronicleModal(prophStory);
+              }
               return;
             }
 
+            let brokeShield = false;
             if (action.removeShield && locSt.shielded) {
+              brokeShield = true;
               locSt.shielded = false;
               state.antagShieldsBroken += 1;
               AudioStudio.playClueFalse();
@@ -8878,10 +9595,19 @@
             if (action.trustDelta) changeTrust(action.trustDelta, `${dept.shortName}: ${action.name}`);
 
             addLog(`${dept.shortName} · ${action.name} → ${loc.shortName}`);
-            Utils.toast(`${action.name} применено к «${loc.shortName}»`, dept.isAntagonist ? 'danger' : 'success');
+            const actionStory = buildStoryForAction(action.id, dept, loc, {
+              sparksDelta: action.sparksDelta || 0,
+              shieldAdded: !!action.addShield,
+              shieldBroken: brokeShield,
+              trustDelta: action.trustDelta || 0,
+              actionName: action.name
+            });
             cancelTargeting(true);
             saveToStorage();
-            if (!isGameOverOrEnding()) renderPhaseTurns();
+            if (!isGameOverOrEnding()) {
+              renderPhaseTurns();
+              openStoryChronicleModal(actionStory);
+            }
             return;
           }
           return;
@@ -10340,7 +11066,7 @@
                       <span>Совещание за 6 столами · Раунд ${state.round}</span>
                       <span class="viewer-pause-pill ${isPaused ? '' : 'hidden'}" data-role="v-disc-pause">⏸ ПАУЗА</span>
                     </div>
-                    <div class="discussion-hint">Выберите 1 действие (Вариант А или Б) и нового спикера!</div>
+                    <div class="discussion-hint">Обсудите за столом и выберите решение (Вариант А или Б)!</div>
                   </div>
                 </div>
               `;
@@ -10357,7 +11083,7 @@
                       <span class="dept-dot" style="width:16px; height:16px; background:${dept.color};"></span>
                       <div>
                         <div style="font-family:var(--font-mono); font-size:13.5px; font-weight:800; text-transform:uppercase; color:${dept.isAntagonist ? '#fca5a5' : 'var(--text-muted)'};">
-                          ${dept.isAntagonist ? '🔥 ХОД АНТАГОНИСТОВ · ' : 'Выступает '}Стол № ${dept.id} · Раунд ${state.round}
+                          ${dept.isAntagonist ? '🔥 РЕШЕНИЕ АНТАГОНИСТОВ · ' : 'Решение принимает '}Стол № ${dept.id} · Раунд ${state.round}
                         </div>
                         <div style="font-size:clamp(19px, min(1.9vw, 2.8vh), 25px); font-weight:900; color:var(--text-primary); line-height:1.15;">${Utils.escapeHtml(dept.name)}</div>
                       </div>
@@ -10373,7 +11099,7 @@
                         <div class="speaker-timer-num ${st.remaining <= 5 ? 'urgent' : ''}" data-role="v-spk-val" style="font-size:clamp(24px, min(2.4vw, 3.6vh), 32px); line-height:1;">
                           ${st.remaining}с
                         </div>
-                        <div style="font-size:12px; color:var(--text-muted); font-weight:700;">Спикер</div>
+                        <div style="font-size:13px; color:var(--text-muted); font-weight:800;">На решение</div>
                       </div>
                     </div>
                   </div>
@@ -10447,6 +11173,14 @@
       }
 
       function buildViewerPublicModalHTML(pm, interceptSec) {
+        if (pm.type === 'story_chronicle') {
+          return renderStoryChronicleHTML(pm.story, true);
+        }
+
+        if (pm.type === 'choices_showcase') {
+          return renderChoicesShowcaseHTML(pm.deptIdOrAll, true);
+        }
+
         if (pm.type === 'rules_slide') {
           return renderRulesSlideHTML(true);
         }
@@ -11005,6 +11739,8 @@
         openEnvelopesModal: () => openEnvelopesModal(false),
         openGlossaryModal,
         openRulesSlideModal,
+        toggleChoicesShowcase,
+        syncChoicesFabUI,
         openRulesModal,
         closeActiveModal,
         toggleFacilitatorPanel,
@@ -11333,9 +12069,10 @@
         </svg>
       `;
 
-      function buildDuplexDeckSheets(cards, deckTitle, backClass, backDeckLabel, extraCardClass = '') {
+      function buildDuplexDeckSheets(cards, deckTitle, backClass, backDeckLabel, extraCardClass = '', perPage = 8) {
         const sheets = [];
-        const perPage = 8;
+        const rows = perPage === 6 ? 3 : 4;
+        const gridClass = perPage === 6 ? 'print-cards-grid grid-2x3' : 'print-cards-grid';
         for (let offset = 0; offset < cards.length; offset += perPage) {
           const slice = cards.slice(offset, offset + perPage);
           const pageNum = Math.floor(offset / perPage) + 1;
@@ -11346,7 +12083,7 @@
 
           // Зеркальные столбцы для точного совпадения при двусторонней печати по длинному краю A4
           const back = [];
-          for (let row = 0; row < 4; row++) {
+          for (let row = 0; row < rows; row++) {
             back.push(front[row * 2 + 1]);
             back.push(front[row * 2]);
           }
@@ -11357,7 +12094,7 @@
                 <div><strong>МЕДИАПОЖАРНЫЙ · Вирус слуха</strong> — ${Utils.escapeHtml(deckTitle)} (Лицевая ${pageNum}/${totalPages})</div>
                 <span class="print-duplex-badge">Лицевая сторона · Резать по пунктиру</span>
               </div>
-              <div class="print-cards-grid">
+              <div class="${gridClass}">
                 ${front.map(card => !card ? '<div class="p-card empty-slot"></div>' : `
                   <div class="p-card ${extraCardClass}">
                     <div class="p-card-stripe" style="background:${card.stripeColor};"></div>
@@ -11382,7 +12119,7 @@
                 <div><strong>МЕДИАПОЖАРНЫЙ · Вирус слуха</strong> — ${Utils.escapeHtml(deckTitle)} (Рубашка ${pageNum}/${totalPages})</div>
                 <span class="print-duplex-badge back">Оборот · Двусторонняя печать по длинному краю</span>
               </div>
-              <div class="print-cards-grid">
+              <div class="${gridClass}">
                 ${back.map(card => !card ? '<div class="p-card empty-slot"></div>' : `
                   <div class="p-card-back ${backClass}">
                     <div class="p-back-pattern"></div>
@@ -11477,15 +12214,15 @@
               </div>
 
               <div style="font-size:9pt; font-weight:900; text-transform:uppercase; color:#0f172a; margin-bottom:1.5mm;">
-                Эстафета голоса (каждый раунд выступает НОВЫЙ спикер — 25 сек${dept.id === 4 ? '; в Р4 — 40 сек' : ''}):
+                Журнал решений отдела (озвучьте решение с места — история сразу пойдёт на экране):
               </div>
               <table class="relay-table">
                 <thead>
-                  <tr><th style="width:15%;">Раунд</th><th style="width:30%;">Спикер (Имя)</th><th style="width:13%;">Выбор</th><th style="width:42%;">Тезис выступления / цель</th></tr>
+                  <tr><th style="width:15%;">Раунд</th><th style="width:28%;">Кто озвучивает</th><th style="width:14%;">Выбор</th><th style="width:43%;">Цель на карте и аргумент решения</th></tr>
                 </thead>
                 <tbody>
                   ${[1, 2, 3, 4].map(r => `
-                    <tr style="height:22mm;">
+                    <tr style="height:17.5mm;">
                       <td><strong>Раунд ${r}</strong><br/><span style="font-size:7.5pt; color:#64748b;">${GAME_DATA.meta.roundTimes[r]}</span></td>
                       <td></td>
                       <td style="text-align:center; font-weight:800;">☐ А &nbsp; ☐ Б</td>
@@ -11654,7 +12391,7 @@
           body: `Суть: ${g.short} Признак: ${g.symptom}`,
           effect: `Противоядие: ${g.counter}`
         }));
-        return buildDuplexDeckSheets(termCards, 'Карточки терминов медиапсихологии (12 шт.)', 'back-terms', 'КОДЕКС ТЕРМИНОВ');
+        return buildDuplexDeckSheets(termCards, 'Карточки терминов медиапсихологии (12 шт., 6 на лист — 100% заполнение)', 'back-terms', 'КОДЕКС ТЕРМИНОВ', '', 6);
       }
 
       function buildDuplexDecksHTML() {
@@ -12093,7 +12830,7 @@
                 <div class="arch-card">
                   <span class="pill-tag emerald" style="width:fit-content; font-size:10px;">Слой 3 · Cinema & Audio</span>
                   <strong>Кинопролог 1280×720 и AudioStudio</strong>
-                  <p>6 процедурных сцен пролога с таймингом 01:26, интеграцией озвучки Suno (prologue.mp3), раздельной фоновой музыкой и синтезатором Web Audio SFX.</p>
+                  <p>6 процедурных сцен пролога с таймингом 01:26, интеграцией дикторской озвучки (prologue.mp3), раздельной фоновой музыкой и синтезатором Web Audio SFX.</p>
                 </div>
                 <div class="arch-card">
                   <span class="pill-tag violet" style="width:fit-content; font-size:10px;">Слой 4 · Print Studio A4</span>
@@ -12129,12 +12866,12 @@
     })();
 
     /* =========================================================================
-       МОДУЛЬ 9.8: СТУДИЯ ОЗВУЧКИ SUNO (ТОЧНЫЙ ПРОМТ + ТЕКСТ 01:26 ПОД 6 СЦЕН)
+       МОДУЛЬ 9.8: АУДИОСТУДИЯ ОЗВУЧКИ ПРОЛОГА (ТОЧНЫЙ ПРОМТ + ТЕКСТ 01:26 ПОД 6 СЦЕН)
        ========================================================================= */
-    const SunoStudioModal = (() => {
-      const SUNO_STYLE_PROMPT = `Cinematic investigative thriller soundtrack, deep resonant Russian male narrator baritone voiceover, calm authoritative documentary tone, subtle dark pulsing analog synth bass, muted minimalist piano motif, soft ticking clock percussion building tension, Hans Zimmer and David Fincher atmosphere, crystal clear studio vocal mix, deliberate pacing, 01:26 duration, dramatic orchestral swell in final 20 seconds`;
+    const PrologueAudioStudio = (() => {
+      const PROLOGUE_STYLE_PROMPT = `Cinematic investigative thriller soundtrack, deep resonant Russian male narrator baritone voiceover, calm authoritative documentary tone, subtle dark pulsing analog synth bass, muted minimalist piano motif, soft ticking clock percussion building tension, Hans Zimmer and David Fincher atmosphere, crystal clear studio vocal mix, deliberate pacing, 01:26 duration, dramatic orchestral swell in final 20 seconds`;
 
-      const SUNO_SCRIPT_0126 = `[Scene 1 | 00:00–00:14 — Победа Марины на кейс-чемпионате]
+      const PROLOGUE_SCRIPT_0126 = `[Scene 1 | 00:00–00:14 — Победа Марины на кейс-чемпионате]
 Главный кейс-чемпионат университета. Студентка третьего курса медиакоммуникаций Марина выигрывает грант — триста тысяч рублей и оплачиваемую стажировку в креативном агентстве.
 
 [Scene 2 | 00:14–00:26 — Договор на столе, часы на 18:00]
@@ -12189,31 +12926,31 @@
             <div class="modal-header">
               <div>
                 <span class="pill-tag violet" style="width:fit-content; margin-bottom:4px;">Кинопролог 01:26 · 6 сцен (14 + 12 + 15 + 13 + 12 + 20 сек)</span>
-                <h3 class="modal-title">Студия озвучки пролога для Suno</h3>
+                <h3 class="modal-title">Аудиостудия пролога (озвучка и музыка)</h3>
                 <span class="modal-subtitle">Сгенерируйте дорожку, сохраните рядом с файлом как <strong>prologue.mp3</strong> или загрузите кнопкой ниже</span>
               </div>
-              <button class="btn-icon" id="btn-close-suno" title="Закрыть"><svg width="18" height="18"><use href="#icon-close" /></svg></button>
+              <button class="btn-icon" id="btn-close-audio-studio" title="Закрыть"><svg width="18" height="18"><use href="#icon-close" /></svg></button>
             </div>
             <div class="modal-body" style="display:flex; flex-direction:column; gap:16px;">
-              <div class="suno-box">
+              <div class="audio-studio-box">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-                  <strong style="font-size:14.5px; color:var(--accent-cyan);">1. Style Prompt для Suno (кинематографичный голос + саундтрек)</strong>
-                  <button class="btn btn-secondary btn-sm" id="btn-copy-suno-style">Скопировать промт</button>
+                  <strong style="font-size:14.5px; color:var(--accent-cyan);">1. Style Prompt для озвучки (кинематографичный голос + саундтрек)</strong>
+                  <button class="btn btn-secondary btn-sm" id="btn-copy-audio-style">Скопировать промт</button>
                 </div>
-                <pre class="suno-pre">${Utils.escapeHtml(SUNO_STYLE_PROMPT)}</pre>
+                <pre class="audio-studio-pre">${Utils.escapeHtml(PROLOGUE_STYLE_PROMPT)}</pre>
               </div>
 
-              <div class="suno-box">
+              <div class="audio-studio-box">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
                   <strong style="font-size:14.5px; color:var(--accent-flame-bright);">2. Текст диктора с точным таймингом под 6 сцен (01:26)</strong>
-                  <button class="btn btn-secondary btn-sm" id="btn-copy-suno-script">Скопировать текст</button>
+                  <button class="btn btn-secondary btn-sm" id="btn-copy-audio-script">Скопировать текст</button>
                 </div>
-                <pre class="suno-pre">${Utils.escapeHtml(SUNO_SCRIPT_0126)}</pre>
+                <pre class="audio-studio-pre">${Utils.escapeHtml(PROLOGUE_SCRIPT_0126)}</pre>
               </div>
 
               <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
                 <span style="font-size:12.5px; color:var(--text-muted);">Совет: при воспроизведении пролога фоновая музыка автоматически ставится на паузу и возвращается после окончания.</span>
-                <button class="btn btn-primary btn-sm" id="btn-suno-load-mp3">
+                <button class="btn btn-primary btn-sm" id="btn-audio-load-mp3">
                   <svg><use href="#icon-upload" /></svg>
                   <span>Загрузить готовый MP3 пролога</span>
                 </button>
@@ -12224,11 +12961,11 @@
         target.appendChild(wrap);
 
         const close = () => { AudioStudio.playClick(); target.innerHTML = ''; };
-        wrap.querySelector('#btn-close-suno')?.addEventListener('click', close);
+        wrap.querySelector('#btn-close-audio-studio')?.addEventListener('click', close);
         wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
-        wrap.querySelector('#btn-copy-suno-style')?.addEventListener('click', () => copyText(SUNO_STYLE_PROMPT, 'Промт Suno'));
-        wrap.querySelector('#btn-copy-suno-script')?.addEventListener('click', () => copyText(SUNO_SCRIPT_0126, 'Текст пролога (01:26)'));
-        wrap.querySelector('#btn-suno-load-mp3')?.addEventListener('click', () => {
+        wrap.querySelector('#btn-copy-audio-style')?.addEventListener('click', () => copyText(PROLOGUE_STYLE_PROMPT, 'Промпт озвучки'));
+        wrap.querySelector('#btn-copy-audio-script')?.addEventListener('click', () => copyText(PROLOGUE_SCRIPT_0126, 'Текст пролога (01:26)'));
+        wrap.querySelector('#btn-audio-load-mp3')?.addEventListener('click', () => {
           AudioStudio.playClick();
           Utils.$('prologue-audio-file-input')?.click();
         });
@@ -12328,26 +13065,33 @@
         setProjectorMode(!projectorMode, false);
       }
 
+      const FONT_SCALE_STEPS = [0.85, 1.0, 1.15, 1.3, 1.45, 1.6];
+
       function setAuditoriumScale(level, fromRemote = false) {
-        const next = Utils.clamp(Number(level) || 1, 1, 3);
-        auditoriumScale = next;
-        document.body.classList.toggle('aud-scale-lg', next === 2);
-        document.body.classList.toggle('aud-scale-xl', next === 3);
-        const labels = { 1: 'A', 2: 'A+', 3: 'A++' };
-        document.querySelectorAll('[data-action="cycle-scale"]').forEach(btn => {
-          btn.textContent = labels[next];
-          btn.classList.toggle('scaled', next > 1);
-          btn.title = `Масштаб для дальних рядов: ${labels[next]} (нажмите для переключения)`;
+        const idx = Utils.clamp(Math.round(Number(level)), 0, FONT_SCALE_STEPS.length - 1);
+        auditoriumScale = Number.isNaN(idx) ? 1 : idx;
+        const factor = FONT_SCALE_STEPS[auditoriumScale];
+        document.documentElement.style.setProperty('--global-font-scale', String(factor));
+        document.body.classList.toggle('aud-scale-lg', factor >= 1.15 && factor < 1.4);
+        document.body.classList.toggle('aud-scale-xl', factor >= 1.4);
+        const pctLabel = `${Math.round(factor * 100)}%`;
+        document.querySelectorAll('[data-role="font-scale-pct"]').forEach(el => {
+          el.textContent = pctLabel;
         });
-        if (!IS_VIEWER && !fromRemote) {
-          AudioStudio.playClick();
-          Utils.toast(`Масштаб текста для зала: ${labels[next]}`, 'info', 2000);
+        if (!fromRemote && !IS_VIEWER) {
           GameEngine.broadcastSync();
         }
       }
 
+      function stepAuditoriumScale(delta) {
+        AudioStudio.playClick();
+        const next = Utils.clamp(auditoriumScale + delta, 0, FONT_SCALE_STEPS.length - 1);
+        setAuditoriumScale(next, false);
+        Utils.toast(`Размер шрифта везде: ${Math.round(FONT_SCALE_STEPS[next] * 100)}%`, 'info', 1800);
+      }
+
       function cycleAuditoriumScale() {
-        setAuditoriumScale((auditoriumScale % 3) + 1, false);
+        stepAuditoriumScale(auditoriumScale >= FONT_SCALE_STEPS.length - 1 ? -auditoriumScale + 1 : 1);
       }
 
       function toggleFullscreen() {
@@ -12384,8 +13128,21 @@
         document.querySelectorAll('[data-action="toggle-projector"]').forEach(btn => {
           btn.addEventListener('click', () => toggleProjectorMode());
         });
-        document.querySelectorAll('[data-action="cycle-scale"]').forEach(btn => {
-          btn.addEventListener('click', () => cycleAuditoriumScale());
+        document.querySelectorAll('[data-action="font-dec"]').forEach(btn => {
+          btn.addEventListener('click', () => stepAuditoriumScale(-1));
+        });
+        document.querySelectorAll('[data-action="font-inc"]').forEach(btn => {
+          btn.addEventListener('click', () => stepAuditoriumScale(1));
+        });
+        Utils.$('btn-host-show-choices')?.addEventListener('click', () => {
+          AudioStudio.playClick();
+          GameEngine.toggleChoicesShowcase();
+        });
+        document.querySelectorAll('[data-choices-dept]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            AudioStudio.playClick();
+            GameEngine.toggleChoicesShowcase(btn.dataset.choicesDept);
+          });
         });
         document.querySelectorAll('[data-action="toggle-fullscreen"]').forEach(btn => {
           btn.addEventListener('click', () => { AudioStudio.playClick(); toggleFullscreen(); });
@@ -12456,8 +13213,8 @@
         Utils.$('btn-hub-glossary')?.addEventListener('click', () => { AudioStudio.playClick(); GameEngine.openGlossaryModal(false); });
         Utils.$('btn-hub-rules')?.addEventListener('click', () => { AudioStudio.playClick(); GameEngine.openRulesModal(); });
         Utils.$('btn-hub-print')?.addEventListener('click', () => PrintStudio.openPrintModal());
-        Utils.$('btn-hub-suno')?.addEventListener('click', () => { AudioStudio.playClick(); SunoStudioModal.open(); });
-        Utils.$('btn-prologue-suno')?.addEventListener('click', () => { AudioStudio.playClick(); SunoStudioModal.open(); });
+        Utils.$('btn-hub-audio-studio')?.addEventListener('click', () => { AudioStudio.playClick(); PrologueAudioStudio.open(); });
+        Utils.$('btn-prologue-audio-studio')?.addEventListener('click', () => { AudioStudio.playClick(); PrologueAudioStudio.open(); });
         Utils.$('btn-hub-about')?.addEventListener('click', () => { AudioStudio.playClick(); PlatformEcosystem.openAboutPlatformModal(); });
         Utils.$('btn-catalog-case01')?.addEventListener('click', () => {
           AudioStudio.ensureContext();
