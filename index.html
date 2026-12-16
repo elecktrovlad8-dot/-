@@ -3168,6 +3168,150 @@
     }
 
 
+  
+    /* =========================================================================
+       ВТОРОЙ ЭКРАН (VIEWER-MODE): УБИРАЕМ ЛЕВУЮ ЛЕГЕНДУ + 0% НАЛОЖЕНИЙ (50%–150%)
+       ========================================================================= */
+    body.viewer-mode .map-env-legend {
+      display: none !important;
+    }
+
+    body.viewer-mode .hud-top {
+      display: grid !important;
+      grid-template-columns: minmax(0, auto) minmax(220px, 1fr) minmax(0, auto) !important;
+      align-items: start !important;
+      gap: 12px !important;
+      top: 12px !important;
+      left: 16px !important;
+      right: 16px !important;
+      width: auto !important;
+      max-width: none !important;
+    }
+    body.viewer-mode .hud-clock-pill {
+      padding: clamp(7px, 1vh, 12px) clamp(12px, 1.4vw, 20px) !important;
+      gap: clamp(10px, 1.1vw, 16px) !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+    body.viewer-mode .hud-round-label,
+    body.viewer-mode .hud-deadline-sub {
+      font-size: min(calc(clamp(11px, 1.05vw, 15px) * var(--global-font-scale)), 19px, 1.45vw) !important;
+      white-space: nowrap !important;
+    }
+    body.viewer-mode .hud-round-val {
+      font-size: min(calc(clamp(16px, 1.7vw, 26px) * var(--global-font-scale)), 32px, 2.4vw) !important;
+      white-space: nowrap !important;
+    }
+    body.viewer-mode .hud-time {
+      font-size: min(calc(clamp(18px, 2vw, 30px) * var(--global-font-scale)), 36px, 2.7vw) !important;
+      white-space: nowrap !important;
+    }
+
+    body.viewer-mode .trust-gauge-hud {
+      justify-self: center !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: min(560px, 44vw) !important;
+      padding: clamp(8px, 1.1vh, 13px) clamp(14px, 1.6vw, 24px) !important;
+      gap: 5px !important;
+    }
+    body.viewer-mode .trust-gauge-title {
+      font-size: min(calc(clamp(12px, 1.15vw, 17px) * var(--global-font-scale)), 21px, 1.6vw) !important;
+    }
+    body.viewer-mode .trust-value-num {
+      font-size: min(calc(clamp(22px, 2.3vw, 34px) * var(--global-font-scale)), 40px, 3vw) !important;
+      line-height: 1 !important;
+    }
+    body.viewer-mode .trust-value-max {
+      font-size: min(calc(clamp(13px, 1.3vw, 19px) * var(--global-font-scale)), 23px, 1.75vw) !important;
+    }
+    body.viewer-mode .trust-status-caption {
+      font-size: min(calc(clamp(11px, 1.1vw, 16px) * var(--global-font-scale)), 20px, 1.5vw) !important;
+      line-height: 1.2 !important;
+      overflow-wrap: break-word !important;
+    }
+
+    body.viewer-mode .hud-right-tools {
+      justify-self: end !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+    body.viewer-mode .hud-clues-pill {
+      padding: clamp(8px, 1vh, 12px) clamp(12px, 1.4vw, 20px) !important;
+      font-size: min(calc(clamp(14px, 1.45vw, 22px) * var(--global-font-scale)), 26px, 2vw) !important;
+      gap: 8px !important;
+      white-space: nowrap !important;
+    }
+
+    /* Нижние плашки и баннеры на Втором экране: крупные, но строго без наложения на карту */
+    body.viewer-mode #hud-bottom-bar {
+      bottom: 14px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      max-width: calc(100vw - 32px) !important;
+    }
+    body.viewer-mode .phase-command-pill {
+      padding: clamp(9px, 1.2vh, 14px) clamp(18px, 2vw, 28px) !important;
+    }
+    body.viewer-mode .phase-command-step {
+      font-size: min(calc(clamp(12px, 1.15vw, 17px) * var(--global-font-scale)), 21px, 1.6vw) !important;
+    }
+    body.viewer-mode .phase-command-text {
+      font-size: min(calc(clamp(17px, 1.8vw, 28px) * var(--global-font-scale)), 34px, 2.6vw) !important;
+      line-height: 1.2 !important;
+    }
+    body.viewer-mode .viewer-speaker-banner {
+      padding: clamp(10px, 1.4vh, 16px) clamp(18px, 2.2vw, 30px) !important;
+      gap: clamp(12px, 1.5vw, 22px) !important;
+      max-width: calc(100vw - 32px) !important;
+      bottom: 14px !important;
+    }
+    body.viewer-mode .discussion-widget {
+      padding: clamp(10px, 1.4vh, 16px) clamp(18px, 2vw, 28px) !important;
+      gap: clamp(14px, 1.6vw, 22px) !important;
+      max-width: calc(100vw - 32px) !important;
+    }
+    body.viewer-mode .discussion-title {
+      font-size: min(calc(clamp(17px, 1.8vw, 26px) * var(--global-font-scale)), 32px, 2.5vw) !important;
+    }
+    body.viewer-mode .discussion-hint {
+      font-size: min(calc(clamp(13px, 1.3vw, 20px) * var(--global-font-scale)), 24px, 1.85vw) !important;
+    }
+    body.viewer-mode .timer-ring-value {
+      font-size: min(calc(clamp(16px, 1.7vw, 24px) * var(--global-font-scale)), 28px, 2.2vw) !important;
+    }
+    body.viewer-mode .inspection-banner strong {
+      font-size: min(calc(clamp(18px, 1.9vw, 28px) * var(--global-font-scale)), 34px, 2.6vw) !important;
+    }
+    body.viewer-mode .inspection-banner span {
+      font-size: min(calc(clamp(14px, 1.45vw, 22px) * var(--global-font-scale)), 26px, 2vw) !important;
+    }
+
+    /* Карта и метки на Втором экране: чистый вид и соразмерный текст */
+    body.viewer-mode .map-pin,
+    body.viewer-mode .map-pin.pin-below {
+      max-width: min(30vw, 375px) !important;
+    }
+    body.viewer-mode .map-pin-card {
+      padding: clamp(7px, 0.95vh, 12px) clamp(11px, 1.2vw, 17px) !important;
+      border-radius: 16px !important;
+    }
+    body.viewer-mode .map-pin-name {
+      font-size: min(calc(clamp(14px, 1.5vw, 22px) * var(--global-font-scale)), 26px, 2.05vw) !important;
+      line-height: 1.15 !important;
+    }
+
+    /* Дебрифинг на Втором экране: без обрезания на 130%–150% */
+    body.viewer-mode #screen-debrief {
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+    }
+    body.viewer-mode .debrief-shell {
+      height: auto !important;
+      min-height: 100vh !important;
+      overflow: visible !important;
+    }
+
   </style>
   </head>
   <body>
@@ -4676,12 +4820,12 @@
         },
         {
           id: 'contract',
-          durationMs: 12000,
+          durationMs: 11000,
           subtitle: 'На столе оргкомитета уже лежит готовый договор гранта. Торжественное подписание назначено ровно на 18:00. До финала остаются считаные часы.'
         },
         {
           id: 'phone',
-          durationMs: 15000,
+          durationMs: 16000,
           subtitle: 'Внезапная вибрация экрана. В анонимном канале «Сливы кампуса» выходит пост-«разоблачение»: коллаж похожих слайдов и обрезанный скриншот переписки о переводе денег.'
         },
         {
@@ -8145,17 +8289,26 @@
         if (pinLayoutItems.length > 0) {
           const padX = 12;
           const fontScale = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--global-font-scale')) || 1;
-          const hudSafe = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hud-safe-top'), 10) || 124;
-          let safeTop = hudSafe + 8;
+          let safeTop = 108;
+          const hudTopEl = document.querySelector('#screen-game .hud-top');
+          if (hudTopEl) {
+            const hr = hudTopEl.getBoundingClientRect();
+            if (hr.height > 0 && hr.bottom < height * 0.45) {
+              safeTop = Math.ceil(hr.bottom + 10);
+            }
+          } else {
+            const hudSafe = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hud-safe-top'), 10) || 116;
+            safeTop = hudSafe + 8;
+          }
           const legendEl = document.querySelector('#screen-game .map-env-legend');
-          if (legendEl) {
+          if (legendEl && getComputedStyle(legendEl).display !== 'none') {
             const lr = legendEl.getBoundingClientRect();
             if (lr.height > 0 && lr.bottom > safeTop && lr.bottom < height * 0.42) {
               safeTop = Math.ceil(lr.bottom + 8);
             }
           }
 
-          let safeBottom = height - 16;
+          let safeBottom = height - 14;
           const bottomSelectors = [
             '#hud-bottom-bar > *',
             '#dynamic-dock-mount > *',
@@ -8164,8 +8317,9 @@
           ];
           bottomSelectors.forEach(sel => {
             document.querySelectorAll(sel).forEach(el => {
+              if (getComputedStyle(el).display === 'none') return;
               const r = el.getBoundingClientRect();
-              if (r.width > 0 && r.height > 0 && r.top > height * 0.42 && r.top < safeBottom) {
+              if (r.width > 0 && r.height > 0 && r.top > height * 0.30 && r.top < safeBottom) {
                 safeBottom = Math.floor(r.top - 10);
               }
             });
